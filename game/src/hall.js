@@ -99,8 +99,6 @@ function cannon(x,z,p=S){const g=group(x,0,z,1,p);base(g,0x8e2f5a);for(const s o
 world();
 const own=(x,z,r,y1,build)=>{const R=S,g=S=group(0,0,0);build();S=R;g.userData.occ={x,z,r,y0:0,y1};hit(x,z,r);return g};
 own(LP[0],LP[1],2.2,5.6,()=>lantern(LP[0],LP[1]));
-for(const [kind,x,z] of MAP.towers){const k=index===1&&Math.abs(x)<1?.8:1;own(x,z,1.35*k,3.8,()=>{const g=kind==='bolt'?bolt(x,z,0,z-4):kind==='frost'?frost(x,z):cannon(x,z);if(kind==='cannon')g.rotation.y=.6;g.scale.setScalar(k)})}
-spikes(...MAP.spikes);
 // arrows that light up in turn, showing which way the monsters walk (nine steps of light, each one mesh)
 const arrows=[];{const sh=new T.Shape();sh.moveTo(0,.55);sh.lineTo(.6,-.1);sh.lineTo(.6,-.45);sh.lineTo(0,.15);sh.lineTo(-.6,-.45);sh.lineTo(-.6,-.1);const g=new T.ShapeGeometry(sh);g.rotateX(Math.PI/2);
  const lit=Array.from({length:9},()=>new T.MeshBasicMaterial({color:0xff3f7e,transparent:true,depthWrite:false,side:2})),all=new T.Group();let i=0;
@@ -131,6 +129,17 @@ const KINDS=[[1,0xd9446a],[1,0x9a4fd6],[2.1,0x6f36ad]],made=[];
 // built once per kind, then copied, so a wave is cheap
 function monster(kind){if(!made[kind]){const R=S;S=new T.Group();const g=gloom(0,0,KINDS[kind][0],KINDS[kind][1]);merge(g);g.removeFromParent();S=R;made[kind]=g}const c=made[kind].clone();c.userData.k=KINDS[kind][0];return c}
 
+/* ---------- towers the player builds ---------- */
+const shade=new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.35,depthWrite:false}),shadeGeo=new T.CircleGeometry(1.45,24).rotateX(-Math.PI/2);
+function model(kind,x,z,k){const R=S,g=S=group(0,0,0),m={bolt:()=>bolt(x,z,0,z-4),frost:()=>frost(x,z),cannon:()=>cannon(x,z),spikes:()=>spikes(x,z)}[kind]();S=R;if(kind==='cannon')m.rotation.y=.6;m.scale.setScalar(k);
+ const lights=[];g.traverse(o=>o.isLight&&lights.push(o));for(const l of lights)l.removeFromParent(); // a new light would make the phone stutter
+ return g}
+function place(kind,x,z,k){const g=model(kind,x,z,k),b={...batch(g),x,z,r:1.35*k,y0:0,y1:3.8},solid={x,z,r:1.35*k},turning=[];g.traverse(o=>{if(o.isMesh)o.castShadow=false;if(o.userData.spin||o.userData.turn)turning.push({o,y:o.position.y})});
+ const s=new T.Mesh(shadeGeo,shade);s.position.set(x,.11,z);s.scale.setScalar(k);if(kind!=='spikes'){S0.add(s);occ.push(b);solids.push(solid)}moving.push(...turning);
+ return()=>{S0.remove(g,s);g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});for(const [list,out] of [[occ,[b]],[solids,[solid]],[moving,turning]])for(const v of out){const i=list.indexOf(v);if(i>=0)list.splice(i,1)}}}
+// the see-through preview while choosing a spot
+function ghost(kind,mat){const g=model(kind,0,0,1);merge(g);const kids=[...g.children];g.clear();for(const o of kids)if(o.isMesh&&!o.userData.ink){o.material=mat;g.add(o)}return g}
+
 /* ---------- moving things ---------- */
 // sparks rise from every torch and brazier; each wall keeps its own, so they hide with it
 const sparkM=new T.ShaderMaterial({uniforms:{t:clockU,scale:{value:1}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
@@ -160,6 +169,5 @@ function update(dt,cam,hero){clock+=dt;clockU.value=clock;animate(dt);
  for(const n in clutter)fade(clutter[n],out[n]?.22:1,dt);
  // a tall thing turns see-through when it stands between the camera and the hero
  for(const o of occ){let block=false;for(let i=0;i<=20&&!block;i++){const k=i/24,x=c.x+(hero.x-c.x)*k,y=c.y+(1.6-c.y)*k,z=c.z+(hero.z-c.z)*k;block=y>o.y0&&y<o.y1&&Math.hypot(x-o.x,z-o.z)<o.r}fade(o,block?.22:1,dt)}}
-const towers=MAP.towers.map(([kind,x,z])=>({kind,x,z}));
-return{scene:S0,update,moving,clockU,solids,monster,name:MAP.name,routes:ROUTES,ends:END,route:ROUTES[0],lantern:LP,spikes:MAP.spikes,towers,start:MAP.hero,sides,occ};
+return{scene:S0,update,moving,clockU,solids,monster,name:MAP.name,routes:ROUTES,ends:END,route:ROUTES[0],lantern:LP,spots:[...MAP.towers,['spikes',...MAP.spikes]],away,place,ghost,start:MAP.hero,sides,occ};
 }

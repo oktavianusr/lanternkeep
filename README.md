@@ -25,7 +25,7 @@ It takes its spirit from two games: the tower defense of **Dungeon Defenders 2**
 | The hero, Drake Hunter | Moves, blinks, runs and attacks in a preview. You can't steer the hero yet. |
 | The battle | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
 | Design sheets | Fifteen: six for the hero, three for the arena, six for the proposed defenses |
-| The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, tower upgrades, info cards, all three maps, minimap, menu. [game/](game/CONTEXT.md) |
+| The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, building and upgrading towers with oil, info cards, all three maps, minimap, menu. [game/](game/CONTEXT.md) |
 
 ## The game
 

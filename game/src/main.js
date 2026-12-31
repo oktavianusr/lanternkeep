@@ -2,10 +2,11 @@
 import * as T from 'three';
 import {makeHall,MAPS} from './hall.js';
 import {makeHero} from './hero.js';
-import {makeFight,BLAST_WAIT} from './fight.js';
+import {makeFight,BLAST_WAIT,OIL,big} from './fight.js';
 import {makeInfo} from './info.js';
 import {makeDebug} from './debug.js';
 import {makeMinimap} from './minimap.js';
+import {makeBuild} from './build.js';
 
 const $=id=>document.getElementById(id);
 const SPEED=7,RADIUS=.6,SIZE=1.3,PI=Math.PI;
@@ -25,6 +26,7 @@ renderer.shadowMap.needsUpdate=true;
 const spot=new T.Mesh(new T.CircleGeometry(.75,24),new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.4,depthWrite:false}));
 spot.rotation.x=-PI/2;scene.add(spot);
 const fight=makeFight(hall,hero,camera,$('nums')),me=fight.me,info=makeInfo(hall,hero,fight,camera,$);
+const build=makeBuild(hall,fight,body,$);
 const minimap=makeMinimap(hall,fight,body,$('map'));
 const debug=makeDebug(renderer,()=>fight.alive().length+' · '+scene.children.length,$);
 
@@ -56,7 +58,8 @@ let paused=false;
 const menu=open=>{paused=open;$('menu').hidden=!open;keys.clear()};
 $('menuBtn').onclick=()=>menu(true);$('resume').onclick=()=>menu(false);
 $('menu').onclick=e=>{if(e.target===$('menu'))menu(false)};
-$('reset').onclick=()=>{fight.reset();menu(false)};
+$('reset').onclick=()=>{fight.reset();menu(false)};$('newGame').onclick=()=>location.reload();
+$('go').onclick=()=>{fight.start();build.show(false)};
 const button=(name,on,act)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',on);b.onclick=act;return b};
 $('maps').append(...MAPS.map((m,i)=>button(m.name,i===mapNow,()=>{if(i===mapNow)return menu(false);history.replaceState(null,'','#'+slug(m));location.reload()})));
 // [turn, height, distance]; the view keeps following the hero, and dragging still works
@@ -64,7 +67,9 @@ const VIEWS={Battle:[0,.55,14],'Close up':[0,.2,7],'From above':[0,1.35,28],'Ene
 $('views').append(...Object.keys(VIEWS).map(n=>button(n,n==='Battle',()=>{[yaw,pitch,dist]=VIEWS[n];for(const b of $('views').children)b.setAttribute('aria-pressed',b.textContent===n);menu(false)})));
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')menu(!paused)});
 const KEYS={Space:'jump',KeyJ:'attack',KeyK:'blast',ShiftLeft:'dodge',ShiftRight:'dodge'};
-addEventListener('keydown',e=>{keys.add(e.code);if(KEYS[e.code]&&!paused){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
+addEventListener('keydown',e=>{keys.add(e.code);if(e.repeat||paused)return;
+ const n='1234'.indexOf(e.key);if(e.code==='KeyB')build.show(!build.open());else if(e.code==='Enter'&&build.open()){e.preventDefault();build.place()}else if(n>=0&&e.key){build.show(true);build.choose(build.ids[n])}});
+addEventListener('keydown',e=>{if(KEYS[e.code]&&!paused){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 
 /* ---------- walking, jumping, dodging ---------- */
@@ -87,9 +92,10 @@ function walk(dt){
 
 /* ---------- numbers on screen ---------- */
 const last={};const put=(id,k,v)=>{if(last[id+k]!==v){last[id+k]=v;k==='text'?$(id).textContent=v:$(id).style.setProperty(k,v)}};
-function hud(){put('hp','width',me.hp+'%');put('hpText','text',me.down?'Back in '+Math.ceil(me.down):me.hp+' / '+me.max);
- put('lampHp','width',fight.lamp.hp+'%');put('waveText','text','Wave '+fight.wave.n+' · '+(fight.wave.rest>0?'starts in '+Math.ceil(fight.wave.rest):fight.foes.filter(f=>!f.dead).length+' left'));
- put('note','text',me.down?'Knocked out':fight.wave.note);put('hurt','opacity',(me.flash*.7).toFixed(2));
+function hud(){put('hp','width',me.hp/me.max*100+'%');put('hpText','text',me.down?'Back in '+Math.ceil(me.down):big(me.hp)+' / '+big(me.max));
+ put('lampHp','width',fight.lamp.hp+'%');put('waveText','text','Wave '+fight.wave.n+' · '+(fight.wave.on?fight.foes.filter(f=>!f.dead).length+' left':fight.wave.rest>0?'in '+Math.ceil(fight.wave.rest)+' s':'get ready'));
+ put('note','text',me.down?'Knocked out':fight.wave.note||(!fight.wave.on&&!fight.towers.length&&!build.picked()?'Build your towers, then start the wave':''));
+ put('oil','text',big(fight.bank.oil));put('space','text','Space '+fight.space()+' / '+OIL.space);put('go','display',fight.wave.on?'none':'block');put('go','text','Start wave '+fight.wave.n);put('hurt','opacity',(me.flash*.7).toFixed(2));
  put('blast','--wait',(me.blastWait/BLAST_WAIT).toFixed(2));put('blastText','text',me.blastWait>0?String(Math.ceil(me.blastWait)):'Dragon blast');put('dodge','--wait',me.dodgeWait.toFixed(2))}
 
 /* ---------- loop ---------- */
@@ -101,15 +107,15 @@ function step(dt){
  camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z+Math.cos(yaw)*Math.cos(pitch)*dist);
  camera.lookAt(target);
  spot.position.set(p.x,.13,p.z);spot.scale.setScalar(1-p.y*.22);
- fired=hero.update(dt,moving);hall.update(dt,camera,p);info.update();hud()}
+ fired=hero.update(dt,moving);hall.update(dt,camera,p);info.update();build.update();hud()}
 function draw(){const k=me.shake*.5,x=(Math.random()-.5)*k,y=(Math.random()-.5)*k;camera.position.x+=x;camera.position.y+=y;renderer.render(scene,camera);camera.position.x-=x;camera.position.y-=y}
 const size=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?60:50;camera.updateProjectionMatrix()};
 addEventListener('resize',size);size();
 target.copy(p).setY(2);
 let then=0,held=false;
 renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();if(!paused)step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
-$('loading').remove();
+build.show(true);$('loading').remove();
 
 // for the tests: stop the loop and advance time by hand
 window.lk={hold:v=>held=v,run(sec){for(let i=0;i<Math.round(sec*60);i++)step(1/60);draw()},keys,look,view(y,q,d){yaw=y;pitch=q;dist=d},do:DO,jump,
- hero:body,hall,fight,info,renderer,scene,camera};
+ hero:body,hall,fight,info,build,renderer,scene,camera};

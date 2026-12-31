@@ -2,6 +2,7 @@
 # Runs every check at once and prints each result. Pictures land in hero/tests/shots and battle/tests/shots.
 cd "$(dirname "$0")/.." || exit 1
 [ -d node_modules/three ] || npm install --silent
+python3 -I _tools/stamp.py
 out=$(mktemp -d); pids=""; bad=0
 for f in hero/tests/look.js hero/tests/alive.js hero/tests/face.js hero/tests/motion.js hero/tests/neck.js hero/tests/touch.js battle/tests/maps.js game/tests/walk.js game/tests/fight.js game/tests/maps.js; do
   n=$(echo "$f" | tr / _); node "$f" > "$out/$n" 2>&1 & pids="$pids $!:$n"

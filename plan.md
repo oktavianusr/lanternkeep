@@ -34,7 +34,8 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | Dodge | dodge button | Shift |
 | Turn the view | drag anywhere else | drag |
 | Info card (asked by the owner) | tap a tower, the lantern, the hero, a monster or the spikes | click |
-| Upgrade a tower | button on its card; free for now, 3 levels | the same |
+| Build a tower | Build button, pick one, walk to the spot, Place | B or 1 to 4, then Enter |
+| Upgrade or sell a tower | buttons on its card, 3 levels | the same |
 | Menu, which pauses: map, camera view, Reset wave, Debug (from the arena preview, asked by the owner) | button under the minimap | the same, or P |
 | Zoom | pinch | scroll |
 
@@ -48,9 +49,9 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - **Common or legendary:** a button switches the gear, so you can compare the flames and effects in a real fight.
 
 ## What stays simple for now
-- All three maps are in, earlier than planned (the owner asked, 1 January 2027). In test runs the towers alone hold Spiral through wave 5 and lose wave 8; on Two paths they hold wave 1 and lose wave 3.
-- The five towers stand where they are now, at half strength, so the hero has enough to fight.
-- Waves repeat. If the lantern goes out, the wave starts over. Winning and losing come in step 2.
+- All three maps are in, earlier than planned (the owner asked, 1 January 2027). 
+- You start with no towers and 400 oil, and build your own (the owner asked, 1 January 2027; first planned for step 2). Lantern oil as the money comes from sheet 9 and is waiting for the owner's yes.
+- Waves go on without an end. If the lantern goes out, you go back to just before that wave, with the oil and towers you had then.
 - No loot, levels, music or saving yet. Sound effects come in part C.
 
 ## Built in three parts, each one you can play
@@ -79,18 +80,22 @@ Six test sounds are in `sounds/test/` and on the owner's private [listening page
 - The owner judges the sounds by ear; Claude can't hear them.
 
 ## Starting numbers
-Guesses, to be tuned by playing.
+Guesses, to be tuned by playing. All damage and health were multiplied by 20 on 1 January 2027: the owner wants damage to start in the hundreds and grow into the thousands. The lantern keeps 100.
 
 | | Value |
 |---|---|
-| Hero health | 100 |
-| Combo damage | 20, 25, 45 |
-| Dragon blast | 120 to all in the line, every 8 seconds |
+| Hero health | 2,000 |
+| Combo damage | 400, 500, 900 |
+| Dragon blast | 2,400 to all in the line, every 8 seconds |
 | Dodge | about 0.4 seconds, safe for the first 0.25, every 1 second |
-| Monster health (as now) | small 60, medium 90, large 420 |
-| Monster hits | small 8, medium 12, large 25, with a 0.6 second warning |
+| Monster health, wave 1 | small 1,200, medium 1,800, large 8,400 |
+| Tower damage, level 1 | bolt 180, frost 100, cannon 400; spikes 120 |
+| Oil | start 400; small monster 6, medium 9, mini boss 40, wave cleared 50; space 12 |
+| Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120; level 2 costs 75% of the price, level 3 125%; selling gives 70% back |
+| Between waves | 30 seconds to build, or press Start wave. No countdown before wave 1 |
+| Monster hits | small 160, medium 240, large 500, with a 0.6 second warning |
 
-Monster health grows by 35% of its first-wave value every wave (the owner's pick, 1 January 2027), because the towers alone used to win every wave. In test runs the towers alone now hold waves 1 and 2 and lose waves 3, 5 and 8; with a hero fighting, all of these are won.
+Monster health grows by 35% of its first-wave value every wave (the owner's pick, 1 January 2027), because the towers alone used to win every wave. That was measured with five free towers. With building, a test player who fights and spends its oil wins waves 1 to 10 on all three maps, and loses wave 1 without the hero fighting.
 
 ## What could go wrong
 

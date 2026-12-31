@@ -4,21 +4,28 @@ import * as T from 'three';
 import {makeEffects} from './effects.js';
 
 export const MONSTERS=[
- {name:'Small mushroom',hp:60,speed:2.3,hit:8,bite:3},
- {name:'Medium mushroom',hp:90,speed:1.9,hit:12,bite:3},
- {name:'Big mushroom',hp:420,speed:1.15,hit:25,bite:8}];
+ {name:'Small mushroom',hp:1200,speed:2.3,hit:160,bite:3,oil:6},
+ {name:'Medium mushroom',hp:1800,speed:1.9,hit:240,bite:3,oil:9},
+ {name:'Big mushroom',hp:8400,speed:1.15,hit:500,bite:8,oil:40}];
 export const TOWERS={
- bolt:{name:'Bolt tower',dmg:9,every:.9,range:9.5,y:2.3,does:'One fast shot at the nearest monster'},
- frost:{name:'Frost tower',dmg:4.5,every:1.4,range:9.5,y:3,does:'Slows a monster for 2 seconds'},
- cannon:{name:'Cannon',dmg:20,every:3,range:11,y:1.7,does:'Hits every monster around the target'}};
-export const HITS={shot:20,sweep:25,rise:45,blast:120},BLAST_WAIT=8,TOP_LEVEL=3;
-const WARN=.6,PI=Math.PI;
+ bolt:{name:'Bolt tower',price:120,space:1,dmg:180,every:.9,range:9.5,y:2.3,does:'One fast shot at the nearest monster'},
+ frost:{name:'Frost tower',price:130,space:1,dmg:100,every:1.4,range:9.5,y:3,does:'Slows a monster for 2 seconds'},
+ cannon:{name:'Cannon',price:240,space:2,dmg:400,every:3,range:11,y:1.7,does:'Hits every monster around the target'},
+ spikes:{name:'Spike trap',price:120,space:1,dmg:120,every:.6,range:1.4,y:0,does:'Goes on the road. Hurts everyone who walks over it'}};
+// oil: what you start with, what a cleared wave pays, and how much fits. Prices and pay come from ../../sheets/source/defenses.js
+export const OIL={start:400,wave:50,space:12,back:.7},BREAK=30;
+const round5=n=>Math.round(n/5)*5;
+export const upgradePrice=t=>round5(t.price*(t.level===1?.75:1.25));
+export const HITS={shot:400,sweep:500,rise:900,blast:2400},BLAST_WAIT=8,TOP_LEVEL=3;
+// 2400 shows as 2,400
+export const big=n=>Math.ceil(n).toLocaleString('en');
+const FALL=.45,LIE=.7,SINK=.4,WARN=.6,PI=Math.PI;
 
 export function makeFight(hall,hero,camera,layer){
 const S=hall.scene,V=(x,y,z)=>new T.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a),fx=makeEffects(S),body=hero.group;
-const me={hp:100,max:100,down:0,safe:0,dodge:0,dodgeWait:0,blastWait:0,combo:0,comboT:0,aim:null,flash:0,shake:0,dx:0,dz:0};
+const me={hp:2000,max:2000,down:0,safe:0,dodge:0,dodgeWait:0,blastWait:0,combo:0,comboT:0,aim:null,flash:0,shake:0,dx:0,dz:0};
 // every wave, monsters have this much more of their first-wave health
-const lamp={hp:100,max:100},wave={n:1,rest:4,note:'',grow:.35},foes=[],shots=[],bits=[];
+const lamp={hp:100,max:100},wave={n:1,on:false,rest:0,note:'',grow:.35},bank={oil:OIL.start},foes=[],shots=[],bits=[];
 let queue=null,queueT=0,calm=false,stopped=0;
 const alive=()=>foes.filter(f=>!f.dead&&f.wait<=0),p=body.position;
 const reachOf=f=>1.15+f.k*.95;
@@ -36,17 +43,18 @@ function spawn(kind,wait,lane,way=0){const hp=Math.round(MONSTERS[kind].hp*(1+wa
  bg.scale.set(1.08,1.5,1);bg.renderOrder=10;fg.renderOrder=11;bar.add(bg,fg);bar.scale.setScalar(k>1.5?2:1);spot.scale.setScalar(k);g.visible=bar.visible=spot.visible=false;S.add(g,bar,spot);
  foes.push({kind,route:hall.routes[way],end:hall.ends[way],g,bar,fg,spot,k,hp,max:hp,wait,lane,s:0,x:0,z:-28,face:0,dead:0,slow:0,hit:0,bite:0,warn:0,cool:0,knock:0,step:rnd(0,6)})}
 function clear(){for(const f of foes)S.remove(f.g,f.bar,f.spot);for(const s of shots)S.remove(s.m);for(const b of bits)S.remove(b.m);foes.length=shots.length=bits.length=0;fx.clear();me.aim=null}
-function start(){clear();lamp.hp=lamp.max;wave.rest=0;wave.note='';const n=8+Math.min(wave.n,6);
+function start(){if(wave.on)return;clear();saved={oil:bank.oil,towers:towers.map(({kind,x,z,k,level,paid})=>({kind,x,z,k,level,paid}))};lamp.hp=lamp.max;wave.on=true;wave.rest=0;wave.note='';const n=8+Math.min(wave.n,6);
  for(let i=0;i<n;i++)spawn(i%3===2?1:0,i*1.1,rnd(-1,1),i%hall.routes.length);spawn(2,n*.55,0)}
 function wake(){me.hp=me.max;me.down=0;body.rotation.x=0;p.y=0}
-// the same wave again from its start, with full health and nothing recharging
-function reset(){clear();hero.stop();if(me.down)home();wake();me.blastWait=me.dodgeWait=me.dodge=0;lamp.hp=lamp.max;wave.rest=2;wave.note='Wave '+wave.n+' starts again'}
+// back to just before this wave: the towers and oil you had then, full health, nothing recharging
+let saved=null;
+function reset(){clear();if(wave.on&&saved){for(const t of [...towers])takeDown(t);for(const t of saved.towers){const n=putUp(t.kind,t.x,t.z,t.k);n.paid=t.paid;while(n.level<t.level)raise(n)}bank.oil=saved.oil}wave.on=false;hero.stop();if(me.down)home();wake();me.blastWait=me.dodgeWait=me.dodge=0;lamp.hp=lamp.max;wave.rest=0;wave.note=''}
 function home(){p.set(hall.lantern[0]-3.4,0,hall.lantern[1]+2.6)}
 
 /* ---------- damage ---------- */
-function hurt(f,n,col){if(f.dead||f.wait>0)return;f.hp-=n;f.hit=.15;num(f.x,2.4*f.k,f.z,Math.round(n),col);
- if(f.hp<=0){f.hp=0;f.dead=.001;stopped++;pop(f.x,1.2*f.k,f.z,f.k>1.5?0xc86bff:0xfff4e8,f.k>1.5?34:14,f.k>1.5?8:5)}}
-function hurtMe(n){if(me.down||me.safe>0)return;me.hp=Math.max(0,me.hp-n);me.flash=1;me.shake=.15;num(p.x,3.6,p.z,'-'+n,'#ff7a8a');
+function hurt(f,n,col){if(f.dead||f.wait>0)return;f.hp-=n;f.hit=.15;num(f.x,2.4*f.k,f.z,big(n),col);
+ if(f.hp<=0){f.hp=0;f.dead=.001;stopped++;const pay=MONSTERS[f.kind].oil;bank.oil+=pay;num(f.x,2.4*f.k+.9,f.z,'+'+pay+' oil','#ffc247');pop(f.x,1.2*f.k,f.z,f.k>1.5?0xc86bff:0xfff4e8,f.k>1.5?34:14,f.k>1.5?8:5)}}
+function hurtMe(n){if(me.down||me.safe>0)return;me.hp=Math.max(0,me.hp-n);me.flash=1;me.shake=.15;num(p.x,3.6,p.z,'-'+big(n),'#ff7a8a');
  if(!me.hp){me.down=5;me.dodge=0;hero.stop();queue=null}}
 
 /* ---------- the hero's attacks ---------- */
@@ -79,12 +87,26 @@ const DO={
 function spark(f,size){const a=V(f.x,1.1*f.k,f.z);fx.star(a,size,'#f3d0ff',8,.14);fx.shards(a,size>1?9:5,'#d9a0ff',3.5)}
 
 /* ---------- towers ---------- */
-const towers=hall.towers.map(t=>({...t,...TOWERS[t.kind],level:1,wait:rnd(0,1),marks:[]}));
+const towers=[],space=()=>towers.reduce((n,t)=>n+t.space,0);
+function putUp(kind,x,z,k){const t={kind,x,z,k,...TOWERS[kind],level:1,paid:TOWERS[kind].price,wait:rnd(0,.5),marks:[],gone:hall.place(kind,x,z,k)};towers.push(t);return t}
+function takeDown(t){t.gone();for(const m of t.marks)S.remove(m);towers.splice(towers.indexOf(t),1)}
+// where a tower may stand: null is fine, otherwise the reason it can't
+function why(kind,x,z){const T_=TOWERS[kind],road=hall.away(x,z);
+ if(bank.oil<T_.price)return'Not enough oil';if(space()+T_.space>OIL.space)return'No space left';
+ if(z<-25)return'Too close to the portal';if(Math.abs(x)>10||z>10)return'Too close to the wall';
+ if(kind==='spikes'){if(road>.6)return'Spikes go on the road';if(Math.hypot(x-hall.lantern[0],z-hall.lantern[1])<3.6)return'Too close to the lantern'}
+ else if(road<2.55)return'Too close to the road';
+ const r=kind==='spikes'?1:1.1;for(const s of hall.solids)if(Math.hypot(s.x-x,s.z-z)<s.r+r)return'Something is in the way';
+ for(const t of towers)if((t.kind==='spikes'||kind==='spikes')&&Math.hypot(t.x-x,t.z-z)<2.1)return'Something is in the way';return null}
+function build(kind,x,z){if(why(kind,x,z))return null;bank.oil-=TOWERS[kind].price;const t=putUp(kind,x,z,kind!=='spikes'&&hall.away(x,z)<3.4?.8:1);pop(x,1.5,z,0xffd257,18,5);return t}
+function sell(t){const n=round5(t.paid*OIL.back);bank.oil+=n;num(t.x,3,t.z,'+'+n+' oil','#ffc247');takeDown(t);pop(t.x,1.5,t.z,0xffd257,14,5)}
 const power=t=>t.dmg*(1+.5*(t.level-1));
 const goldM=new T.MeshBasicMaterial({color:0xffd257}),goldGeo=new T.TorusGeometry(1.2,.07,6,28).rotateX(PI/2);
-function upgrade(t){if(t.level>=TOP_LEVEL)return;t.level++;const m=new T.Mesh(goldGeo,goldM);m.position.set(t.x,.42+.22*(t.level-2),t.z);S.add(m);t.marks.push(m);pop(t.x,2,t.z,0xffd257,22,6)}
+function upgrade(t){if(t.level>=TOP_LEVEL||bank.oil<upgradePrice(t))return;bank.oil-=upgradePrice(t);t.paid+=upgradePrice(t);raise(t);pop(t.x,2,t.z,0xffd257,22,6)}
+function raise(t){t.level++;const m=new T.Mesh(goldGeo,goldM);m.position.set(t.x,.42+.22*(t.level-2),t.z);m.scale.setScalar(t.k);S.add(m);t.marks.push(m)}
 function shoot(t,f,c,size,speed,land){const m=new T.Mesh(bitGeo,mat(c));m.position.set(t.x,t.y,t.z);m.scale.setScalar(size);S.add(m);shots.push({m,f,c,speed,land})}
-function towerTurn(t,dt){t.wait-=dt;if(t.wait>0)return;let f=null,bd=t.range;for(const o of alive()){const d=Math.hypot(o.x-t.x,o.z-t.z);if(d<bd){f=o;bd=d}}if(!f)return;t.wait=t.every;const n=power(t);
+function towerTurn(t,dt){t.wait-=dt;if(t.wait>0)return;if(t.kind==='spikes'){const on=alive().filter(o=>Math.hypot(o.x-t.x,o.z-t.z)<t.range);if(on.length){t.wait=t.every;for(const o of on)hurt(o,power(t),'#dfe6f4')}return}
+ let f=null,bd=t.range;for(const o of alive()){const d=Math.hypot(o.x-t.x,o.z-t.z);if(d<bd){f=o;bd=d}}if(!f)return;t.wait=t.every;const n=power(t);
  if(t.kind==='bolt')shoot(t,f,0xffd36b,.2,22,e=>hurt(e,n,'#fff'));
  else if(t.kind==='frost')shoot(t,f,0x8fe8ff,.28,14,e=>{e.slow=2.2;hurt(e,n,'#9ff0ff')});
  else{pop(t.x,2,t.z,0xffb02e,8);shoot(t,f,0x3a3558,.42,12,e=>{pop(e.x,.8,e.z,0xff8a2a,22,7);for(const o of alive())if(Math.hypot(o.x-e.x,o.z-e.z)<2.6)hurt(o,n,'#ffb02e')})}}
@@ -93,7 +115,9 @@ function towerTurn(t,dt){t.wait-=dt;if(t.wait>0)return;let f=null,bd=t.range;for
 const turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*Math.min(1,k);
 function foeTurn(f,dt){const K=MONSTERS[f.kind];
  if(f.wait>0){f.wait-=dt;if(f.wait<=0){f.g.visible=f.spot.visible=true;pop(f.route.get(0).x,1,-27,0xc86bff,10)}return}
- if(f.dead){f.dead+=dt;f.g.scale.setScalar(Math.max(.001,f.k*(1-f.dead*3)));f.bar.visible=f.spot.visible=false;f.g.visible=f.dead<.33;return}
+ if(f.dead){f.dead+=dt;f.bar.visible=false; // fall on its back with a small bounce, lie there, then sink into the floor
+  const t=Math.min(1,f.dead/FALL),down=t<.7?(t/.7)**2:1-Math.sin((t-.7)/.3*PI)*.1,sink=Math.max(0,(f.dead-FALL-LIE)/SINK);
+  f.g.scale.setScalar(f.k);f.g.rotation.set(-1.42*down,f.g.rotation.y,0,'YXZ');f.g.position.y=f.k*(.5*down-1.7*sink*sink);f.spot.visible=sink<.4;f.g.visible=sink<1;if(sink>=1)f.gone=true;return}
  f.slow-=dt;f.hit-=dt;f.cool-=dt;
  const near=!me.down&&Math.hypot(p.x-f.x,p.z-f.z)<reachOf(f),there=f.s>=f.end;let lean=0;
  if(f.knock>0){f.knock-=dt;f.s=Math.max(0,f.s-9*dt)}
@@ -106,8 +130,7 @@ function foeTurn(f,dt){const K=MONSTERS[f.kind];
  if(f.lunge>0){f.lunge-=dt;lean=.5}
  f.g.position.set(f.x,Math.abs(Math.sin(f.step))*.22*f.k+(f.knock>0?.8:0),f.z);f.g.rotation.set(lean,turn(f.g.rotation.y,f.face,dt*10),Math.sin(f.step)*.12,'YXZ');
  f.g.scale.setScalar(f.k*(f.hit>0?1.14:1));f.spot.position.set(f.x,.125,f.z);
- f.bar.visible=f.hp<f.max;f.bar.position.set(f.x,2.35*f.k+.2,f.z);f.bar.quaternion.copy(camera.quaternion);const h=f.hp/f.max;f.fg.scale.x=Math.max(.001,h);f.fg.position.x=-(1-h)/2;
- if(Math.hypot(f.x-hall.spikes[0],f.z-hall.spikes[1])<1.4){f.spike=(f.spike||0)-dt;if(f.spike<=0){f.spike=.6;hurt(f,6,'#dfe6f4')}}}
+ f.bar.visible=f.hp<f.max;f.bar.position.set(f.x,2.35*f.k+.2,f.z);f.bar.quaternion.copy(camera.quaternion);const h=f.hp/f.max;f.fg.scale.x=Math.max(.001,h);f.fg.position.x=-(1-h)/2;}
 
 /* ---------- one step ---------- */
 function update(dt,events){
@@ -117,14 +140,14 @@ function update(dt,events){
  for(const e of events)if(!me.down)DO[e]();
  const m=hero.fighting();if(m&&m.name==='blast'&&m.t<.72&&Math.random()<dt*40){const o=V(rnd(-1,1),rnd(-.6,.8),rnd(-1,1)).normalize();fx.burstFlame(hero.tip().add(o),.2,.36,o.multiplyScalar(-3.2),.3)}
  if(!calm){
-  if(wave.rest>0){wave.rest-=dt;if(wave.rest<=0)start()}
-  else if(lamp.hp<=0){reset();wave.rest=4;wave.note='The lantern went out. Wave '+wave.n+' again'}
-  else if(foes.length&&foes.every(f=>f.dead>.33)){wave.n++;wave.rest=5;wave.note='Wave cleared!';if(!me.down)me.hp=me.max}}
+  if(!wave.on){if(wave.rest>0){wave.rest-=dt;if(wave.rest<BREAK-4)wave.note='';if(wave.rest<=0)start()}}
+  else if(lamp.hp<=0){reset();wave.note='The lantern went out. Try wave '+wave.n+' again'}
+  else if(foes.length&&foes.every(f=>f.gone)){clear();wave.on=false;wave.n++;wave.rest=BREAK;bank.oil+=OIL.wave;wave.note='Wave cleared! +'+OIL.wave+' oil';if(!me.down)me.hp=me.max}}
  for(const f of foes)foeTurn(f,dt);for(const t of towers)towerTurn(t,dt);
  for(let i=shots.length-1;i>=0;i--){const s=shots[i],d=V(s.f.x,1.1*s.f.k,s.f.z).sub(s.m.position),L=d.length(),k=s.speed*dt;if(L<=k||s.f.dead>.3){if(!s.f.dead)s.land(s.f);pop(s.m.position.x,s.m.position.y,s.m.position.z,s.c,4,3);S.remove(s.m);shots.splice(i,1)}else{s.m.position.addScaledVector(d,k/L);s.m.rotation.x+=dt*9}}
  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.t-=dt;if(b.t<=0){S.remove(b.m);bits.splice(i,1);continue}b.vy-=9*dt;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.m.scale.setScalar(b.s*b.t/b.life)}
  fx.update(dt,camera)}
-return{me,lamp,wave,foes,towers,alive,press,reset,upgrade,power,update,hurtMe,stopped:()=>stopped,
+return{bank,space,why,build,sell,start,me,lamp,wave,foes,towers,alive,press,reset,upgrade,power,update,hurtMe,stopped:()=>stopped,
  // for the tests
  calm(){calm=true;clear()},spawnAt(kind,s){spawn(kind,.001,0);const f=foes.at(-1);f.s=s;return f}};
 }

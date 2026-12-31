@@ -3,12 +3,12 @@
 One job: the game the owner plays. Step 1: walk the Drake Hunter around the three maps, fight waves of monsters, and tap things for their numbers.
 
 ## Inputs
-- Working: `index.html` and `src/` (`main.js` controls and loop, `hall.js`, `hero.js`, `fight.js` waves, attacks and towers, `info.js` tap cards, `minimap.js`, `debug.js` speed panel, `effects.js`, `merge.js`)
+- Working: `index.html` and `src/` (`main.js` controls and loop, `hall.js`, `hero.js`, `fight.js` waves, attacks and towers, `build.js` placing towers, `info.js` tap cards, `minimap.js`, `debug.js` speed panel, `effects.js`, `merge.js`)
 - Reference (every run): `../plan.md`
 
 ## Process
 1. Edit the file in `src/`. `hero.js` and `hall.js` started as copies of `../hero/` and `../battle/`, so a change of look there does not arrive here by itself.
-2. Run `sh _tools/check.sh`, then open the pictures in `tests/shots/`.
+2. Run `sh _tools/check.sh`, which also stamps the scripts with a new version (`_tools/stamp.py`) so phones never mix old and new files. Then open the pictures in `tests/shots/`.
 3. Republish `index.html` and everything in `src/` to the private page below.
 
 ## Outputs

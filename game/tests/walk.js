@@ -9,12 +9,12 @@ const js=f=>({body:fs.readFileSync(f),contentType:'text/javascript',headers:{'ac
 await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill(js(path.join(three,r.request().url().split('three@0.188.0/')[1]))));
 await p.route('https://fonts.**',r=>r.abort());
 await p.route('http://lk.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1)||'index.html';r.fulfill(f.endsWith('.js')?js(path.join(root,f)):{body:fs.readFileSync(path.join(root,f)),contentType:'text/html'})});
-await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk,null,{timeout:60000});
+await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk,null,{timeout:60000});p.setDefaultTimeout(60000);
 const check=(name,ok,info='')=>{console.log(ok?'ok  ':'FAIL',name,info);if(!ok)bad=1};
 const at=()=>p.evaluate(()=>[+lk.hero.position.x.toFixed(2),+lk.hero.position.z.toFixed(2)]);
 const run=s=>p.evaluate(s=>lk.run(s),s),shot=n=>p.screenshot({path:`${shots}/${n}.png`});
 const put=(x,z)=>p.evaluate(([x,z])=>{lk.hero.position.set(x,0,z);lk.run(1)},[x,z]);
-await p.evaluate(()=>{lk.hold(true);lk.fight.calm();lk.run(1)});await shot('start');
+await p.evaluate(()=>{lk.hold(true);lk.build.show(false);lk.fight.calm();lk.fight.bank.oil=9999;for(const s of lk.hall.spots)lk.fight.build(...s);lk.run(1)});await shot('start');
 for(const [key,i,limit] of [['KeyA',0,-10.6],['KeyD',0,10.6],['KeyW',1,-27],['KeyS',1,10.8]]){
  await put(key==='KeyW'?3.5:0,key[3]==='A'||key[3]==='D'?3.5:0);await p.keyboard.down(key);await run(6);await p.keyboard.up(key);const q=await at();
  check(`wall ${key}`,i?Math.abs(q[1])<=Math.abs(limit)+.01:Math.abs(q[0])<=10.61,JSON.stringify(q))}
