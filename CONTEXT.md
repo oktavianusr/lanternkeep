@@ -10,19 +10,11 @@ One job: take the game forward one playable step at a time.
 4. Update the owner's private preview page (linked in the folder's `CONTEXT.md`).
 5. The owner plays it on the phone. Only they can judge feel and smoothness.
 
-## Build order
+## What comes next
 
-| Step | What it adds | Status |
-|---|---|---|
-| 0 | Hero preview, three-map battle preview, design sheets | done |
-| 1 | Playable hero on the Winding map: move, 3-hit combo, one skill, dodge, walls that hide | next, needs the owner's yes |
-| 2 | Placing towers, waves, mini bosses, win and lose | |
-| 3 | Loot, inventory, progress saved to the owner's Claude account | |
-| 4 | Enchant, craft, mods, tavern | |
-| 5 | Flying monsters, Chaos levels, farm mode | |
-| 6 | Ranked, challenges, more heroes, class change, pets, costumes | |
+The build order, its status and the plan for the next step are in [plan.md](plan.md). After a step, update its status there.
 
 ## Where this leaves the ICM method, on purpose
 
-- No numbered stage folders: the work is code, and the build order above is the sequence.
-- `hero/index.html` and `battle/index.html` are each over the 8,000-token reading limit, because one page is one file. Search for the part you need. Split them into modules in step 1.
+- No numbered stage folders: the work is code, and the build order in `plan.md` is the sequence.
+- `hero/index.html` and `battle/index.html` are each over the 8,000-token reading limit, because one page is one file. Search for the part you need. Step 1 builds the game from small files instead.

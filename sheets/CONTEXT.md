@@ -10,8 +10,11 @@ One job: keep the pictures the owner chose from.
 | [4](4-poses-and-size.jpg) | poses, and the hero's size in the game | |
 | [5](5-drake-hunter.jpg) | the Drake Hunter as built now | |
 | [6](6-face-options.jpg) | six faces | 1, Classic chibi |
+| [7](7-arena-maps.jpg) | the arena as built: three maps, battle view and from above | all three |
+| [8](8-map-drawing.jpg) | the drawing the maps were built from | |
+| [9](9-sample-screens.jpg) | first sample screens: battle, build, wave cleared. Outdoors, later moved into a castle hall | |
 
-On the owner's private design page: https://claude.ai/artifact/EVJcUqSyuh4d7nqB93yZc6
+The owner's private pages: hero sheets 1 to 6 https://claude.ai/artifact/EVJcUqSyuh4d7nqB93yZc6, sample screens (9) https://claude.ai/artifact/Q1N9YeHpw89whRJzj2bXXW, live arena https://claude.ai/artifact/CHaFp9KRD1saDHgr334NGR
 
 ## Inputs
 - Reference (every run): `source/hero3d.js`, early 3D models of all four heroes and six crossbows, for later heroes

@@ -14,8 +14,8 @@ It takes its spirit from two games: the tower defense of **Dungeon Defenders 2**
 |---|---|
 | The hero, Drake Hunter | Moves, blinks, runs and attacks in a preview. You can't steer the hero yet. |
 | The battle | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
-| Design sheets | Six, with the owner's picks |
-| The playable game | Not started. It's the next step. |
+| Design sheets | Nine: six for the hero, three for the arena, with the owner's picks |
+| The playable game | Planned in [plan.md](plan.md), not started. |
 
 ## The game
 
@@ -39,7 +39,9 @@ Full design: [_shared/game-design.md](_shared/game-design.md)
 | Spiral | the long way inward, to the lantern in the middle |
 | Two paths | from two doors that join into one road |
 
-The fight is confined to a richly decorated castle hall. In the Battle view of Two paths, the buttons partly cover the lantern. The maps have been watched only in early waves, so nobody has judged yet which is harder.
+![The three maps, in the battle view and from above](sheets/7-arena-maps.jpg)
+
+The maps were drawn first ([sheet 8](sheets/8-map-drawing.jpg)), and the very first screens were set outdoors ([sheet 9](sheets/9-sample-screens.jpg)). The fight is now confined to a richly decorated castle hall. In the Battle view of Two paths, the buttons partly cover the lantern. The maps have been watched only in early waves, so nobody has judged yet which is harder.
 
 ## The first hero: Drake Hunter
 
@@ -78,7 +80,7 @@ The whole game is large: a rough guess is over 30 million tokens, spread over mo
 
 ## What comes next
 
-The build order and its status are in [CONTEXT.md](CONTEXT.md). In short: a playable hero on the Winding map, then towers and waves, loot and saving, enchanting and the tavern, flying monsters and Chaos, and last ranked play and more heroes.
+The build order and the plan for the next step are in [plan.md](plan.md). In short: a playable hero on the Winding map, then towers and waves, loot and saving, enchanting and the tavern, flying monsters and Chaos, and last ranked play and more heroes.
 
 Known work for the playable step:
 
@@ -92,10 +94,10 @@ Known work for the playable step:
 |---|---|
 | [hero/](hero/CONTEXT.md) | the hero preview and its tests |
 | [battle/](battle/CONTEXT.md) | the three-map battle and its test |
-| [sheets/](sheets/CONTEXT.md) | the six design sheets, and early models of the other heroes |
+| [sheets/](sheets/CONTEXT.md) | the design sheets, and early models of the other heroes |
 | [_shared/](_shared/game-design.md) | the design, the look and the working rules |
 | `_tools/` | the checks |
-| `.claude/skills/` | seven three.js guides |
+| `.claude/skills/` | the skills Claude uses here |
 
 The folders follow ICM (Interpretable Context Methodology): each has one job and a `CONTEXT.md` that says how to work in it.
 
@@ -104,9 +106,12 @@ The folders follow ICM (Interpretable Context Methodology): each has one job and
 - **Open:** `hero/index.html` or `battle/index.html` in a browser, with an internet connection.
 - **Test:** `sh _tools/check.sh`. It needs Node, Python and Playwright with Chromium, which Claude's online sessions already have. It takes about a minute and saves pictures in each `tests/shots/` folder.
 
-The owner's private pages (they open only for the owner): [hero preview](https://claude.ai/artifact/CRpeGKta5y4yxedUp9io97), [battle](https://claude.ai/artifact/CHaFp9KRD1saDHgr334NGR), [design sheets](https://claude.ai/artifact/EVJcUqSyuh4d7nqB93yZc6), [first sample screens](https://claude.ai/artifact/Q1N9YeHpw89whRJzj2bXXW).
+Moving to another Claude account: [_shared/moving-accounts.md](_shared/moving-accounts.md).
+
+The owner's private pages (they open only for the Claude account that made them): [hero preview](https://claude.ai/artifact/CRpeGKta5y4yxedUp9io97), [battle](https://claude.ai/artifact/CHaFp9KRD1saDHgr334NGR), [design sheets](https://claude.ai/artifact/EVJcUqSyuh4d7nqB93yZc6), [first sample screens](https://claude.ai/artifact/Q1N9YeHpw89whRJzj2bXXW).
 
 ## Credits
 
 - [three.js](https://threejs.org), MIT licence
-- The guides in `.claude/skills/` come from [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills), MIT licence, copy in `.claude/skills/threejs-LICENSE.txt`
+- The skills in `.claude/skills/`, all MIT: sources in [_shared/moving-accounts.md](_shared/moving-accounts.md)
+- `_tools/links.py` comes from icm-architect, MIT

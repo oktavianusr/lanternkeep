@@ -1,0 +1,99 @@
+# Plan
+
+One job: say what gets built next, and in what order. The agreed game is in [_shared/game-design.md](_shared/game-design.md), the look in [_shared/look.md](_shared/look.md).
+
+## Build order
+
+| Step | What it adds | Status |
+|---|---|---|
+| 0 | Hero preview, three-map battle preview, design sheets | done |
+| 1 | Playable hero on the Winding map | planned below, waiting for the owner's yes |
+| 2 | Placing towers, waves, mini bosses, win and lose | |
+| 3 | Loot, inventory, progress saved to the owner's Claude account | |
+| 4 | Enchant, craft, mods, tavern | |
+| 5 | Flying monsters, Chaos levels, farm mode | |
+| 6 | Ranked, challenges, more heroes, class change, pets, costumes | |
+
+# Step 1: the playable hero
+
+**Goal:** you walk the Drake Hunter around the Winding map with your thumbs and fight the mushroom monsters. At the end we know one thing: is the fighting fun?
+
+![The hero](sheets/5-drake-hunter.jpg)
+![The arena](sheets/7-arena-maps.jpg)
+
+## What you will be able to do
+
+| Control | On the Fold | On a computer |
+|---|---|---|
+| Move | left thumb, a stick appears where you touch | W A S D |
+| Attack | big button, right thumb | J or left click |
+| Dragon blast | skill button | K |
+| Dodge | dodge button | Space |
+| Turn the view | drag on the right side | drag |
+| Zoom | pinch | scroll |
+
+- **3-hit combo:** each tap does the next hit. 1 is a quick shot, 2 a sweep around the hero, 3 a rising blast that knocks small monsters back. Stop tapping and it starts over.
+- **Aim help:** the hero turns to the nearest monster in front, so you don't have to aim with a thumb.
+- **Dragon blast:** hits every monster in a line, then recharges.
+- **Dodge:** a quick slide. For a short moment nothing can hurt you.
+- **Monsters fight back:** a monster near you stops, leans back as a warning, then hits. Without this, dodging would have no use.
+- **Hero health:** at zero, the hero is knocked out and returns beside the lantern after 5 seconds.
+- **Walls that hide:** a wall, pillar or balcony between you and the hero fades away, and comes back after.
+- **Common or legendary:** a button switches the gear, so you can compare the flames and effects in a real fight.
+
+## What stays simple for now
+- Only the Winding map. Spiral and Two paths return in step 2.
+- The five towers stand where they are now, at half strength, so the hero has enough to fight.
+- Waves repeat. If the lantern goes out, the wave starts over. Winning and losing come in step 2.
+- No loot, levels, sound or saving yet.
+
+## Built in three parts, each one you can play
+
+| Part | You get | You judge |
+|---|---|---|
+| A | Walk around the hall, turn, zoom, walls that hide | Is it smooth on the Fold? Do the stick and view feel right? |
+| B | Combo, dodge, monsters that fight back, health | Is hitting things fun? |
+| C | Dragon blast, common or legendary, effects, final tuning | Would you play another wave? |
+
+I stop after each part and wait for what you say. If A is not smooth, that gets fixed before B.
+
+## Starting numbers
+Guesses, to be tuned by playing.
+
+| | Value |
+|---|---|
+| Hero health | 100 |
+| Combo damage | 20, 25, 45 |
+| Dragon blast | 120 to all in the line, every 8 seconds |
+| Dodge | about 0.4 seconds, safe for the first 0.25, every 1 second |
+| Monster health (as now) | small 60, medium 90, large 420 |
+| Monster hits | small 8, medium 12, large 25, with a 0.6 second warning |
+
+## What could go wrong
+
+| Risk | Level | Answer |
+|---|---|---|
+| Not smooth on the phone. The hero alone is 429 pieces and about 200,000 triangles. | High | Join the pieces and simplify them first, in part A. Lower the shadows and flames next if needed. |
+| Dark outlines or flames look different after joining | Medium | Compare pictures with the preview, side by side |
+| Buttons cover the action | Medium | Buttons stay in the lower corners. Tested at the Fold's screen shape. |
+| Fighting feels stiff | Medium | That is why B is separate. A tap during a hit is remembered, and a dodge can interrupt a hit. |
+
+The two previews don't change, and nothing outside this repo is touched.
+
+## Done when
+- [ ] The hero walks everywhere in the hall and never through walls, towers or the lantern.
+- [ ] Every control works by touch, two thumbs at once, and by keyboard.
+- [ ] The three hits, the blast and the dodge do what is written above.
+- [ ] The hero can always be seen from every side of the hall.
+- [ ] The checks pass with no errors.
+- [ ] The owner has played it on the Fold and says it is smooth and fun.
+
+## For Claude: how to build it
+- New folder `game/`: `index.html` and small modules in `src/` (`hall`, `route`, `monsters`, `towers`, `hero-model`, `hero-moves`, `player`, `camera`, `input`, `hud`, `main`). Copy from `hero/index.html` and `battle/index.html`; leave both as they are. Publish as one private page with several files, on its own new link.
+- **Hero:** bake static parts into one mesh per material and moving group (body, head, each arm, crossbow, wings, sway locks, robe), as `bake()` in the battle does. Outlines get their own batch. Measure first, then aim for under 60 draw calls and 80,000 triangles. Fire ribbons stay separate.
+- **Moves:** split `MOVES.combo` (keys at 0, .38, .82, end 1.75) into three moves. Attack code reads `dummy` and world +Z as forward; make both take the hero's position, facing and target. Buffer one input, about 0.25 s.
+- **Player:** circle against wall bounds, tower circles and the lantern. Frame-rate independent.
+- **Camera:** follow at `target = hero`, keep yaw, pitch and distance limits from the battle's `move()`. Remove the clamp that keeps the camera inside the hall. Batch walls, pillars and balcony per side, tagged by side; fade a side when the camera is beyond it. For single pillars, cast one ray to the hero.
+- **Input:** pointer events by id, stick on the left 45%, view on the rest, buttons above both. `touch-action:none`. Safe areas respected.
+- **Tests** in `game/tests/`, served by a small local server because modules don't load from a file: walk into each wall, each combo hit's damage, blast in a line, dodge safety, knock-out and return, two touches at once, a picture from behind each wall, frame cost. Add them to `_tools/check.sh`.
+- Expose `window.lk` hooks for the tests, with a fixed time step.
