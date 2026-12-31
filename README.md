@@ -15,7 +15,7 @@ It takes its spirit from two games: the tower defense of **Dungeon Defenders 2**
 | The hero, Drake Hunter | Moves, blinks, runs and attacks in a preview. You can't steer the hero yet. |
 | The battle | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
 | Design sheets | Nine: six for the hero, three for the arena, with the owner's picks |
-| The playable game | Planned in [plan.md](plan.md), not started. |
+| The playable game | Part A of step 1: walking, turning, zooming, walls that hide. [game/](game/CONTEXT.md) |
 
 ## The game
 
@@ -94,6 +94,7 @@ Known work for the playable step:
 |---|---|
 | [hero/](hero/CONTEXT.md) | the hero preview and its tests |
 | [battle/](battle/CONTEXT.md) | the three-map battle and its test |
+| [game/](game/CONTEXT.md) | the playable game and its test |
 | [sheets/](sheets/CONTEXT.md) | the design sheets, and early models of the other heroes |
 | [_shared/](_shared/game-design.md) | the design, the look and the working rules |
 | `_tools/` | the checks |
@@ -108,7 +109,7 @@ The folders follow ICM (Interpretable Context Methodology): each has one job and
 
 Moving to another Claude account: [_shared/moving-accounts.md](_shared/moving-accounts.md).
 
-The owner's private pages (they open only for the Claude account that made them): [hero preview](https://claude.ai/artifact/CRpeGKta5y4yxedUp9io97), [battle](https://claude.ai/artifact/CHaFp9KRD1saDHgr334NGR), [design sheets](https://claude.ai/artifact/EVJcUqSyuh4d7nqB93yZc6), [first sample screens](https://claude.ai/artifact/Q1N9YeHpw89whRJzj2bXXW).
+The owner's private pages (they open only for the Claude account that made them): [the game](https://claude.ai/artifact/PtBWmbzLjqGZmTb3q11pZj), [hero preview](https://claude.ai/artifact/EfZkaDeHDLp9jQrRjYVx59), [battle](https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi). The design sheets are in [sheets/](sheets/CONTEXT.md).
 
 ## Credits
 

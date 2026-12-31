@@ -13,6 +13,7 @@ A 3D tower defense game for one player, played in the browser on a Galaxy Z Fold
 | [_shared/working-rules.md](_shared/working-rules.md) | how to work with the owner, and the technical rules |
 | [hero/](hero/CONTEXT.md) | the Drake Hunter, moving and attacking |
 | [battle/](battle/CONTEXT.md) | the castle hall with three maps, waves and a minimap |
+| [game/](game/CONTEXT.md) | the playable game, built step by step |
 | [sheets/](sheets/CONTEXT.md) | the design sheets for the hero and the arena, and early models of the other heroes |
 | `_tools/` | `check.sh` runs every check; `links.py` checks these notes |
 | `.claude/skills/` | the skills this game uses; listed in [_shared/moving-accounts.md](_shared/moving-accounts.md) |

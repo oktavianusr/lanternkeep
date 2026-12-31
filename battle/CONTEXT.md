@@ -14,7 +14,7 @@ Do NOT load: `../hero/`, because the playable game in `../plan.md` joins them in
 
 ## Outputs
 - `index.html`
-- The owner's private preview: https://claude.ai/artifact/CHaFp9KRD1saDHgr334NGR
+- The owner's private preview: https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi
 
 ## Check
 `maps.js` prints a wave line for each map with an empty error list. Then open the six pictures in `tests/shots/`: each road is clear and the lantern can be seen.

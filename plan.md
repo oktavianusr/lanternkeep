@@ -7,7 +7,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | Step | What it adds | Status |
 |---|---|---|
 | 0 | Hero preview, three-map battle preview, design sheets | done |
-| 1 | Playable hero on the Winding map | planned below, waiting for the owner's yes |
+| 1 | Playable hero on the Winding map | approved; part A built, waiting for the owner's feedback before part B |
 | 2 | Placing towers, waves, mini bosses, win and lose | |
 | 3 | Loot, inventory, progress saved to the owner's Claude account | |
 | 4 | Enchant, craft, mods, tavern | |

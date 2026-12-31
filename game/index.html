@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lanternkeep</title>
+<meta name="claude:search" content="Lanternkeep, an original 3D tower defense game in a castle hall. Walk the Drake Hunter, a chibi crossbow hero, around the Winding map with a touch stick or W A S D, drag to turn and pinch to zoom.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;background:#171033;color:#fff;font-family:'Lilita One',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{display:block;touch-action:none}
+#tip,#fps{position:fixed;top:calc(10px + env(safe-area-inset-top));background:rgba(20,12,40,.75);border-radius:99px;padding:6px 14px;font-size:14px;pointer-events:none}
+#tip{left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;text-align:center}
+#fps{right:calc(8px + env(safe-area-inset-right));color:#ffe28a}
+#stick{display:none;position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(232,184,74,.8);background:rgba(20,12,40,.35);pointer-events:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#e8b84a}
+</style></head><body>
+<div id="tip" role="status">Loading the hall…</div>
+<div id="fps"></div>
+<div id="stick"><div id="knob"></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body></html>

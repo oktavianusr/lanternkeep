@@ -15,7 +15,7 @@ Do NOT load: `../battle/`, or the whole page at once. Search for the part you ne
 
 ## Outputs
 - `index.html`
-- The owner's private preview: https://claude.ai/artifact/CRpeGKta5y4yxedUp9io97
+- The owner's private preview: https://claude.ai/artifact/EfZkaDeHDLp9jQrRjYVx59
 
 ## Check
 `sh _tools/check.sh` prints `ok` for each hero test with no errors, and arm clearance stays above 0. Then open the pictures in `tests/shots/` and look at them.
