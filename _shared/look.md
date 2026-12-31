@@ -2,6 +2,8 @@
 
 Bright chibi 3D with dark outlines and painted detail, in the spirit of Dragon Saga. Never copy its characters, names or art.
 
+Colours, letters, cards and 3D style for everything: [style-guide.md](style-guide.md).
+
 ## The first hero: Drake Hunter
 - Horned hood, purple and gold robe, back wings (four designs, or none).
 - **Face:** "Classic chibi", option 1 on sheet 6: big tall eyes, no nose, tiny smile, round chin. The head turns from the neck.

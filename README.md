@@ -3,6 +3,7 @@
 ## Play and listen (public, works on any phone)
 
 - [Play the game](https://oktavianusr.github.io/lanternkeep/game/)
+- [Defense wiki](https://oktavianusr.github.io/lanternkeep/sheets/source/defenses.html): eight proposed defenses, and the style for the whole game
 - [Test sounds](https://oktavianusr.github.io/lanternkeep/sounds/test/)
 - [Hero preview](https://oktavianusr.github.io/lanternkeep/hero/)
 - [Arena](https://oktavianusr.github.io/lanternkeep/battle/)
@@ -23,7 +24,7 @@ It takes its spirit from two games: the tower defense of **Dungeon Defenders 2**
 |---|---|
 | The hero, Drake Hunter | Moves, blinks, runs and attacks in a preview. You can't steer the hero yet. |
 | The battle | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
-| Design sheets | Nine: six for the hero, three for the arena, with the owner's picks |
+| Design sheets | Fifteen: six for the hero, three for the arena, six for the proposed defenses |
 | The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, tower upgrades, info cards, all three maps, minimap, menu. [game/](game/CONTEXT.md) |
 
 ## The game
@@ -105,7 +106,7 @@ Known work for the playable step:
 | [battle/](battle/CONTEXT.md) | the three-map battle and its test |
 | [game/](game/CONTEXT.md) | the playable game and its test |
 | [sheets/](sheets/CONTEXT.md) | the design sheets, and early models of the other heroes |
-| [_shared/](_shared/game-design.md) | the design, the look and the working rules |
+| [_shared/](_shared/game-design.md) | the design, the [style guide](_shared/style-guide.md), the hero's look and the working rules |
 | `_tools/` | the checks |
 | `.claude/skills/` | the skills Claude uses here |
 

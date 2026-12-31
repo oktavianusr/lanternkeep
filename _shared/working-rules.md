@@ -3,6 +3,7 @@
 ## With the owner
 - They are a designer, not a developer: plain words, short replies, no jargon.
 - They use only Claude, with nothing to install.
+- Everything they see follows [style-guide.md](style-guide.md). Run its "Done when" list before showing it.
 - When a look is in doubt, show options side by side and let them pick.
 - End a hand-over with what was done, what was checked, and what only they can check.
 
