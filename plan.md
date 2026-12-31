@@ -45,7 +45,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - Only the Winding map. Spiral and Two paths return in step 2.
 - The five towers stand where they are now, at half strength, so the hero has enough to fight.
 - Waves repeat. If the lantern goes out, the wave starts over. Winning and losing come in step 2.
-- No loot, levels, sound or saving yet.
+- No loot, levels, music or saving yet. Sound effects come in part C.
 
 ## Built in three parts, each one you can play
 
@@ -53,9 +53,23 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 |---|---|---|
 | A | Walk around the hall, turn, zoom, walls that hide | Is it smooth on the Fold? Do the stick and view feel right? |
 | B | Combo, dodge, monsters that fight back, health | Is hitting things fun? |
-| C | Dragon blast, common or legendary, effects, final tuning | Would you play another wave? |
+| C | Dragon blast, common or legendary, effects, sound, final tuning | Would you play another wave? |
 
 I stop after each part and wait for what you say. If A is not smooth, that gets fixed before B.
+
+## Sound effects, in part C
+Added once the attack timing is settled. Made with the `earshot` skill.
+
+| For | Sounds |
+|---|---|
+| Hero | shot, sweep, rising blast, dragon blast, dodge, getting hurt |
+| Monsters | hit, defeated, warning before an attack |
+| Arena | lantern being hit, new wave, quiet hall ambience |
+
+- Legendary gear gets deeper, fiery versions of the attack sounds.
+- Sounds that repeat get several takes, so they don't grate.
+- The game opens with "Tap to start", because browsers allow sound only after a tap. There is a mute button.
+- The owner judges the sounds by ear; Claude can't hear them.
 
 ## Starting numbers
 Guesses, to be tuned by playing.

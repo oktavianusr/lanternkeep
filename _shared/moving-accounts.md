@@ -10,12 +10,12 @@ Both previews, all nine sheets, the design, the plan, the tests, and the skills 
 | seven `threejs-*` guides | building the 3D game | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) | MIT |
 | `icm-architect` | keeping these folders and notes in order | Jake Van Clief | MIT |
 | `karpathy-guidelines` | careful, simple code changes | forrestchang | MIT |
+| `earshot` | sound effects, from part C. Needs its program installed in Claude's session; the skill says how | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | MIT |
 
-Not used yet, but useful later. Add one when its step starts:
+Not included, but useful later:
 
 | Plugin | For | From |
 |---|---|---|
-| earshot | sound effects | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) |
 | impeccable | polishing menus and screens | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
 
 ## Does not move
