@@ -1,10 +1,11 @@
 // Puts it together: the picture, the controls, walking, and the loop.
 import * as T from 'three';
-import {makeHall} from './hall.js';
+import {makeHall,MAPS} from './hall.js';
 import {makeHero} from './hero.js';
 import {makeFight,BLAST_WAIT} from './fight.js';
 import {makeInfo} from './info.js';
 import {makeDebug} from './debug.js';
+import {makeMinimap} from './minimap.js';
 
 const $=id=>document.getElementById(id);
 const SPEED=7,RADIUS=.6,SIZE=1.3,PI=Math.PI;
@@ -13,15 +14,18 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
 document.body.prepend(renderer.domElement);
 const el=renderer.domElement,camera=new T.PerspectiveCamera(50,1,.1,250);
-const hall=makeHall(),scene=hall.scene;
+// the map is in the address (#spiral), so a map can be bookmarked and changing it is a fresh start
+const slug=m=>m.name.toLowerCase().replace(' ','-'),mapNow=Math.max(0,MAPS.findIndex(m=>'#'+slug(m)===location.hash));
+const hall=makeHall(mapNow),scene=hall.scene;
 const hero=makeHero(scene,camera),body=hero.group,p=body.position;
 body.scale.setScalar(SIZE);body.rotation.order='YXZ';
-p.set(hall.start[0]+1.5,0,hall.start[1]+3);body.rotation.y=PI;
+p.set(hall.start[0]+(mapNow?0:1.5),0,hall.start[1]+(mapNow?0:3));body.rotation.y=PI;
 // the hall's shadows never move, so they are drawn once; the hero has a soft spot underfoot
 renderer.shadowMap.needsUpdate=true;
 const spot=new T.Mesh(new T.CircleGeometry(.75,24),new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.4,depthWrite:false}));
 spot.rotation.x=-PI/2;scene.add(spot);
 const fight=makeFight(hall,hero,camera,$('nums')),me=fight.me,info=makeInfo(hall,hero,fight,camera,$);
+const minimap=makeMinimap(hall,fight,body,$('map'));
 const debug=makeDebug(renderer,()=>fight.alive().length+' · '+scene.children.length,$);
 
 /* ---------- controls: the bottom-left quarter walks, everywhere else turns the view, a tap shows a card ---------- */
@@ -47,9 +51,20 @@ let rise=0;
 const jump=()=>{if(p.y===0&&!me.down)rise=10};
 const DO={jump,attack:()=>fight.press('attack'),blast:()=>fight.press('blast'),dodge:()=>{const d=heading();fight.press('dodge');if(d&&me.dodge===.4)[me.dx,me.dz]=d}};
 for(const n in DO)$(n).addEventListener('pointerdown',e=>{e.preventDefault();DO[n]()});
-$('reset').onclick=()=>fight.reset();
+// the menu: pauses while it is open
+let paused=false;
+const menu=open=>{paused=open;$('menu').hidden=!open;keys.clear()};
+$('menuBtn').onclick=()=>menu(true);$('resume').onclick=()=>menu(false);
+$('menu').onclick=e=>{if(e.target===$('menu'))menu(false)};
+$('reset').onclick=()=>{fight.reset();menu(false)};
+const button=(name,on,act)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',on);b.onclick=act;return b};
+$('maps').append(...MAPS.map((m,i)=>button(m.name,i===mapNow,()=>{if(i===mapNow)return menu(false);history.replaceState(null,'','#'+slug(m));location.reload()})));
+// [turn, height, distance]; the view keeps following the hero, and dragging still works
+const VIEWS={Battle:[0,.55,14],'Close up':[0,.2,7],'From above':[0,1.35,28],'Enemy side':[PI,.3,14]};
+$('views').append(...Object.keys(VIEWS).map(n=>button(n,n==='Battle',()=>{[yaw,pitch,dist]=VIEWS[n];for(const b of $('views').children)b.setAttribute('aria-pressed',b.textContent===n);menu(false)})));
+addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')menu(!paused)});
 const KEYS={Space:'jump',KeyJ:'attack',KeyK:'blast',ShiftLeft:'dodge',ShiftRight:'dodge'};
-addEventListener('keydown',e=>{keys.add(e.code);if(KEYS[e.code]){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
+addEventListener('keydown',e=>{keys.add(e.code);if(KEYS[e.code]&&!paused){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 
 /* ---------- walking, jumping, dodging ---------- */
@@ -81,7 +96,7 @@ function hud(){put('hp','width',me.hp+'%');put('hpText','text',me.down?'Back in 
 const target=new T.Vector3();
 let fired=[];
 function step(dt){
- const moving=walk(dt);fight.update(dt,fired);
+ const moving=walk(dt);fight.update(dt,fired);minimap(dt);
  target.lerp(new T.Vector3(p.x,2,p.z),Math.min(1,dt*10));
  camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z+Math.cos(yaw)*Math.cos(pitch)*dist);
  camera.lookAt(target);
@@ -92,7 +107,7 @@ const size=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidt
 addEventListener('resize',size);size();
 target.copy(p).setY(2);
 let then=0,held=false;
-renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
+renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();if(!paused)step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
 $('loading').remove();
 
 // for the tests: stop the loop and advance time by hand

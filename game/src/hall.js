@@ -3,7 +3,13 @@
 import * as T from 'three';
 import {merge} from './merge.js';
 
-export function makeHall(){
+// each map: the monsters' ways (all end at the lantern), towers, spikes and where the hero starts
+export const MAPS=[
+{name:'Winding',ways:[[[0,-28],[0,-23],[-7,-23],[-7,-17],[6.5,-17],[6.5,-10.5],[-5.8,-7],[-5.8,0],[6.6,0]]],towers:[['bolt',-1.8,-20],['cannon',9.8,-19.5],['frost',0,-13],['bolt',9.9,-12],['bolt',-1,-3.6]],spikes:[0,-17],hero:[1.5,2.4]},
+{name:'Spiral',ways:[[[0,-28],[0,-25],[-8.5,-25],[-8.5,7],[8.5,7],[8.5,-19],[-2.5,-19],[-2.5,1],[3,1],[3,-10]]],towers:[['bolt',-5.5,-22],['cannon',5.5,-22],['frost',-5.5,-9],['bolt',5,-14],['bolt',.4,-14],['frost',.4,-5]],spikes:[0,7],hero:[0,-9.8]},
+{name:'Two paths',ways:[[[-7,-28],[-7,-23],[-2.5,-23],[-2.5,-17],[-8,-17],[-8,-11],[0,-11],[0,-5],[5,-5],[5,2],[0,2],[0,8]],[[7,-28],[7,-22],[3,-18],[7,-14],[7,-11],[0,-11],[0,-5],[5,-5],[5,2],[0,2],[0,8]]],towers:[['bolt',-5.5,-20],['frost',2,-23],['cannon',-4,-7.5],['bolt',4,-8],['frost',1.5,-1.5],['bolt',-3.5,4]],spikes:[0,-7.5],hero:[3.5,7]}];
+
+export function makeHall(index=0){
 const V=(x,y,z)=>new T.Vector3(x,y,z),V2=(x,y)=>new T.Vector2(x,y);let seed=7;
 const rnd=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*(seed/2147483647)},pick=a=>a[Math.floor(rnd(0,a.length))];
 const grad=(()=>{const t=new T.DataTexture(new Uint8Array([90,90,90,255,150,150,150,255,215,215,215,255,255,255,255,255]),4,1);t.magFilter=t.minFilter=T.NearestFilter;t.needsUpdate=true;return t})();
@@ -35,7 +41,7 @@ function road(){ROUTES.forEach((ROUTE,ri)=>{const W=2,pos=[],uv=[],idx=[],n=Math
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
 const map=tex(512,512,x=>blocks(x,['#e2c29c','#d3ae92','#edd2ac','#c9a596'],128,102,4,'#6a5052'));const o=new T.Mesh(g,new T.MeshToonMaterial({map,gradientMap:grad,side:2}));o.receiveShadow=true;o.userData.dyn=1;S.add(o);
 for(let d=.4;d<ROUTE.len;d+=.85){const q=ROUTE.get(d);for(const s of[-1,1]){const kx=q.x-q.dz*s*2.15,kz=q.z+q.dx*s*2.15;if(away(kx,kz)<1.95)continue;const k=add(rbox(.3,.24,.6,.07),M(0x6a4a8a),S,kx,.12,kz);k.rotation.y=Math.atan2(q.dx,q.dz)}}})}
-const MAP={name:'Winding',ways:[[[0,-28],[0,-23],[-7,-23],[-7,-17],[6.5,-17],[6.5,-10.5],[-5.8,-7],[-5.8,0],[6.6,0]]],towers:[['bolt',-1.8,-20],['cannon',9.8,-19.5],['frost',0,-13],['bolt',9.9,-12],['bolt',-1,-3.6]],spikes:[0,-17],hero:[1.5,2.4]};
+const MAP=MAPS[index];
 const ROUTES=MAP.ways.map(makeRoute),LP=MAP.ways[0][MAP.ways[0].length-1],END=ROUTES.map(R=>R.len-2.8);
 const S0=S=new T.Scene(),solids=[],hit=(x,z,r)=>solids.push({x,z,r});
 function world(){
@@ -93,12 +99,12 @@ function cannon(x,z,p=S){const g=group(x,0,z,1,p);base(g,0x8e2f5a);for(const s o
 world();
 const own=(x,z,r,y1,build)=>{const R=S,g=S=group(0,0,0);build();S=R;g.userData.occ={x,z,r,y0:0,y1};hit(x,z,r);return g};
 own(LP[0],LP[1],2.2,5.6,()=>lantern(LP[0],LP[1]));
-for(const [kind,x,z] of MAP.towers)own(x,z,1.35,3.8,()=>{if(kind==='bolt')bolt(x,z,0,z-4);else if(kind==='frost')frost(x,z);else cannon(x,z).rotation.y=.6});
+for(const [kind,x,z] of MAP.towers){const k=index===1&&Math.abs(x)<1?.8:1;own(x,z,1.35*k,3.8,()=>{const g=kind==='bolt'?bolt(x,z,0,z-4):kind==='frost'?frost(x,z):cannon(x,z);if(kind==='cannon')g.rotation.y=.6;g.scale.setScalar(k)})}
 spikes(...MAP.spikes);
 // arrows that light up in turn, showing which way the monsters walk (nine steps of light, each one mesh)
 const arrows=[];{const sh=new T.Shape();sh.moveTo(0,.55);sh.lineTo(.6,-.1);sh.lineTo(.6,-.45);sh.lineTo(0,.15);sh.lineTo(-.6,-.45);sh.lineTo(-.6,-.1);const g=new T.ShapeGeometry(sh);g.rotateX(Math.PI/2);
  const lit=Array.from({length:9},()=>new T.MeshBasicMaterial({color:0xff3f7e,transparent:true,depthWrite:false,side:2})),all=new T.Group();let i=0;
- ROUTES.forEach((ROUTE,ri)=>{for(let d=3;d<END[ri];d+=2){const q=ROUTE.get(d),m=new T.Mesh(g,lit[i++%9]);m.position.set(q.x,.1,q.z);m.rotation.y=Math.atan2(q.dx,q.dz);all.add(m)}})
+ ROUTES.forEach((ROUTE,ri)=>{for(let d=3;d<END[ri];d+=2){const q=ROUTE.get(d);if(ri&&away(q.x,q.z,[ROUTES[0]])<1)continue;const m=new T.Mesh(g,lit[i++%9]);m.position.set(q.x,.1,q.z);m.rotation.y=Math.atan2(q.dx,q.dz);all.add(m)}})
  merge(all);all.userData.dyn=1;S.add(all);arrows.push(...lit)}
 
 /* ---------- batches: one per wall, one per tall thing, one for the rest ---------- */
@@ -155,5 +161,5 @@ function update(dt,cam,hero){clock+=dt;clockU.value=clock;animate(dt);
  // a tall thing turns see-through when it stands between the camera and the hero
  for(const o of occ){let block=false;for(let i=0;i<=20&&!block;i++){const k=i/24,x=c.x+(hero.x-c.x)*k,y=c.y+(1.6-c.y)*k,z=c.z+(hero.z-c.z)*k;block=y>o.y0&&y<o.y1&&Math.hypot(x-o.x,z-o.z)<o.r}fade(o,block?.22:1,dt)}}
 const towers=MAP.towers.map(([kind,x,z])=>({kind,x,z}));
-return{scene:S0,update,moving,clockU,solids,monster,route:ROUTES[0],end:END[0],lantern:LP,spikes:MAP.spikes,towers,start:MAP.hero,sides,occ};
+return{scene:S0,update,moving,clockU,solids,monster,name:MAP.name,routes:ROUTES,ends:END,route:ROUTES[0],lantern:LP,spikes:MAP.spikes,towers,start:MAP.hero,sides,occ};
 }

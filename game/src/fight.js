@@ -32,12 +32,12 @@ function num(x,y,z,n,col){if(layer.childElementCount>14)return;const v=V(x,y,z).
 /* ---------- waves ---------- */
 const barBg=new T.MeshBasicMaterial({color:0x1a0f26,depthTest:false}),barFg=new T.MeshBasicMaterial({color:0xff5d73,depthTest:false}),plane=new T.PlaneGeometry(1,.13);
 const spotGeo=new T.CircleGeometry(.75,16).rotateX(-PI/2),spotM=new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.35,depthWrite:false});
-function spawn(kind,wait,lane){const hp=Math.round(MONSTERS[kind].hp*(1+wave.grow*(wave.n-1))),g=hall.monster(kind),k=g.userData.k,bar=new T.Group(),bg=new T.Mesh(plane,barBg),fg=new T.Mesh(plane,barFg),spot=new T.Mesh(spotGeo,spotM);
+function spawn(kind,wait,lane,way=0){const hp=Math.round(MONSTERS[kind].hp*(1+wave.grow*(wave.n-1))),g=hall.monster(kind),k=g.userData.k,bar=new T.Group(),bg=new T.Mesh(plane,barBg),fg=new T.Mesh(plane,barFg),spot=new T.Mesh(spotGeo,spotM);
  bg.scale.set(1.08,1.5,1);bg.renderOrder=10;fg.renderOrder=11;bar.add(bg,fg);bar.scale.setScalar(k>1.5?2:1);spot.scale.setScalar(k);g.visible=bar.visible=spot.visible=false;S.add(g,bar,spot);
- foes.push({kind,g,bar,fg,spot,k,hp,max:hp,wait,lane,s:0,x:0,z:-28,face:0,dead:0,slow:0,hit:0,bite:0,warn:0,cool:0,knock:0,step:rnd(0,6)})}
+ foes.push({kind,route:hall.routes[way],end:hall.ends[way],g,bar,fg,spot,k,hp,max:hp,wait,lane,s:0,x:0,z:-28,face:0,dead:0,slow:0,hit:0,bite:0,warn:0,cool:0,knock:0,step:rnd(0,6)})}
 function clear(){for(const f of foes)S.remove(f.g,f.bar,f.spot);for(const s of shots)S.remove(s.m);for(const b of bits)S.remove(b.m);foes.length=shots.length=bits.length=0;fx.clear();me.aim=null}
 function start(){clear();lamp.hp=lamp.max;wave.rest=0;wave.note='';const n=8+Math.min(wave.n,6);
- for(let i=0;i<n;i++)spawn(i%3===2?1:0,i*1.1,rnd(-1,1));spawn(2,n*.55,0)}
+ for(let i=0;i<n;i++)spawn(i%3===2?1:0,i*1.1,rnd(-1,1),i%hall.routes.length);spawn(2,n*.55,0)}
 function wake(){me.hp=me.max;me.down=0;body.rotation.x=0;p.y=0}
 // the same wave again from its start, with full health and nothing recharging
 function reset(){clear();hero.stop();if(me.down)home();wake();me.blastWait=me.dodgeWait=me.dodge=0;lamp.hp=lamp.max;wave.rest=2;wave.note='Wave '+wave.n+' starts again'}
@@ -92,17 +92,17 @@ function towerTurn(t,dt){t.wait-=dt;if(t.wait>0)return;let f=null,bd=t.range;for
 /* ---------- monsters ---------- */
 const turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*Math.min(1,k);
 function foeTurn(f,dt){const K=MONSTERS[f.kind];
- if(f.wait>0){f.wait-=dt;if(f.wait<=0){f.g.visible=f.spot.visible=true;pop(0,1,-27,0xc86bff,10)}return}
+ if(f.wait>0){f.wait-=dt;if(f.wait<=0){f.g.visible=f.spot.visible=true;pop(f.route.get(0).x,1,-27,0xc86bff,10)}return}
  if(f.dead){f.dead+=dt;f.g.scale.setScalar(Math.max(.001,f.k*(1-f.dead*3)));f.bar.visible=f.spot.visible=false;f.g.visible=f.dead<.33;return}
  f.slow-=dt;f.hit-=dt;f.cool-=dt;
- const near=!me.down&&Math.hypot(p.x-f.x,p.z-f.z)<reachOf(f),there=f.s>=hall.end;let lean=0;
+ const near=!me.down&&Math.hypot(p.x-f.x,p.z-f.z)<reachOf(f),there=f.s>=f.end;let lean=0;
  if(f.knock>0){f.knock-=dt;f.s=Math.max(0,f.s-9*dt)}
  else if(f.warn>0||near&&f.cool<=0){ // stop, lean back as a warning, then hit
   f.warn+=dt;f.face=Math.atan2(p.x-f.x,p.z-f.z);lean=-.45*Math.min(1,f.warn/.35);
   if(f.warn>=WARN){f.warn=0;f.cool=1.3;f.lunge=.25;if(Math.hypot(p.x-f.x,p.z-f.z)<reachOf(f)+.5)hurtMe(K.hit)}}
  else if(!there){const sp=K.speed*(f.slow>0?.45:1);f.s+=sp*dt;f.step+=dt*sp*3.7}
  else{f.face=Math.atan2(hall.lantern[0]-f.x,hall.lantern[1]-f.z);f.bite-=dt;if(f.bite<=0){f.bite=1.2;f.lunge=.25;lamp.hp=Math.max(0,lamp.hp-K.bite);pop(hall.lantern[0],1.5,hall.lantern[1],0xffc247,8)}}
- const q=hall.route.get(f.s);f.x=q.x-q.dz*f.lane;f.z=q.z+q.dx*f.lane;if(!f.warn&&!there)f.face=Math.atan2(q.dx,q.dz);
+ const q=f.route.get(f.s);f.x=q.x-q.dz*f.lane;f.z=q.z+q.dx*f.lane;if(!f.warn&&!there)f.face=Math.atan2(q.dx,q.dz);
  if(f.lunge>0){f.lunge-=dt;lean=.5}
  f.g.position.set(f.x,Math.abs(Math.sin(f.step))*.22*f.k+(f.knock>0?.8:0),f.z);f.g.rotation.set(lean,turn(f.g.rotation.y,f.face,dt*10),Math.sin(f.step)*.12,'YXZ');
  f.g.scale.setScalar(f.k*(f.hit>0?1.14:1));f.spot.position.set(f.x,.125,f.z);

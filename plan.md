@@ -14,6 +14,8 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | 5 | Flying monsters, Chaos levels, farm mode | |
 | 6 | Ranked, challenges, more heroes, class change, pets, costumes | |
 
+**Postponed by the owner, 1 January 2027:** Google login and online saves through Firebase, in a project under their personal Google account. Ask again when step 3 (loot and saving) starts. The game stays a web app.
+
 # Step 1: the playable hero
 
 **Goal:** you walk the Drake Hunter around the Winding map with your thumbs and fight the mushroom monsters. At the end we know one thing: is the fighting fun?
@@ -33,7 +35,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | Turn the view | drag anywhere else | drag |
 | Info card (asked by the owner) | tap a tower, the lantern, the hero, a monster or the spikes | click |
 | Upgrade a tower | button on its card; free for now, 3 levels | the same |
-| Reset wave, Debug on or off | buttons, top right | the same |
+| Menu, which pauses: map, camera view, Reset wave, Debug (from the arena preview, asked by the owner) | button under the minimap | the same, or P |
 | Zoom | pinch | scroll |
 
 - **3-hit combo:** each tap does the next hit. 1 is a quick shot, 2 a sweep around the hero, 3 a rising blast that knocks small monsters back. Stop tapping and it starts over.
@@ -46,7 +48,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - **Common or legendary:** a button switches the gear, so you can compare the flames and effects in a real fight.
 
 ## What stays simple for now
-- Only the Winding map. Spiral and Two paths return in step 2.
+- All three maps are in, earlier than planned (the owner asked, 1 January 2027). In test runs the towers alone hold Spiral through wave 5 and lose wave 8; on Two paths they hold wave 1 and lose wave 3.
 - The five towers stand where they are now, at half strength, so the hero has enough to fight.
 - Waves repeat. If the lantern goes out, the wave starts over. Winning and losing come in step 2.
 - No loot, levels, music or saving yet. Sound effects come in part C.

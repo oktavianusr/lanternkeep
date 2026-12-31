@@ -47,12 +47,12 @@ check('only the bottom-left quarter walks',q[0]>1&&q.slice(1).every(d=>d<.05),q.
 // a real wave, from a fresh page
 await p.reload();await p.waitForFunction(()=>window.lk);await p.evaluate(()=>{lk.hold(true);lk.run(18)});
 const w=await p.evaluate(()=>({alive:lk.fight.alive().length,stopped:lk.fight.stopped(),calls:lk.renderer.info.render.calls,tris:lk.renderer.info.render.triangles}));check('wave 1 walks in',w.alive>3,JSON.stringify(w));await shot('wave');
-await p.tap('#reset');const r=await p.evaluate(()=>{lk.run(.5);const a=[lk.fight.foes.length,lk.fight.wave.n,lk.fight.lamp.hp];lk.run(4);return[...a,lk.fight.alive().length>0]});
+await p.tap('#menuBtn');await p.tap('#reset');const r=await p.evaluate(()=>{lk.run(.5);const a=[lk.fight.foes.length,lk.fight.wave.n,lk.fight.lamp.hp];lk.run(4);return[...a,lk.fight.alive().length>0]});
 check('reset starts the same wave again',r.join()==='0,1,100,true',r.join());
 const alone=await p.evaluate(()=>{lk.hero.position.set(-9,0,9);let t=0;while(lk.fight.wave.n===1&&!/went out/.test(lk.fight.wave.note)&&t<200){lk.run(1);t++}return[t,lk.fight.wave.note,lk.fight.lamp.hp]});
 console.log('     with no hero help:',JSON.stringify(alone));
 const tough=await p.evaluate(()=>[1,2,5].map(n=>{lk.fight.wave.n=n;lk.fight.reset();lk.run(2.2);return lk.fight.foes[0].max}));
 check('monsters get tougher each wave',tough.join()==='60,81,144',tough.join());
-await p.tap('#debugBtn');check('debug switches off',await p.evaluate(()=>debug.hidden));
+await p.tap('#menuBtn');await p.tap('#debugBtn');await p.tap('#resume');check('debug switches off',await p.evaluate(()=>debug.hidden));
 await p.setViewportSize({width:780,height:884});await p.waitForTimeout(400);await p.evaluate(()=>{lk.fight.reset();lk.run(16)});await p.waitForTimeout(200);await shot('portrait');
 check('no page errors',!errs.length,errs.join(' | '));await b.close();process.exit(bad)})();
