@@ -1,0 +1,14 @@
+const fs0=require('fs');fs0.mkdirSync(__dirname+'/shots',{recursive:true});process.chdir(__dirname+'/shots');
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const TH=__dirname+'/../../node_modules/three';
+(async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-gl=swiftshader','--ignore-gpu-blocklist']});
+const c=await b.newContext({viewport:{width:884,height:768},hasTouch:true,isMobile:true}),p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(TH,r.request().url().split('three@0.188.0/')[1]))}));
+await p.addInitScript('window.hold=true');await p.goto('file://'+__dirname+'/../index.html');await p.waitForFunction('window.lk',null,{timeout:60000});
+const s=await c.newCDPSession(p);
+const st=()=>p.evaluate(()=>{for(let i=0;i<40;i++)lk.controls.update();const o=lk.controls;return{dist:+o.getDistance().toFixed(2),turn:+o.getAzimuthalAngle().toFixed(2),pageZoom:visualViewport.scale}});
+const T=(type,pts)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))});
+const pinch=async(a,z)=>{const f=d=>[[442-d,340],[442+d,340]];await T('touchStart',f(a));for(let i=1;i<=8;i++)await T('touchMove',f(a+(z-a)*i/8));await T('touchEnd',[])};
+console.log('start',await st());await pinch(60,150);console.log('spread fingers',await st());await pinch(160,60);console.log('pinch together',await st());
+await T('touchStart',[[300,340]]);for(let i=1;i<=8;i++)await T('touchMove',[[300+i*20,340]]);await T('touchEnd',[]);console.log('one-finger drag',await st());
+await p.tap('#a2');console.log('errors',errs.length);await b.close()})();

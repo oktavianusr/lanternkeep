@@ -1,0 +1,7 @@
+{
+  "name": "lanternkeep",
+  "private": true,
+  "description": "A 3D tower defense game in the browser. The pages load three.js from the web; the copy here is only for the tests.",
+  "scripts": { "test": "sh _tools/check.sh" },
+  "devDependencies": { "three": "0.188.0" }
+}

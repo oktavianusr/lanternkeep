@@ -1,0 +1,15 @@
+const fs0=require('fs');fs0.mkdirSync(__dirname+'/shots',{recursive:true});process.chdir(__dirname+'/shots');
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const TH=__dirname+'/../../node_modules/three';
+(async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-gl=swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:884,height:768}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(TH,r.request().url().split('three@0.188.0/')[1]))}));
+await p.addInitScript('window.hold=true');await p.goto('file://'+__dirname+'/../index.html');await p.waitForFunction('window.lk',null,{timeout:60000}).catch(()=>{console.log(errs);process.exit(1)});
+const go=async(n,code)=>{await p.evaluate(code);await p.screenshot({path:n+'.png'})};
+const run=s=>`for(let i=0;i<${Math.round(s*60)};i++)lk.step(1/60);lk.draw()`;
+await p.addStyleTag({content:'.bar,#attacks,#gear,#stats{display:none!important}'});
+await p.evaluate(`lk.calm();${run(1)}`);const cam=(a,d)=>`{const h=lk.hero.position,c=lk.controls;c.minDistance=.5;c.target.set(0,1.63,0);c.object.position.set(Math.sin(${a})*${d},1.68,Math.cos(${a})*${d});c.update()}`;
+await go('q0',`lk.face('calm');${cam(0,2)}${run(.02)}`);await go('q1',`${cam(.7,2)}${run(.02)}`);await go('q2',`${cam(1.45,2)}${run(.02)}`);
+await go('q3',`lk.face('smile');${cam(.3,2)}${run(.02)}`);await go('q4',`lk.face('happy');${run(.02)}`);await go('q5',`lk.face('fierce');${run(.02)}`);
+await go('q6',`lk.face('shut');${run(.02)}`);await go('q7',`lk.face('half');${run(.02)}`);await go('q8',`lk.face('calm');${cam(.3,4.2)}${run(.02)}`);
+console.log(errs.join('\n')||'ok');await b.close()})();
