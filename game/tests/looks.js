@@ -10,7 +10,7 @@ await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill(js(path.join(three,r.re
 await p.route('https://fonts.**',r=>r.fulfill({body:'',contentType:'text/css'}));
 await p.route('http://lk.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1)||'index.html';r.fulfill(f.endsWith('.js')?js(path.join(root,f)):{body:fs.readFileSync(path.join(root,f)),contentType:'text/html'})});
 let asked=[];p.on('request',r=>asked.push(r.url()));
-const ready=()=>p.waitForFunction(()=>window.lk),chosen=()=>p.evaluate(()=>[...document.querySelectorAll('#looks button')].find(b=>b.getAttribute('aria-pressed')==='true').textContent);
+const ready=()=>p.waitForFunction(()=>window.lk&&(lk.begin(),true)),chosen=()=>p.evaluate(()=>[...document.querySelectorAll('#looks button')].find(b=>b.getAttribute('aria-pressed')==='true').textContent);
 const painted=()=>p.evaluate(()=>{let n=0;lk.scene.traverse(o=>{if(o.material?.isMeshToonMaterial)n++});return n===0});
 await p.goto('http://lk.test/');await ready();
 check('opens in the old look',await chosen()==='Old'&&!await painted());

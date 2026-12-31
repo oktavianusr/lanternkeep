@@ -9,7 +9,7 @@ const js=f=>({body:fs.readFileSync(f),contentType:'text/javascript',headers:{'ac
 await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill(js(path.join(three,r.request().url().split('three@0.188.0/')[1]))));
 await p.route('https://fonts.**',r=>r.abort());
 await p.route('http://lk.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1)||'index.html';r.fulfill(f.endsWith('.js')?js(path.join(root,f)):{body:fs.readFileSync(path.join(root,f)),contentType:'text/html'})});
-await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk,null,{timeout:60000});p.setDefaultTimeout(60000);
+await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk&&(lk.begin(),true),null,{timeout:60000});p.setDefaultTimeout(60000);
 const check=(name,ok,info='')=>{console.log(ok?'ok  ':'FAIL',name,info);if(!ok)bad=1};
 const at=()=>p.evaluate(()=>[+lk.hero.position.x.toFixed(2),+lk.hero.position.z.toFixed(2)]);
 const run=s=>p.evaluate(s=>lk.run(s),s),shot=n=>p.screenshot({path:`${shots}/${n}.png`});

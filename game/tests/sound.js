@@ -1,0 +1,34 @@
+// The sounds: silent until the first tap, every file loads, each moment in a fight plays its own sound, and the menu's Sound button turns them off for good.
+const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const root=path.join(__dirname,'..'),three=path.join(__dirname,'../../node_modules/three'),shots=path.join(__dirname,'shots');
+(async()=>{fs.mkdirSync(shots,{recursive:true});let bad=0;const check=(name,ok,info='')=>{console.log(ok?'ok  ':'FAIL',name,typeof info==='string'?info:JSON.stringify(info));if(!ok)bad=1};
+const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const c=await b.newContext({viewport:{width:884,height:780},hasTouch:true}),p=await c.newPage(),errs=[];p.setDefaultTimeout(60000);
+p.on('pageerror',e=>errs.push(e.message));
+const js=f=>({body:fs.readFileSync(f),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}});
+await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill(js(path.join(three,r.request().url().split('three@0.188.0/')[1]))));
+await p.route('https://fonts.**',r=>r.fulfill({body:'',contentType:'text/css'}));
+await p.route('http://lk.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1)||'index.html';r.fulfill(f.endsWith('.js')?js(path.join(root,f)):{body:fs.readFileSync(path.join(root,f)),contentType:f.endsWith('.html')?'text/html':'application/octet-stream'})});
+const open=()=>p.goto('http://lk.test/').then(()=>p.waitForFunction(()=>window.lk&&!document.getElementById('start').hidden)),state=()=>p.evaluate(()=>lk.sound.state());
+await open();check('silent before the first tap',!(await state()).running);await p.screenshot({path:shots+'/start-tap.png'});
+await p.setViewportSize({width:360,height:740});await p.waitForTimeout(300);await p.screenshot({path:shots+'/start-tap-360.png'});await p.setViewportSize({width:884,height:780});
+await p.tap('#start');check('the tap starts the game',await p.evaluate(()=>document.getElementById('start').hidden));
+await p.waitForFunction(()=>{const s=lk.sound.state();return s.running&&Object.entries(lk.sound.kinds).every(([k,[n]])=>s.ready[k]===n)});check('every sound file loads',true,(await state()).ready);
+// each moment, one at a time: what was played because of it
+const heard=await p.evaluate(async()=>{lk.hold(true);lk.build.show(false);const F=lk.fight,H=lk.hero.position,R=lk.hall.route,S=lk.sound.played,out={},real=lk.renderer.render;lk.renderer.render=()=>{};
+ const during=async(name,act)=>{await new Promise(r=>setTimeout(r,1100));const was={...S};act();out[name]=Object.keys(S).filter(k=>S[k]!==was[k]).sort().join(' ')};
+ const foe=(gap,hp=1e6)=>{F.calm();Object.assign(F.me,{hp:2000,down:0,safe:0,dodge:0,blastWait:0,combo:0,comboT:0});const s=R.len-22,f=F.spawnAt(0,s+gap);lk.run(.05);f.hp=f.max=hp;f.cool=99;f.slow=99;const q=R.get(s);H.set(q.x,0,q.z);lk.hero.rotation.y=Math.atan2(f.x-q.x,f.z-q.z);return f};
+ await during('wave',()=>F.start());F.calm();
+ await during('dodge',()=>{lk.do.dodge();lk.run(1.2)});
+ foe(2.2);await during('shot',()=>{lk.do.attack();lk.run(.45)});
+ await during('sweep',()=>{lk.do.attack();lk.run(.5)});
+ await during('rise',()=>{lk.do.attack();lk.run(.6)});lk.run(1.5);
+ foe(3);await during('blast',()=>{lk.do.blast();lk.run(1.4)});lk.run(1);
+ const weak=foe(3,1);await during('defeat',()=>F.hurt(weak,5,'#fff'));
+ const near=foe(1.2);near.warn=near.cool=0;await during('warn and hurt',()=>lk.run(1));
+ F.calm();H.set(9,0,9);const biter=F.spawnAt(0,R.len);await during('lantern',()=>lk.run(1.5));
+ lk.renderer.render=real;return out});
+for(const [name,want] of Object.entries({wave:'wave',dodge:'dodge',shot:'hit shot',sweep:'hit sweep',rise:'hit rise',blast:'blast hit',defeat:'defeat','warn and hurt':'hurt warn',lantern:'lantern'}))check(name,heard[name]===want,heard[name]);
+await p.evaluate(()=>lk.hold(false));await p.tap('#menuBtn');await p.screenshot({path:shots+'/menu-sound.png'});await p.tap('#soundBtn');const off=await state();check('the Sound button turns it off',!off.on&&off.loud===0);
+await open();await p.tap('#start');const again=await state();check('it stays off next time',!again.on&&again.loud===0);
+check('no page errors',!errs.length,errs.join(' | '));await b.close();process.exit(bad)})();

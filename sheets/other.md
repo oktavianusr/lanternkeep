@@ -20,7 +20,7 @@ The very first idea, set outdoors.
 
 ## Test sounds
 
-Not in the game yet. The owner picked one of each pair. Open a file and press the download button to hear it.
+The owner picked one of each pair, and those three are in the game. Open a file and press the download button to hear it.
 
 | Sound | A | B | Picked |
 |---|---|---|---|

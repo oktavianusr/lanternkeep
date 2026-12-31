@@ -8,6 +8,7 @@ import {makeDebug} from './debug.js';
 import {makeMinimap} from './minimap.js';
 import {makeBuild} from './build.js';
 import {OLD,setLook} from './style.js';
+import {makeSound} from './sound.js';
 
 const $=id=>document.getElementById(id);
 const SPEED=7,RADIUS=.6,SIZE=1.3,PI=Math.PI;
@@ -26,7 +27,7 @@ p.set(hall.start[0]+(mapNow?0:1.5),0,hall.start[1]+(mapNow?0:3));body.rotation.y
 renderer.shadowMap.needsUpdate=true;
 const spot=new T.Mesh(new T.CircleGeometry(.75,24),new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.4,depthWrite:false}));
 spot.rotation.x=-PI/2;scene.add(spot);
-const fight=makeFight(hall,hero,camera,$('nums')),me=fight.me,info=makeInfo(hall,hero,fight,camera,$);
+const sound=makeSound($),fight=makeFight(hall,hero,camera,$('nums'),sound.play),me=fight.me,info=makeInfo(hall,hero,fight,camera,$);
 const build=makeBuild(hall,fight,body,$);
 const minimap=makeMinimap(hall,fight,body,$('map'));
 const debug=makeDebug(renderer,()=>fight.alive().length+' · '+scene.children.length,$);
@@ -132,8 +133,11 @@ target.copy(p).setY(2);
 let then=0,held=false;
 renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();const still=frozen();if(!still)step(Math.min(.05,raw));const b=performance.now();if(!still||stale)draw();stale=false; // a paused picture is not drawn again and again
  debug.frame(raw,b-a,performance.now()-b)});
-build.show(true);$('loading').remove();
+build.show(true);$('loading').remove();$('start').hidden=false;
+// the first tap or key starts the sound
+const begin=()=>{sound.begin();$('start').hidden=true;removeEventListener('keydown',begin)};
+$('start').onclick=begin;addEventListener('keydown',begin);
 
 // for the tests: stop the loop and advance time by hand
 window.lk={hold:v=>held=v,run(sec){for(let i=0;i<Math.round(sec*60);i++)step(1/60);draw()},keys,look,view(y,q,d){yaw=y;pitch=q;dist=d},do:DO,jump,
- hero:body,hall,fight,info,build,renderer,scene,camera};
+ hero:body,hall,fight,info,build,sound,begin,renderer,scene,camera};

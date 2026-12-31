@@ -9,7 +9,7 @@ const js=f=>({body:fs.readFileSync(f),contentType:'text/javascript',headers:{'ac
 await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill(js(path.join(three,r.request().url().split('three@0.188.0/')[1]))));
 await p.route('https://fonts.**',r=>r.fulfill({body:'',contentType:'text/css'}));
 await p.route('http://lk.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1)||'index.html';r.fulfill(f.endsWith('.js')?js(path.join(root,f)):{body:fs.readFileSync(path.join(root,f)),contentType:'text/html'})});
-await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk,null,{timeout:60000});
+await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk&&(lk.begin(),true),null,{timeout:60000});
 const check=(name,ok,info='')=>{console.log(ok?'ok  ':'FAIL',name,info);if(!ok)bad=1},shot=n=>p.screenshot({path:`${shots}/${n}.png`});
 check('start with no towers and 400 oil',await p.evaluate(()=>!lk.fight.towers.length&&lk.fight.bank.oil===400&&!lk.fight.wave.on));
 await p.waitForTimeout(2500);check('debug panel shows speed and network',/Frames per second/.test(await p.textContent('#debug'))&&/Reply time/.test(await p.textContent('#debug')));
@@ -61,7 +61,7 @@ check('each knock-out in a wave lasts longer, up to 15 s',falls.join()==='5,8,11
 const soon=await p.evaluate(()=>{const F=lk.fight;F.wave.rest=12.3;lk.run(0);F.bank.oil=100;lk.run(1/60);const label=go.textContent;F.start();const a=F.bank.oil,again=F.early();F.reset();return[label,a,again,F.bank.oil,F.early()]});
 check('starting early pays 1 oil a second, once',soon.join()==='Start wave 1 · +13 oil,113,0,113,0',soon.join());
 // a real wave, from a fresh page
-await p.reload();await p.waitForFunction(()=>window.lk);await p.evaluate(()=>{lk.hold(true);lk.run(1);lk.build.choose('bolt')});await shot('build');const placed=await p.evaluate(()=>{lk.hero.position.set(-1,0,-.8);lk.hero.rotation.y=Math.PI;lk.run(.2);place.click();return[lk.fight.towers.length,lk.fight.bank.oil,lk.fight.wave.on]});check('the Place button builds in front of the hero, and no wave starts by itself',placed.join()==='1,280,false',placed.join());
+await p.reload();await p.waitForFunction(()=>window.lk&&(lk.begin(),true));await p.evaluate(()=>{lk.hold(true);lk.run(1);lk.build.choose('bolt')});await shot('build');const placed=await p.evaluate(()=>{lk.hero.position.set(-1,0,-.8);lk.hero.rotation.y=Math.PI;lk.run(.2);place.click();return[lk.fight.towers.length,lk.fight.bank.oil,lk.fight.wave.on]});check('the Place button builds in front of the hero, and no wave starts by itself',placed.join()==='1,280,false',placed.join());
 await p.tap('#go');await p.evaluate(()=>{lk.run(16)});
 const w=await p.evaluate(()=>({alive:lk.fight.alive().length,stopped:lk.fight.stopped(),calls:lk.renderer.info.render.calls,tris:lk.renderer.info.render.triangles}));check('wave 1 walks in',w.alive>5,JSON.stringify(w));await shot('wave');
 await p.tap('#menuBtn');await p.tap('#reset');const r=await p.evaluate(()=>{lk.run(.5);const F=lk.fight;return[F.foes.length,F.wave.n,F.lamp.hp,F.bank.oil,F.towers.length,F.wave.on]});

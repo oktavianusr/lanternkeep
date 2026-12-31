@@ -55,7 +55,7 @@ export const HITS={shot:400,sweep:500,rise:900,blast:2400},BLAST_WAIT=8,TOP_LEVE
 export const big=n=>Math.ceil(n).toLocaleString('en');
 const FALL=.45,LIE=.7,SINK=.4,WARN=.6,PI=Math.PI;
 
-export function makeFight(hall,hero,camera,layer){
+export function makeFight(hall,hero,camera,layer,play){
 const S=hall.scene,V=(x,y,z)=>new T.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a),fx=makeEffects(S),body=hero.group;
 const me={hp:2000,max:2000,down:0,safe:0,dodge:0,dodgeWait:0,blastWait:0,combo:0,comboT:0,aim:null,flash:0,shake:0,dx:0,dz:0};
 // every wave, monsters have this much more of their first-wave health
@@ -84,7 +84,7 @@ function spawn(kind,wait,lane,way=0,boss=false){const hp=Math.round(MONSTERS[kin
 function clear(){for(const f of foes)S.remove(f.g,f.bar,f.spot);for(const s of shots)S.remove(s.m);for(const b of bits)S.remove(b.m);for(const u of puddles)S.remove(u.m);foes.length=shots.length=bits.length=puddles.length=0;fx.clear();moves.clear();me.aim=null}
 // starting before the break is over pays 1 oil for every second left
 const early=()=>wave.on?0:Math.min(OIL.early,Math.max(0,Math.ceil(wave.rest)));
-function start(){if(wave.on)return;clear();bank.oil+=early();saved={oil:bank.oil,towers:towers.map(({kind,x,z,k,level,paid,fresh,strong,branch})=>({kind,x,z,k,level,paid,fresh,strong,branch}))};for(const t of towers)t.fresh=0;wave.falls=0;lamp.hp=lamp.max;wave.on=true;wave.won=false;wave.rest=0;wave.note='';
+function start(){if(wave.on)return;clear();bank.oil+=early();saved={oil:bank.oil,towers:towers.map(({kind,x,z,k,level,paid,fresh,strong,branch})=>({kind,x,z,k,level,paid,fresh,strong,branch}))};for(const t of towers)t.fresh=0;wave.falls=0;lamp.hp=lamp.max;wave.on=true;wave.won=false;wave.rest=0;wave.note='';play('wave');
  for(const m of wavePlan(wave.n,hall.routes.length))spawn(m.kind,m.wait,m.kind===2?0:rnd(-1,1),m.way,m.boss)}
 // after winning: on to waves without an end
 function onward(){if(!wave.won)return;wave.won=false;wave.rest=BREAK}
@@ -99,9 +99,9 @@ function home(){p.set(hall.lantern[0]-3.4,0,hall.lantern[1]+2.6)}
 const stops=(f,from)=>f.K.shield&&from&&Math.cos(Math.atan2(from.x-f.x,from.z-f.z)-f.g.rotation.y)>.35;
 function hurt(f,n,col,hot,from){if(f.dead||f.wait>0)return;if(from===p)moves.struck(f);
  if(stops(f,from)){if(!(f.clang>0)){f.clang=.25;num(f.x,2.4*f.k,f.z,'Blocked','#ffd97a');pop(f.x+Math.sin(f.g.rotation.y)*1.6*f.k,1,f.z+Math.cos(f.g.rotation.y)*1.6*f.k,0xffd257,5,3)}return}
- if(hot&&f.tarred>0)f.fire=4;f.hp-=n;f.hit=.15;num(f.x,mid(f)+1.3*f.k,f.z,big(n),col);
- if(f.hp<=0){f.hp=0;f.dead=.001;stopped++;const pay=MONSTERS[f.kind].oil;bank.oil+=pay;num(f.x,mid(f)+1.3*f.k+.9,f.z,'+'+pay+' oil','#ffc247');pop(f.x,mid(f),f.z,f.k>1.5?0xc86bff:0xfff4e8,f.k>1.5?34:14,f.k>1.5?8:5)}}
-function hurtMe(n){if(me.down||me.safe>0)return;me.hp=Math.max(0,me.hp-n);me.flash=1;me.shake=.15;num(p.x,3.6,p.z,'-'+big(n),'#ff7a8a');
+ if(from===p)play('hit');if(hot&&f.tarred>0)f.fire=4;f.hp-=n;f.hit=.15;num(f.x,mid(f)+1.3*f.k,f.z,big(n),col);
+ if(f.hp<=0){f.hp=0;f.dead=.001;stopped++;play('defeat');const pay=MONSTERS[f.kind].oil;bank.oil+=pay;num(f.x,mid(f)+1.3*f.k+.9,f.z,'+'+pay+' oil','#ffc247');pop(f.x,mid(f),f.z,f.k>1.5?0xc86bff:0xfff4e8,f.k>1.5?34:14,f.k>1.5?8:5)}}
+function hurtMe(n){if(me.down||me.safe>0)return;me.hp=Math.max(0,me.hp-n);me.flash=1;me.shake=.15;play('hurt');num(p.x,3.6,p.z,'-'+big(n),'#ff7a8a');
  if(!me.hp){me.down=Math.min(15,5+3*wave.falls++);me.dodge=0;hero.stop();queue=null}}
 
 /* ---------- the hero's attacks ---------- */
@@ -109,7 +109,7 @@ const ahead=()=>[Math.sin(body.rotation.y),Math.cos(body.rotation.y)];
 // the nearest monster in front; one right behind counts only when it is close
 function aim(){const [fx_,fz]=ahead();let best=null,bd=99;for(const f of alive()){const x=f.x-p.x,z=f.z-p.z,d=Math.hypot(x,z)||.01,front=(x*fx_+z*fz)/d>-.17;if(d<(front?11:4)&&d<bd){best=f;bd=d}}me.aim=best}
 function press(what){if(me.down||me.dodge>0&&what!=='dodge')return;
- if(what==='dodge'){if(me.dodgeWait>0)return;hero.stop();queue=null;me.dodge=.4;me.safe=.25;me.dodgeWait=1;me.aim=null;[me.dx,me.dz]=ahead();return}
+ if(what==='dodge'){if(me.dodgeWait>0)return;hero.stop();queue=null;play('dodge');me.dodge=.4;me.safe=.25;me.dodgeWait=1;me.aim=null;[me.dx,me.dz]=ahead();return}
  if(what==='blast'&&me.blastWait>0)return;
  const name=what==='blast'?'blast':'hit'+((me.comboT>0?me.combo:0)+1);
  if(!hero.act(name)){queue=what;queueT=.25;return}
@@ -220,7 +220,7 @@ function foeTurn(f,dt){const K=f.K;
   if(f.warn>=WARN){f.warn=0;f.cool=1.3;f.lunge=.25;if(Math.hypot(p.x-f.x,p.z-f.z)<reachOf(f)+.15&&!(f.kind===2&&p.y>.5))hurtMe(K.hit)}}
  else if(guard){}
  else if(!there&&!(f.hold&&f.s>=f.hold)){const sp=K.speed*Math.min(f.slow>0?.45:1,1-f.sticky);f.s+=sp*dt;f.step+=dt*sp*3.7}
- else if(there){f.face=Math.atan2(hall.lantern[0]-f.x,hall.lantern[1]-f.z);f.bite-=dt;if(f.bite<=0){f.bite=1.2;f.lunge=.25;lamp.hp=Math.max(0,lamp.hp-K.bite);pop(hall.lantern[0],1.5,hall.lantern[1],0xffc247,8)}}
+ else if(there){f.face=Math.atan2(hall.lantern[0]-f.x,hall.lantern[1]-f.z);f.bite-=dt;if(f.bite<=0){f.bite=1.2;f.lunge=.25;lamp.hp=Math.max(0,lamp.hp-K.bite);play('lantern');pop(hall.lantern[0],1.5,hall.lantern[1],0xffc247,8)}}
  if(!f.free){const q=f.route.get(f.s);f.x=q.x-q.dz*f.lane;f.z=q.z+q.dx*f.lane;if(guard)f.face=toMe;else if(!f.warn&&!there)f.face=Math.atan2(q.dx,q.dz)}
  if(f.lunge>0){f.lunge-=dt;lean=.5}
  const now=f.g.rotation.y,to=K.shield?now+Math.max(-1.6*dt,Math.min(1.6*dt,Math.atan2(Math.sin(f.face-now),Math.cos(f.face-now)))):turn(now,f.face,dt*10);
@@ -234,13 +234,13 @@ function update(dt,events){
  for(const n of ['safe','dodge','dodgeWait','blastWait','comboT','shake'])me[n]=Math.max(0,me[n]-dt);me.flash=Math.max(0,me.flash-dt*3);
  if(me.down){me.down-=dt;if(me.down<=0){home();wake()}}
  if(queue&&(queueT-=dt)>0)press(queue);else queue=null;
- for(const e of events)if(!me.down)DO[e]();
+ for(const e of events)if(!me.down){play(e);DO[e]()}
  const m=hero.fighting();if(m&&m.name==='blast'&&m.t<.72&&Math.random()<dt*40){const o=V(rnd(-1,1),rnd(-.6,.8),rnd(-1,1)).normalize();fx.burstFlame(hero.tip().add(o),.2,.36,o.multiplyScalar(-3.2),.3)}
  if(!calm){
   if(!wave.on){if(wave.rest>0){wave.rest-=dt;if(wave.rest<BREAK-4)wave.note='';if(wave.rest<=0)start()}}
   else if(lamp.hp<=0){reset();wave.note='The lantern went out. Try wave '+wave.n+' again'}
   else if(foes.length&&foes.every(f=>f.gone)){clear();const pay=waveOil(wave.n);wave.on=false;wave.won=wave.n===WAVES;wave.n++;wave.rest=wave.won?0:BREAK;bank.oil+=pay;for(const t of towers)if(t.kind==='gate')t.held=t.up=0;wave.note=wave.won?'':'Wave cleared! +'+pay+' oil';if(!me.down)me.hp=me.max}}
- moves.update(dt);puddleTurn(dt);gateTurn(dt);for(const f of foes)foeTurn(f,dt);for(const t of towers){t.rung-=dt;towerTurn(t,dt)}
+ moves.update(dt);puddleTurn(dt);gateTurn(dt);for(const f of foes){const quiet=!f.warn;foeTurn(f,dt);if(quiet&&f.warn>0&&!f.dead)play('warn')}for(const t of towers){t.rung-=dt;towerTurn(t,dt)}
  for(let i=zaps.length-1;i>=0;i--)if((zaps[i].left-=dt)<=0){S.remove(zaps[i].m);zaps.splice(i,1)}
  for(let i=shots.length-1;i>=0;i--){const s=shots[i],d=V(s.f.x,mid(s.f),s.f.z).sub(s.m.position),L=d.length(),k=s.speed*dt;if(L<=k||s.f.dead>.3){if(!s.f.dead)s.land(s.f);pop(s.m.position.x,s.m.position.y,s.m.position.z,s.c,4,3);S.remove(s.m);shots.splice(i,1)}else{s.m.position.addScaledVector(d,k/L);s.m.rotation.x+=dt*9}}
  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.t-=dt;if(b.t<=0){S.remove(b.m);bits.splice(i,1);continue}b.vy-=9*dt;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.m.scale.setScalar(b.s*b.t/b.life)}

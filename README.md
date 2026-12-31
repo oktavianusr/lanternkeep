@@ -101,13 +101,13 @@ The whole game is large: a rough guess is over 30 million tokens, spread over mo
 
 ## What comes next
 
-The build order and the plan for the current step are in [plan.md](plan.md). In short: tune the fight and add sound, then loot and saving, enchanting and the tavern, flying monsters and Chaos, and last ranked play and more heroes.
+The build order and the plan for the current step are in [plan.md](plan.md). In short: tune the fight and the sound, then loot and saving, enchanting and the tavern, flying monsters and Chaos, and last ranked play and more heroes.
 
 Still to do before loot:
 
 - The owner's verdict after playing: the fighting, the new towers and monsters, and smoothness on the Fold in both looks.
 - A balance test on all three maps, now that the new towers and monsters are in.
-- Sound effects. Six test sounds are made and the owner has picked three; none are in the game yet.
+- The owner's verdict on the sound effects, which are in the game now. The towers have no sounds yet.
 - A button to switch between common and legendary gear.
 
 Designed, but not in the game yet:
@@ -124,6 +124,7 @@ Designed, but not in the game yet:
 | [game/](game/CONTEXT.md) | the playable game and its tests |
 | `maps/` | a 3D preview of four proposed maps |
 | [sheets/](sheets/CONTEXT.md) | the category pages, the design sheets, and the tools that draw them |
+| `game/sounds/` | the sounds the game plays |
 | `sounds/test/` | the six test sounds and their listening page |
 | [plan.md](plan.md) | the build order, where it stands, and the plan for the current step |
 | [_shared/](_shared/game-design.md) | the design, the [style guide](_shared/style-guide.md), the hero's look and the working rules |

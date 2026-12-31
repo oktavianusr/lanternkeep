@@ -9,7 +9,7 @@ const js=f=>({body:fs.readFileSync(f),contentType:'text/javascript',headers:{'ac
 await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill(js(path.join(three,r.request().url().split('three@0.188.0/')[1]))));
 await p.route('https://fonts.**',r=>r.fulfill({body:'',contentType:'text/css'}));
 await p.route('http://lk.test/**',r=>{const f=new URL(r.request().url()).pathname.slice(1)||'index.html';r.fulfill(f.endsWith('.js')?js(path.join(root,f)):{body:fs.readFileSync(path.join(root,f)),contentType:'text/html'})});
-await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk);
+await p.goto('http://lk.test/');await p.waitForFunction(()=>window.lk&&(lk.begin(),true));
 const check=(name,ok,info='')=>{console.log(ok?'ok  ':'FAIL',name,info);if(!ok)bad=1},shot=n=>p.screenshot({path:`${shots}/${n}.png`});
 await p.evaluate(()=>{lk.hold(true);debug.hidden=true;
  // no drawing while only the rules are tested: a picture for every small step takes minutes

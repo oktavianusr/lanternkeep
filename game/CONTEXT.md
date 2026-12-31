@@ -3,7 +3,7 @@
 One job: the game the owner plays. Step 1: walk the Drake Hunter around the three maps, fight waves of monsters, and tap things for their numbers.
 
 ## Inputs
-- Working: `index.html` and `src/` (`main.js` controls and loop, `hall.js`, `look.js` the painted look: surfaces and models of the hall, `look-old.js` the old flat look, `style.js` which of the two is on, `defense-models.js` the towers that change shape as they grow (the design sheets draw from it too), `monster-models.js` the six new monsters, light enough for the phone, `foe-moves.js` how they move and fight, `hero.js`, `fight.js` waves, attacks and towers, `build.js` placing towers, `info.js` tap cards, `minimap.js`, `debug.js` speed panel, `effects.js`, `merge.js`)
+- Working: `index.html` and `src/` (`main.js` controls and loop, `hall.js`, `look.js` the painted look: surfaces and models of the hall, `look-old.js` the old flat look, `style.js` which of the two is on, `defense-models.js` the towers that change shape as they grow (the design sheets draw from it too), `monster-models.js` the six new monsters, light enough for the phone, `foe-moves.js` how they move and fight, `hero.js`, `fight.js` waves, attacks and towers, `build.js` placing towers, `info.js` tap cards, `minimap.js`, `debug.js` speed panel, `effects.js`, `sound.js` which sound plays, how loud and how often, `merge.js`) and `sounds/`
 - Reference (every run): `../plan.md`
 
 ## Process
@@ -15,4 +15,4 @@ One job: the game the owner plays. Step 1: walk the Drake Hunter around the thre
 - The owner's public game, which updates from GitHub: https://oktavianusr.github.io/lanternkeep/game/
 
 ## Check
-`tests/walk.js`, `tests/fight.js`, `tests/defenses.js`, `tests/monsters.js`, `tests/maps.js` and `tests/looks.js` print no `FAIL` line. Smoothness on the Fold is judged by the owner, using the Debug panel.
+`tests/walk.js`, `tests/fight.js`, `tests/defenses.js`, `tests/monsters.js`, `tests/maps.js`, `tests/looks.js` and `tests/sound.js` print no `FAIL` line. Smoothness on the Fold is judged by the owner, using the Debug panel, and so is how the sounds sound.

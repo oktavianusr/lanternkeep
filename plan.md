@@ -56,7 +56,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - Six new monsters are in (the owner's pick from [sheet 17](sheets/monsters/17-monsters.jpg), 1 January 2027): Bramble Hound from wave 2, Shield Beetle and Thistle Slinger from wave 3, Soot Bats from wave 4, Candle Priest and Ember Wisp from wave 5. They take the place of mushrooms. Which wave brings which is Claude's suggestion.
 - If the lantern goes out, you go back to just before that wave, with the oil and towers you had then.
 - The menu switches between the old and the new graphics; the game starts with the old ones (the owner, 1 January 2027).
-- No loot, levels, music or saving yet. Sound effects come in part C.
+- No loot, levels, music or saving yet. Sound effects are in (1 January 2027).
 
 ## Built in three parts, each one you can play
 
@@ -69,7 +69,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 I stop after each part and wait for what you say. If A is not smooth, that gets fixed before B.
 
 ## Sound effects, in part C
-Added once the attack timing is settled. Made with the `earshot` skill.
+In the game since 1 January 2027, waiting for the owner's ear. Made with the `earshot` skill; the files are in `game/sounds/`, and how loud each one is stands at the top of `game/src/sound.js`.
 Six test sounds are in `sounds/test/` and on the page [Menus and sounds](sheets/other.md), where they picked, on 31 December 2026: crossbow shot **A** (`shot-a.mp3`), dragon blast **B** (`blast-b.mp3`, a dragon roar with a rush of fire), monster hit **A** (`hit-a.mp3`).
 
 | For | Sounds |
@@ -78,9 +78,10 @@ Six test sounds are in `sounds/test/` and on the page [Menus and sounds](sheets/
 | Monsters | hit, defeated, warning before an attack |
 | Arena | lantern being hit, new wave, quiet hall ambience |
 
-- Legendary gear gets deeper, fiery versions of the attack sounds.
-- Sounds that repeat get several takes, so they don't grate.
-- The game opens with "Tap to start", because browsers allow sound only after a tap. There is a mute button.
+- Legendary gear gets deeper, fiery versions of the attack sounds. Not made yet: the game has no legendary gear to switch to.
+- The towers are still silent: they were not on this list. The hit sound plays for the hero's hits only.
+- Sounds that repeat get several takes, so they don't grate. The monster hit is the picked file itself, played a little higher or lower each time.
+- The game opens with "Tap to start", because browsers allow sound only after a tap. There is a mute button: Sound, in the menu. It remembers the choice.
 - The owner judges the sounds by ear; Claude can't hear them.
 
 ## Starting numbers
