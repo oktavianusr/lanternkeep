@@ -68,6 +68,16 @@ await p.tap('#menuBtn');await p.tap('#reset');const r=await p.evaluate(()=>{lk.r
 check('reset goes back to just before the wave, with its oil and towers',r.join()==='0,1,100,280,1,false',r.join());
 const tough=await p.evaluate(()=>[1,2,5].map(n=>{lk.fight.wave.n=n;lk.fight.reset();lk.fight.start();lk.run(.1);const m=lk.fight.foes[0].max;return m}));
 check('monsters get tougher each wave',tough.join()==='1200,1620,2880',tough.join());
+// the preview tells the truth, waves pay more each time, and wave 6 wins the map
+const said=await p.evaluate(()=>{const F=lk.fight;F.reset();F.wave.n=6;lk.run(1/60);const box=[...nextRows.children].map(e=>e.textContent).join(),title=nextTitle.textContent;F.start();lk.run(1/60);const n={};for(const f of F.foes){const k=[0,1].includes(f.kind)?['Small mushroom','Medium mushroom'][f.kind]:f.boss?'Boss mushroom':'Big mushroom';n[k]=(n[k]||0)+1}return[title,box,Object.entries(n).flat().join(),next.hidden,F.foes.find(f=>f.boss).max]});
+check('the preview shows what really comes, and hides in the wave',said[0]==='Wave 6 brings'&&said[1]===said[2]&&said[3]===true,said.join(' | '));
+check('the boss has twice the health',said[4]===46200,said[4]);
+const kill=()=>p.evaluate(()=>{const F=lk.fight,a=F.bank.oil;let owed=0;for(const f of F.foes)if(!f.dead){f.dead=5;f.gone=true}lk.run(1/60);return[F.bank.oil-a,F.wave.won,win.hidden,F.wave.n]});
+const w6=await kill();await shot('win');check('wave 6 pays 175 and wins the map',w6.join()==='175,true,false,7',w6.join());
+await p.tap('#onward');const on=await p.evaluate(()=>{lk.run(1/60);return[lk.fight.wave.won,win.hidden,Math.ceil(lk.fight.wave.rest),nextTitle.textContent]});check('Keep going leads to wave 7 after a break',on.join()==='false,true,30,Wave 7 brings',on.join());
+const w1=await p.evaluate(()=>{lk.fight.reset();lk.fight.wave.n=1;lk.fight.start();lk.run(1/60)}).then(kill),w2=await p.evaluate(()=>{lk.fight.wave.rest=0;lk.fight.start();lk.run(1/60)}).then(kill);
+check('waves pay 50, then 75',w1[0]===50&&w2[0]===75&&!w1[1]&&!w2[1],w1+' | '+w2);
+await p.evaluate(()=>{lk.fight.reset();lk.run(1/60)});
 await p.tap('#menuBtn');await p.tap('#debugBtn');await p.tap('#resume');check('debug switches off',await p.evaluate(()=>debug.hidden));
 await p.setViewportSize({width:780,height:884});await p.waitForTimeout(400);await p.evaluate(()=>{lk.fight.reset();lk.build.show(true);lk.build.choose('cannon');lk.run(1)});await p.waitForTimeout(200);await shot('portrait');
 check('no page errors',!errs.length,errs.join(' | '));await b.close();process.exit(bad)})();

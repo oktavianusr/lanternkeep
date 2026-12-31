@@ -12,8 +12,15 @@ export const TOWERS={
  frost:{name:'Frost tower',price:130,space:1,dmg:125,every:1.4,range:9.5,y:3,does:'Slows a monster for 2 seconds'},
  cannon:{name:'Cannon',price:240,space:2,dmg:500,every:3,range:11,y:1.7,does:'Hits every monster around the target'},
  spikes:{name:'Spike trap',price:120,space:1,dmg:150,every:.6,range:1.4,y:0,does:'Goes on the road. Hurts everyone who walks over it'}};
-// oil: what you start with, what a cleared wave pays, how much fits, what selling gives back, and the most for starting early (1 a second). Prices and pay come from ../../sheets/source/defenses.js
-export const OIL={start:400,wave:50,space:12,back:.7,early:30},BREAK=30;
+// oil: what you start with, what a cleared wave pays and how much more each next one does, how much fits, what selling gives back, and the most for starting early (1 a second). Prices and pay come from ../../sheets/source/defenses.js
+export const OIL={start:400,wave:50,more:25,space:12,back:.7,early:30},BREAK=30;
+// a map is won after this many waves; the last one brings the boss, with this many times the health
+export const WAVES=6,BOSS=2;
+export const waveOil=n=>OIL.wave+OIL.more*(n-1);
+// who comes in a wave: which monster, how many seconds in, by which way
+export function wavePlan(n,ways){const count=8+Math.min(n,6),list=[];
+ for(let i=0;i<count;i++)list.push({kind:i%3===2?1:0,wait:i*1.1,way:i%ways});
+ list.push({kind:2,wait:count*.55,way:0,boss:n%WAVES===0});return list}
 const round5=n=>Math.round(n/5)*5;
 export const upgradePrice=t=>round5(t.price*(t.level===1?.75:1.25));
 // how strong a tower is at a level: level 2 adds 60%, level 3 another 100%
@@ -29,7 +36,7 @@ export function makeFight(hall,hero,camera,layer){
 const S=hall.scene,V=(x,y,z)=>new T.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a),fx=makeEffects(S),body=hero.group;
 const me={hp:2000,max:2000,down:0,safe:0,dodge:0,dodgeWait:0,blastWait:0,combo:0,comboT:0,aim:null,flash:0,shake:0,dx:0,dz:0};
 // every wave, monsters have this much more of their first-wave health
-const lamp={hp:100,max:100},wave={n:1,on:false,rest:0,note:'',grow:.35,falls:0},bank={oil:OIL.start},foes=[],shots=[],bits=[];
+const lamp={hp:100,max:100},wave={n:1,on:false,rest:0,note:'',grow:.35,falls:0,won:false},bank={oil:OIL.start},foes=[],shots=[],bits=[];
 let queue=null,queueT=0,calm=false,stopped=0;
 const alive=()=>foes.filter(f=>!f.dead&&f.wait<=0),p=body.position;
 // how close a monster comes before it swings: just outside its body and yours
@@ -44,14 +51,16 @@ function num(x,y,z,n,col){if(layer.childElementCount>14)return;const v=V(x,y,z).
 /* ---------- waves ---------- */
 const barBg=new T.MeshBasicMaterial({color:0x1a0f26,depthTest:false}),barFg=new T.MeshBasicMaterial({color:0xff5d73,depthTest:false}),plane=new T.PlaneGeometry(1,.13);
 const spotGeo=new T.CircleGeometry(.75,16).rotateX(-PI/2),spotM=new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.35,depthWrite:false});
-function spawn(kind,wait,lane,way=0){const hp=Math.round(MONSTERS[kind].hp*(1+wave.grow*(wave.n-1))),g=hall.monster(kind),k=g.userData.k,bar=new T.Group(),bg=new T.Mesh(plane,barBg),fg=new T.Mesh(plane,barFg),spot=new T.Mesh(spotGeo,spotM);
+function spawn(kind,wait,lane,way=0,boss=false){const hp=Math.round(MONSTERS[kind].hp*(boss?BOSS:1)*(1+wave.grow*(wave.n-1))),g=hall.monster(kind),k=g.userData.k,bar=new T.Group(),bg=new T.Mesh(plane,barBg),fg=new T.Mesh(plane,barFg),spot=new T.Mesh(spotGeo,spotM);
  bg.scale.set(1.08,1.5,1);bg.renderOrder=10;fg.renderOrder=11;bar.add(bg,fg);bar.scale.setScalar(k>1.5?2:1);spot.scale.setScalar(k);g.visible=bar.visible=spot.visible=false;S.add(g,bar,spot);
- foes.push({kind,route:hall.routes[way],end:hall.ends[way],g,bar,fg,spot,k,hp,max:hp,wait,lane,s:0,x:0,z:-28,face:0,dead:0,slow:0,hit:0,bite:0,warn:0,cool:0,knock:0,step:rnd(0,6)})}
+ foes.push({kind,boss,route:hall.routes[way],end:hall.ends[way],g,bar,fg,spot,k,hp,max:hp,wait,lane,s:0,x:0,z:-28,face:0,dead:0,slow:0,hit:0,bite:0,warn:0,cool:0,knock:0,step:rnd(0,6)})}
 function clear(){for(const f of foes)S.remove(f.g,f.bar,f.spot);for(const s of shots)S.remove(s.m);for(const b of bits)S.remove(b.m);foes.length=shots.length=bits.length=0;fx.clear();me.aim=null}
 // starting before the break is over pays 1 oil for every second left
 const early=()=>wave.on?0:Math.min(OIL.early,Math.max(0,Math.ceil(wave.rest)));
-function start(){if(wave.on)return;clear();bank.oil+=early();saved={oil:bank.oil,towers:towers.map(({kind,x,z,k,level,paid,fresh,strong})=>({kind,x,z,k,level,paid,fresh,strong}))};for(const t of towers)t.fresh=0;wave.falls=0;lamp.hp=lamp.max;wave.on=true;wave.rest=0;wave.note='';const n=8+Math.min(wave.n,6);
- for(let i=0;i<n;i++)spawn(i%3===2?1:0,i*1.1,rnd(-1,1),i%hall.routes.length);spawn(2,n*.55,0)}
+function start(){if(wave.on)return;clear();bank.oil+=early();saved={oil:bank.oil,towers:towers.map(({kind,x,z,k,level,paid,fresh,strong})=>({kind,x,z,k,level,paid,fresh,strong}))};for(const t of towers)t.fresh=0;wave.falls=0;lamp.hp=lamp.max;wave.on=true;wave.won=false;wave.rest=0;wave.note='';
+ for(const m of wavePlan(wave.n,hall.routes.length))spawn(m.kind,m.wait,m.kind===2?0:rnd(-1,1),m.way,m.boss)}
+// after winning: on to waves without an end
+function onward(){if(!wave.won)return;wave.won=false;wave.rest=BREAK}
 function wake(){me.hp=me.max;me.down=0;body.rotation.x=0;p.y=0}
 // back to just before this wave: the towers and oil you had then, full health, nothing recharging
 let saved=null;
@@ -152,12 +161,12 @@ function update(dt,events){
  if(!calm){
   if(!wave.on){if(wave.rest>0){wave.rest-=dt;if(wave.rest<BREAK-4)wave.note='';if(wave.rest<=0)start()}}
   else if(lamp.hp<=0){reset();wave.note='The lantern went out. Try wave '+wave.n+' again'}
-  else if(foes.length&&foes.every(f=>f.gone)){clear();wave.on=false;wave.n++;wave.rest=BREAK;bank.oil+=OIL.wave;wave.note='Wave cleared! +'+OIL.wave+' oil';if(!me.down)me.hp=me.max}}
+  else if(foes.length&&foes.every(f=>f.gone)){clear();const pay=waveOil(wave.n);wave.on=false;wave.won=wave.n===WAVES;wave.n++;wave.rest=wave.won?0:BREAK;bank.oil+=pay;wave.note=wave.won?'':'Wave cleared! +'+pay+' oil';if(!me.down)me.hp=me.max}}
  for(const f of foes)foeTurn(f,dt);for(const t of towers)towerTurn(t,dt);
  for(let i=shots.length-1;i>=0;i--){const s=shots[i],d=V(s.f.x,1.1*s.f.k,s.f.z).sub(s.m.position),L=d.length(),k=s.speed*dt;if(L<=k||s.f.dead>.3){if(!s.f.dead)s.land(s.f);pop(s.m.position.x,s.m.position.y,s.m.position.z,s.c,4,3);S.remove(s.m);shots.splice(i,1)}else{s.m.position.addScaledVector(d,k/L);s.m.rotation.x+=dt*9}}
  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.t-=dt;if(b.t<=0){S.remove(b.m);bits.splice(i,1);continue}b.vy-=9*dt;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.m.scale.setScalar(b.s*b.t/b.life)}
  fx.update(dt,camera)}
-return{bank,space,why,build,sell,start,early,me,lamp,wave,foes,towers,alive,press,reset,upgrade,power,update,hurtMe,stopped:()=>stopped,
+return{bank,space,why,build,sell,start,early,onward,me,lamp,wave,foes,towers,alive,press,reset,upgrade,power,update,hurtMe,stopped:()=>stopped,
  // for the tests
  calm(){calm=true;clear()},spawnAt(kind,s){spawn(kind,.001,0);const f=foes.at(-1);f.s=s;return f}};
 }

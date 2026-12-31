@@ -51,7 +51,8 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 ## What stays simple for now
 - All three maps are in, earlier than planned (the owner asked, 1 January 2027). 
 - You start with no towers and 400 oil, and build your own (the owner asked, 1 January 2027; first planned for step 2). Lantern oil as the money comes from sheet 9 and is waiting for the owner's yes.
-- Waves go on without an end. If the lantern goes out, you go back to just before that wave, with the oil and towers you had then.
+- A map is won after 6 waves, the last with a boss: a big mushroom with twice the health (the owner's yes, 1 January 2027). Then you can keep going without an end; every 6th wave brings the boss again. Between waves, a box shows what comes next, by door.
+- If the lantern goes out, you go back to just before that wave, with the oil and towers you had then.
 - No loot, levels, music or saving yet. Sound effects come in part C.
 
 ## Built in three parts, each one you can play
@@ -91,7 +92,7 @@ Guesses, to be tuned by playing. All damage and health were multiplied by 20 on 
 | Monster health, wave 1 | small 1,200, medium 1,800, large 8,400 |
 | Tower damage, level 1 | bolt 225, frost 125, cannon 500; spikes 150. Level 2 adds 60%, level 3 another 100% |
 | Tower aim | the monster closest to the lantern, or the one with the most health (a button on the card); frost picks one that isn't slowed yet |
-| Oil | start 400; small monster 6, medium 9, mini boss 40, wave cleared 50; space 12 |
+| Oil | start 400; small monster 6, medium 9, mini boss 40, wave cleared 50, and 25 more for each next wave; space 12 |
 | Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120; level 2 costs 75% of the price, level 3 125%; selling gives everything back until the next wave starts, 70% after |
 | Between waves | 30 seconds to build, or press Start wave for 1 oil per second left. No countdown before wave 1 |
 | Monster hits | small 160, medium 240, large 500, with a 0.6 second warning. A jump clears the mini boss's hit |

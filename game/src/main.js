@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {makeHall,MAPS} from './hall.js';
 import {makeHero} from './hero.js';
-import {makeFight,BLAST_WAIT,OIL,big} from './fight.js';
+import {makeFight,wavePlan,MONSTERS,WAVES,BLAST_WAIT,OIL,big} from './fight.js';
 import {makeInfo} from './info.js';
 import {makeDebug} from './debug.js';
 import {makeMinimap} from './minimap.js';
@@ -55,10 +55,12 @@ const DO={jump,attack:()=>fight.press('attack'),blast:()=>fight.press('blast'),d
 for(const n in DO)$(n).addEventListener('pointerdown',e=>{e.preventDefault();DO[n]()});
 // the menu: pauses while it is open
 let paused=false;
-const menu=open=>{paused=open;$('menu').hidden=!open;keys.clear()};
+const frozen=()=>paused||fight.wave.won;
+const menu=open=>{if(fight.wave.won)return;paused=open;$('menu').hidden=!open;keys.clear()};
 $('menuBtn').onclick=()=>menu(true);$('resume').onclick=()=>menu(false);
 $('menu').onclick=e=>{if(e.target===$('menu'))menu(false)};
-$('reset').onclick=()=>{fight.reset();menu(false)};$('newGame').onclick=()=>location.reload();
+$('reset').onclick=()=>{fight.reset();menu(false)};$('newGame').onclick=$('again').onclick=()=>location.reload();
+$('onward').onclick=()=>fight.onward();
 $('go').onclick=()=>{fight.start();build.show(false)};
 const button=(name,on,act)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',on);b.onclick=act;return b};
 $('maps').append(...MAPS.map((m,i)=>button(m.name,i===mapNow,()=>{if(i===mapNow)return menu(false);history.replaceState(null,'','#'+slug(m));location.reload()})));
@@ -67,9 +69,9 @@ const VIEWS={Battle:[0,.55,14],'Close up':[0,.2,7],'From above':[0,1.35,28],'Ene
 $('views').append(...Object.keys(VIEWS).map(n=>button(n,n==='Battle',()=>{[yaw,pitch,dist]=VIEWS[n];for(const b of $('views').children)b.setAttribute('aria-pressed',b.textContent===n);menu(false)})));
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')menu(!paused)});
 const KEYS={Space:'jump',KeyJ:'attack',KeyK:'blast',ShiftLeft:'dodge',ShiftRight:'dodge'};
-addEventListener('keydown',e=>{keys.add(e.code);if(e.repeat||paused)return;
+addEventListener('keydown',e=>{keys.add(e.code);if(e.repeat||frozen())return;
  const n='1234'.indexOf(e.key);if(e.code==='KeyB')build.show(!build.open());else if(e.code==='Enter'&&build.open()){e.preventDefault();build.place()}else if(n>=0&&e.key){build.show(true);build.choose(build.ids[n])}});
-addEventListener('keydown',e=>{if(KEYS[e.code]&&!paused){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
+addEventListener('keydown',e=>{if(KEYS[e.code]&&!frozen()){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 
 /* ---------- walking, jumping, dodging ---------- */
@@ -91,9 +93,21 @@ function walk(dt){
  go(d[0],d[1],SPEED*dt*(hitting?.35:1));if(!hitting)turn(Math.atan2(d[0],d[1]),dt*14);return true}
 
 /* ---------- numbers on screen ---------- */
+// what the next wave brings, by door; hidden during a wave and while a card is open
+let shownNext='';
+function next(){const w=fight.wave,on=!w.on&&!w.won&&!info.selected();$('next').hidden=!on;if(!on||shownNext===String(w.n))return;shownNext=String(w.n);
+ const doors=hall.routes.map(r=>r.get(0).x),left=Math.min(...doors),rows=[];
+ doors.forEach((x,way)=>{if(doors.length>1)rows.push(['dt',x===left?'Left door':'Right door','door']);const n={};
+  for(const m of wavePlan(w.n,doors.length))if(m.way===way){const name=m.boss?'Boss mushroom':MONSTERS[m.kind].name;n[name]=(n[name]||0)+1}
+  for(const k in n)rows.push(['dt',k],['dd',n[k]])});
+ $('nextTitle').textContent='Wave '+w.n+' brings';
+ $('nextRows').replaceChildren(...rows.map(([tag,text,cls])=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}))}
+function win(){const on=fight.wave.won;if($('win').hidden===!on)return;$('win').hidden=!on;if(!on)return;keys.clear();
+ $('winText').textContent='The lantern still burns. You beat all '+WAVES+' waves on '+hall.name+'.';
+ $('winLamp').textContent=fight.lamp.hp+' / '+fight.lamp.max;$('winStopped').textContent=big(fight.stopped())}
 const last={};const put=(id,k,v)=>{if(last[id+k]!==v){last[id+k]=v;k==='text'?$(id).textContent=v:$(id).style.setProperty(k,v)}};
-function hud(){put('hp','width',me.hp/me.max*100+'%');put('hpText','text',me.down?'Back in '+Math.ceil(me.down):big(me.hp)+' / '+big(me.max));
- put('lampHp','width',fight.lamp.hp+'%');put('waveText','text','Wave '+fight.wave.n+' · '+(fight.wave.on?fight.foes.filter(f=>!f.dead).length+' left':fight.wave.rest>0?'in '+Math.ceil(fight.wave.rest)+' s':'get ready'));
+function hud(){next();win();put('hp','width',me.hp/me.max*100+'%');put('hpText','text',me.down?'Back in '+Math.ceil(me.down):big(me.hp)+' / '+big(me.max));
+ put('lampHp','width',fight.lamp.hp+'%');put('waveText','text','Wave '+fight.wave.n+(fight.wave.n>WAVES?'':'/'+WAVES)+' · '+(fight.wave.on?fight.foes.filter(f=>!f.dead).length+' left':fight.wave.rest>0?'in '+Math.ceil(fight.wave.rest)+' s':'get ready'));
  put('note','text',me.down?'Knocked out':fight.wave.note||(!fight.wave.on&&!fight.towers.length&&!build.picked()?'Build your towers, then start the wave':''));
  put('oil','text',big(fight.bank.oil));put('space','text','Space '+fight.space()+' / '+OIL.space);put('go','display',fight.wave.on?'none':'block');put('go','text','Start wave '+fight.wave.n+(fight.early()?' · +'+fight.early()+' oil':''));put('hurt','opacity',(me.flash*.7).toFixed(2));
  put('blast','--wait',(me.blastWait/BLAST_WAIT).toFixed(2));put('blastText','text',me.blastWait>0?String(Math.ceil(me.blastWait)):'Dragon blast');put('dodge','--wait',me.dodgeWait.toFixed(2))}
@@ -113,7 +127,7 @@ const size=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidt
 addEventListener('resize',size);size();
 target.copy(p).setY(2);
 let then=0,held=false;
-renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();if(!paused)step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
+renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();if(!frozen())step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
 build.show(true);$('loading').remove();
 
 // for the tests: stop the loop and advance time by hand

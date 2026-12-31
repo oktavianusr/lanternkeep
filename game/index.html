@@ -42,11 +42,17 @@ button:disabled{opacity:.5}
 #build #place{background:#2f7d4f}
 #attack{right:calc(var(--r) + 104px);bottom:var(--b);width:116px;height:116px;font-size:21px;background:#7a2740}#attack:active{background:#d9652f}
 #jump{right:var(--r);bottom:var(--b)}#dodge{right:var(--r);bottom:calc(var(--b) + 100px)}#blast{right:calc(var(--r) + 100px);bottom:calc(var(--b) + 126px)}
-#note{position:fixed;left:27vw;right:27vw;top:34%;text-align:center;font-size:26px;text-shadow:0 2px 0 #1a0f26,0 0 12px #1a0f26;pointer-events:none}
+#note{position:fixed;left:27vw;right:27vw;top:max(34%,min(calc(var(--t) + 300px),55%));text-align:center;font-size:26px;text-shadow:0 2px 0 #1a0f26,0 0 12px #1a0f26;pointer-events:none}
 #hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #e0264f}
 #nums{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #nums b{position:absolute;font-size:20px;font-weight:400;text-shadow:0 2px 0 #1a0f26,1px 0 #1a0f26,-1px 0 #1a0f26;animation:up .7s ease-out forwards}
 @keyframes up{to{transform:translateY(-34px);opacity:0}}
+#next{right:calc(var(--r) + 118px);top:calc(var(--t) + 92px);width:min(230px,42vw);pointer-events:none}#next b{font-weight:400;font-size:17px;color:#ffd97a}
+#next dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:4px 0 0;font-size:14px}#next dd{margin:0;text-align:right}#next .door{grid-column:1/-1;color:#cfc3e2;margin-top:4px}
+#win{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,6,22,.6);z-index:6}#win section{background:#f0e7d3;color:#2a1d44;border:3px solid var(--gold);border-radius:18px;padding:20px 22px 22px;width:min(420px,90vw);box-sizing:border-box;text-align:center}
+#win h2{font:inherit;font-size:36px;margin:0}#win p{margin:6px 0 12px;font:16px/1.45 Inter,system-ui,sans-serif}#win dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#e2d4b6;text-align:left}#win dd{margin:0;text-align:right}
+#win button{min-height:52px;border-radius:12px;border:2px solid #cdb98d;background:#fff8e6;color:#2a1d44;font-size:17px}#win #onward{background:#2a2150;border-color:var(--gold);color:#ffd97a}#win #again{background:#b8242a;border-color:#7d1218;color:#fff}#win .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:500px){#next{top:calc(var(--t) + 180px)}#note{top:54%}}
 #loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
 </style></head><body>
 <div id="hurt"></div><div id="nums" aria-hidden="true"></div>
@@ -61,12 +67,15 @@ button:disabled{opacity:.5}
 <div id="menu" hidden><section role="dialog" aria-label="Menu"><h2>Paused</h2>
  <div class="row"><button id="resume">Resume</button><button id="reset">Reset wave</button><button id="newGame">New game</button><button id="debugBtn" aria-pressed="true">Debug</button></div>
  <h3>Map</h3><div class="row" id="maps"></div><h3>View</h3><div class="row" id="views"></div></section></div>
+<div id="next" class="box" hidden><b id="nextTitle"></b><dl id="nextRows"></dl></div>
+<div id="win" hidden><section role="dialog" aria-label="You win"><h2>You win!</h2><p id="winText"></p><dl><dt>Lantern</dt><dd id="winLamp"></dd><dt>Monsters stopped</dt><dd id="winStopped"></dd></dl>
+ <div class="two"><button id="onward">Keep going</button><button id="again">Play again</button></div></section></div>
 <div id="card" class="box" hidden><button id="cClose" aria-label="Close">✕</button><h2 id="cTitle"></h2><div id="cSub"></div><div id="cBar" class="bar"><i id="cFill"></i></div><dl id="cRows"></dl><p id="cText"></p><button id="cUp"></button><button id="cAim"></button><button id="cSell"></button></div>
 <div id="build" hidden><div id="picks"></div><button id="place">Pick a tower</button><button id="buildDone">Close</button></div>
 <button id="buildBtn" class="act">Build</button>
 <button id="blast" class="act"><span id="blastText">Dragon blast</span></button><button id="dodge" class="act">Dodge</button><button id="attack" class="act">Attack</button><button id="jump" class="act">Jump</button>
 <div id="stick"><div id="knob"></div></div>
 <div id="loading">Loading the hall…</div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/","./src/build.js":"./src/build.js?v=24473f1e","./src/debug.js":"./src/debug.js?v=24473f1e","./src/effects.js":"./src/effects.js?v=24473f1e","./src/fight.js":"./src/fight.js?v=24473f1e","./src/hall.js":"./src/hall.js?v=24473f1e","./src/hero.js":"./src/hero.js?v=24473f1e","./src/info.js":"./src/info.js?v=24473f1e","./src/look.js":"./src/look.js?v=24473f1e","./src/main.js":"./src/main.js?v=24473f1e","./src/merge.js":"./src/merge.js?v=24473f1e","./src/minimap.js":"./src/minimap.js?v=24473f1e"}}</script>
-<script type="module" src="./src/main.js?v=24473f1e"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/","./src/build.js":"./src/build.js?v=e3c08398","./src/debug.js":"./src/debug.js?v=e3c08398","./src/effects.js":"./src/effects.js?v=e3c08398","./src/fight.js":"./src/fight.js?v=e3c08398","./src/hall.js":"./src/hall.js?v=e3c08398","./src/hero.js":"./src/hero.js?v=e3c08398","./src/info.js":"./src/info.js?v=e3c08398","./src/look.js":"./src/look.js?v=e3c08398","./src/main.js":"./src/main.js?v=e3c08398","./src/merge.js":"./src/merge.js?v=e3c08398","./src/minimap.js":"./src/minimap.js?v=e3c08398"}}</script>
+<script type="module" src="./src/main.js?v=e3c08398"></script>
 </body></html>
