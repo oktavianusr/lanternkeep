@@ -1,6 +1,6 @@
 # The style guide
 
-One job: make every Lanternkeep page, sheet, menu and picture look like one game. The owner chose the look of the [defense wiki](../sheets/source/defenses.html) for everything on 1 January 2027. Copy from that page; [sheet 11](../sheets/11-tar-pot-boar-gate.jpg) shows it.
+One job: make every Lanternkeep page, sheet, menu and picture look like one game. The owner chose the look of the [defense wiki](../sheets/source/defenses.html) for everything on 1 January 2027. Copy from that page; [sheet 11](../sheets/towers/11-tar-pot-boar-gate.jpg) shows it.
 
 How the hero himself looks is in [look.md](look.md).
 
@@ -39,7 +39,7 @@ One look, day and night: no separate light version. Rose is for the point that m
 - Works from 360px wide to the unfolded Fold, with no sideways scrolling. Anything you tap is at least 44px high.
 
 ## 3D models
-- Surfaces, outlines and materials follow "The hall, towers and monsters" in [look.md](look.md): painted and detailed, never flat. The defenses are painted this way too (the owner, 1 January 2027); [sheet 20](../sheets/20-painted-defenses.jpg) keeps the old flat look beside it, only as a reference.
+- Surfaces, outlines and materials follow "The hall, towers and monsters" in [look.md](look.md): painted and detailed. The old flat look is the game's other choice, so a new model must also read well in plain colours. The defenses are painted this way too (the owner, 1 January 2027); [sheet 20](../sheets/towers/20-painted-defenses.jpg) keeps the old flat look beside it, only as a reference.
 - Chibi proportions, with an outline you recognise at a glance.
 - Towers stand on the round stone base with gold claws. Each level adds one gold ring.
 - Each upgrade changes the outline of the shape, not only the colour.

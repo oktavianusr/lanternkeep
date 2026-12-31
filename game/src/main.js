@@ -7,6 +7,7 @@ import {makeInfo} from './info.js';
 import {makeDebug} from './debug.js';
 import {makeMinimap} from './minimap.js';
 import {makeBuild} from './build.js';
+import {OLD,setLook} from './style.js';
 
 const $=id=>document.getElementById(id);
 const SPEED=7,RADIUS=.6,SIZE=1.3,PI=Math.PI;
@@ -64,6 +65,7 @@ $('onward').onclick=()=>fight.onward();
 $('go').onclick=()=>{fight.start();build.show(false)};
 const button=(name,on,act)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',on);b.onclick=act;return b};
 $('maps').append(...MAPS.map((m,i)=>button(m.name,i===mapNow,()=>{if(i===mapNow)return menu(false);history.replaceState(null,'','#'+slug(m));location.reload()})));
+$('looks').append(...[['Old','old'],['New','new']].map(([n,id])=>{const on=OLD===(id==='old');return button(n,on,()=>{if(on)return menu(false);setLook(id);location.reload()})}));
 // [turn, height, distance]; the view keeps following the hero, and dragging still works
 const VIEWS={Battle:[0,.55,14],'Close up':[0,.2,7],'From above':[0,1.35,28],'Enemy side':[PI,.3,14]};
 $('views').append(...Object.keys(VIEWS).map(n=>button(n,n==='Battle',()=>{[yaw,pitch,dist]=VIEWS[n];for(const b of $('views').children)b.setAttribute('aria-pressed',b.textContent===n);menu(false)})));
@@ -123,11 +125,13 @@ function step(dt){
  spot.position.set(p.x,.13,p.z);spot.scale.setScalar(1-p.y*.22);
  fired=hero.update(dt,moving);hall.update(dt,camera,p);info.update();build.update();hud()}
 function draw(){const k=me.shake*.5,x=(Math.random()-.5)*k,y=(Math.random()-.5)*k;camera.position.x+=x;camera.position.y+=y;renderer.render(scene,camera);camera.position.x-=x;camera.position.y-=y}
-const size=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?60:50;camera.updateProjectionMatrix()};
-addEventListener('resize',size);size();
+let stale=true;
+const size=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?60:50;camera.updateProjectionMatrix();stale=true};
+addEventListener('resize',size);size();addEventListener('visibilitychange',()=>{stale=true});
 target.copy(p).setY(2);
 let then=0,held=false;
-renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();if(!frozen())step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
+renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();const still=frozen();if(!still)step(Math.min(.05,raw));const b=performance.now();if(!still||stale)draw();stale=false; // a paused picture is not drawn again and again
+ debug.frame(raw,b-a,performance.now()-b)});
 build.show(true);$('loading').remove();
 
 // for the tests: stop the loop and advance time by hand

@@ -3,7 +3,7 @@
 // render-defenses.js serves look.js with its inner pieces opened up, so nothing in the game changes.
 // Tar Pot, Storm Bell and Boar Gate are in the game already, so they come from its own file.
 import * as T from 'three';
-import {MODELS,put,block,cyl,ball,tor,spin,E,grp,horn,rivets,stones,plinth,stone,wood,gold,iron,steel,bone,flesh,leather,glow,soft,shiny,tint,paint,emblem,shieldT,slateT,pick,PI,N,Z,rod,bronze,tar,amber,sky,air,stand,floor,flag,fire} from './defense-models.js';
+import {MODELS,put,block,cyl,ball,tor,spin,E,grp,horn,stone,wood,gold,iron,steel,bone,flesh,leather,glow,soft,shiny,tint,paint,emblem,shieldT,slateT,pick,PI,N,Z,rod,bronze,amber,air,stand,floor,flag,fire} from './defense-models.js';
 // a horned dragon head looking along +z, the hall's repeating shape
 function dragon(p,m,jaw=.34){put(p,block(.72,.56,.62,.16),m(),[0,.06,0],Z,E);put(p,block(.52,.3,.66,.11),m(),[0,.06,.52],[.08,0,0],E);const j=grp(p,0,-.16,.18);j.rotation.x=jaw;put(j,block(.46,.14,.72,.06),m(),[0,-.04,.3],Z,E);
  put(p,block(.15,.07,.86,.03),gold(),[0,.3,.34],[.13,0,0],N);

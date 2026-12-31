@@ -1,8 +1,9 @@
-// The look of the hall (sheets/16-new-look.jpg): painted surfaces, and models that match the Drake Hunter.
+// The look of the hall (sheets/other/16-new-look.jpg): painted surfaces, and models that match the Drake Hunter.
 // hall.js places these; every model is built around x, z in the group it is given.
 import * as T from 'three';
 import {ConvexGeometry} from 'three/addons/geometries/ConvexGeometry.js';
 import {merge} from './merge.js';
+import {OLD} from './style.js';
 
 const PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z);
 let seed=11;const rnd=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*(seed/2147483647)},pick=a=>a[Math.floor(rnd(0,a.length))];
@@ -14,16 +15,16 @@ const blob=(x,cx,cy,r,rgb,a)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g
 const wrap=(x,w,h,f)=>{const s=seed;for(const dx of[-w,0,w])for(const dy of[-h,0,h]){seed=s;x.save();x.translate(dx,dy);f();x.restore()}};
 function crack(x,cx,cy,l,a0){let a=a0;x.beginPath();x.moveTo(cx,cy);for(let i=0;i<7;i++){a+=rnd(-.7,.7);cx+=Math.cos(a)*l/7;cy+=Math.sin(a)*l/7;x.lineTo(cx,cy)}x.stroke()}
 function cracks(x,n,w,h,l=70){for(let i=0;i<n;i++){const cx=rnd(0,w),cy=rnd(0,h),a=rnd(0,7),s=seed;x.strokeStyle='rgba(40,24,58,.6)';x.lineWidth=2.4;crack(x,cx,cy,l,a);seed=s;x.strokeStyle='rgba(255,250,255,.45)';x.lineWidth=1.3;crack(x,cx+1.6,cy+2,l,a)}}
-const stoneT=paint(512,512,(x,w,h)=>{x.fillStyle='#d9d5de';x.fillRect(0,0,w,h);
+const stoneT=OLD?null:paint(512,512,(x,w,h)=>{x.fillStyle='#d9d5de';x.fillRect(0,0,w,h);
  wrap(x,w,h,()=>{for(let i=0;i<46;i++)blob(x,rnd(0,w),rnd(0,h),rnd(30,100),pick(['255,250,240','120,100,150','150,130,170','255,255,255']),rnd(.12,.3));
   for(let i=0;i<150;i++){x.fillStyle=pick(['rgba(60,40,80,.22)','rgba(255,255,255,.35)']);x.beginPath();x.ellipse(rnd(0,w),rnd(0,h),rnd(1,5),rnd(1,3),rnd(0,3),0,7);x.fill()}cracks(x,7,w,h)})});
-const woodT=paint(256,512,(x,w,h)=>{x.fillStyle='#d8cfc6';x.fillRect(0,0,w,h);
+const woodT=OLD?null:paint(256,512,(x,w,h)=>{x.fillStyle='#d8cfc6';x.fillRect(0,0,w,h);
  wrap(x,w,h,()=>{for(let i=0;i<70;i++){const X=rnd(0,w),k=rnd(3,12);x.strokeStyle=pick(['rgba(70,34,20,.3)','rgba(70,34,20,.16)','rgba(255,244,220,.4)']);x.lineWidth=rnd(1,4);x.beginPath();x.moveTo(X,0);x.bezierCurveTo(X+k,h*.3,X-k,h*.7,X,h);x.stroke()}
   for(let i=0;i<3;i++){const X=rnd(0,w),Y=rnd(0,h);for(let r=4;r<17;r+=4){x.strokeStyle='rgba(60,28,18,.42)';x.lineWidth=2;x.beginPath();x.ellipse(X,Y,r*.6,r*1.5,0,0,7);x.stroke()}}})});
-const metalT=paint(256,256,(x,w,h)=>{x.fillStyle='#dcdae0';x.fillRect(0,0,w,h);
+const metalT=OLD?null:paint(256,256,(x,w,h)=>{x.fillStyle='#dcdae0';x.fillRect(0,0,w,h);
  wrap(x,w,h,()=>{for(let i=0;i<40;i++)blob(x,rnd(0,w),rnd(0,h),rnd(14,46),pick(['255,255,250','90,70,110']),rnd(.12,.3));
   for(let i=0;i<34;i++){x.strokeStyle=pick(['rgba(50,30,70,.3)','rgba(255,255,255,.6)']);x.lineWidth=rnd(.8,1.8);const X=rnd(0,w),Y=rnd(0,h),a=rnd(-.5,.5);x.beginPath();x.moveTo(X,Y);x.lineTo(X+Math.cos(a)*rnd(8,36),Y+Math.sin(a)*20);x.stroke()}})});
-const slateT=paint(256,256,(x,w,h)=>{x.fillStyle='#3a3560';x.fillRect(0,0,w,h);for(let r=8;r>=-1;r--)for(let i=-1;i<5;i++){const X=i*64+(r&1?32:0),Y=r*32,g=x.createLinearGradient(0,Y,0,Y+50),k=pick(['#dfe3f4','#c3c6e0','#f0eefc','#b5b6d6']);g.addColorStop(0,'#77739c');g.addColorStop(1,k);x.fillStyle=g;x.strokeStyle='#352f58';x.lineWidth=4;x.beginPath();x.moveTo(X+2,Y);x.lineTo(X+62,Y);x.lineTo(X+62,Y+26);x.quadraticCurveTo(X+56,Y+46,X+32,Y+52);x.quadraticCurveTo(X+8,Y+46,X+2,Y+26);x.closePath();x.fill();x.stroke();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;x.beginPath();x.moveTo(X+10,Y+34);x.quadraticCurveTo(X+32,Y+54,X+54,Y+34);x.stroke()}});
+const slateT=OLD?null:paint(256,256,(x,w,h)=>{x.fillStyle='#3a3560';x.fillRect(0,0,w,h);for(let r=8;r>=-1;r--)for(let i=-1;i<5;i++){const X=i*64+(r&1?32:0),Y=r*32,g=x.createLinearGradient(0,Y,0,Y+50),k=pick(['#dfe3f4','#c3c6e0','#f0eefc','#b5b6d6']);g.addColorStop(0,'#77739c');g.addColorStop(1,k);x.fillStyle=g;x.strokeStyle='#352f58';x.lineWidth=4;x.beginPath();x.moveTo(X+2,Y);x.lineTo(X+62,Y);x.lineTo(X+62,Y+26);x.quadraticCurveTo(X+56,Y+46,X+32,Y+52);x.quadraticCurveTo(X+8,Y+46,X+2,Y+26);x.closePath();x.fill();x.stroke();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;x.beginPath();x.moveTo(X+10,Y+34);x.quadraticCurveTo(X+32,Y+54,X+54,Y+34);x.stroke()}});
 // stones laid in rows, each with its own tint, worn edges and chips
 function masonry(rows,cols,colours,mortar,gap){return paint(1024,1024,(x,w,h)=>{x.fillStyle=mortar;x.fillRect(0,0,w,h);const bh=h/rows,bw=w/cols;
  for(let r=0;r<rows;r++){const off=(r%2)*bw/2,tint=Array.from({length:cols},()=>[pick(colours),seed=(seed*7)%2147483647||5]);
@@ -50,15 +51,19 @@ const capT=(a,b,c)=>paint(1024,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,
 
 /* ---------- materials: soft shading like the hero's ---------- */
 const mats={};
-const soft=(name,o)=>mats[name]||(mats[name]=new T.MeshLambertMaterial({vertexColors:true,...o}));
-const shiny=(name,o)=>mats[name]||(mats[name]=new T.MeshPhongMaterial({vertexColors:true,map:metalT,shininess:38,specular:'#8a7a90',...o}));
+// the old look: every surface is one flat colour in four steps of light
+export const grad=(()=>{const t=new T.DataTexture(new Uint8Array([90,90,90,255,150,150,150,255,215,215,215,255,255,255,255,255]),4,1);t.magFilter=t.minFilter=T.NearestFilter;t.needsUpdate=true;return t})();
+const toon=({specular,shininess,...o})=>new T.MeshToonMaterial({vertexColors:true,gradientMap:grad,...o});
+export const matte=o=>OLD?new T.MeshToonMaterial({gradientMap:grad,...o}):new T.MeshLambertMaterial(o);
+const soft=(name,o)=>mats[name]||(mats[name]=OLD?toon(o):new T.MeshLambertMaterial({vertexColors:true,...o}));
+const shiny=(name,o)=>mats[name]||(mats[name]=OLD?toon(o):new T.MeshPhongMaterial({vertexColors:true,map:metalT,shininess:38,specular:'#8a7a90',...o}));
 // one shared material per kind of surface; the colour itself goes into the piece, so a whole tower joins into a few parts
 const tint=(m,c)=>({m,c:new T.Color(c)});
 const stone=(c='#8f83a6')=>tint(soft('stone',{map:stoneT}),c),wood=(c='#8a5636')=>tint(soft('wood',{map:woodT}),c);
 const gold=()=>shiny('gold',{color:'#d8a03e',specular:'#ffdf9a',emissive:'#3a2200'}),iron=(c='#5d5878')=>tint(shiny('metal',{}),c),steel=()=>iron('#a9adc6');
 const bone=()=>tint(soft('bone',{map:woodT,emissive:'#4a3f30'}),'#f0dfba'),flesh=c=>tint(soft('flesh',{map:stoneT,emissive:'#4c3a2e'}),c),leather=()=>stone('#6a4030');
 const glow=(c,e,i=1)=>soft('gl'+c+e+i,{color:c,emissive:e,emissiveIntensity:i});
-export function ink(){const m=new T.MeshBasicMaterial({color:'#2a1428',side:T.BackSide});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normalize(normal)*0.014;')};m.customProgramCacheKey=()=>'ink';return m}
+export function ink(){const m=new T.MeshBasicMaterial({color:OLD?'#1a0f26':'#2a1428',side:T.BackSide});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position+normalize(normal)*${OLD?'0.035':'0.014'};`)};m.customProgramCacheKey=()=>'ink';return m}
 export const line=ink();
 // the hall's own simple pieces: one flat colour each, drawn as painted wood, stone, gold or metal
 const WOOD=[0x6a4030,0x8a5638,0xb57a42,0x5a3524,0x9a6236,0x7a4524,0x8a4a2a,0xa8603a],STONE=[0xb0a3c2,0x6f6390,0x554a7c,0x6a5c94,0x6a4a8a,0x9c8fb0],GOLD=[0xd8a63c,0xffd257],plain={};
@@ -72,15 +77,17 @@ export function lay(g0,scale){const g=g0.index?g0.toNonIndexed():g0,p=g.attribut
  for(let i=0;i<p.count;i+=3){A.fromBufferAttribute(p,i);B.fromBufferAttribute(p,i+1).sub(A);C.fromBufferAttribute(p,i+2).sub(A);B.cross(C);const a=Math.abs(B.x),b=Math.abs(B.y),c=Math.abs(B.z);
   for(let j=i;j<i+3;j++){const x=p.getX(j),y=p.getY(j),z=p.getZ(j),q=b>a&&b>c?[x,z]:a>c?[z,y]:[x,y];uv.set([q[0]*scale,q[1]*scale],j*2)}}g.setAttribute('uv',new T.BufferAttribute(uv,2));g.userData.box=g0.userData.box;return g}
 // painted light: darker towards the foot of a piece, brighter on its worn edges
-function shade(g,{low=.55,high=1.12,edge=0}={},tone){g.computeBoundingBox();const {min,max}=g.boundingBox,p=g.attributes.position,n=g.attributes.normal,c=new Float32Array(p.count*3);
- for(let i=0;i<p.count;i++){const k=(p.getY(i)-min.y)/(max.y-min.y||1),m=Math.max(Math.abs(n.getX(i)),Math.abs(n.getY(i)),Math.abs(n.getZ(i))),e=edge&&m<.97?edge:0,v=low+(high-low)*Math.sqrt(k)+e;c.set([v*(1-(1-k)*.04)*(tone?tone.r:1),v*(1-(1-k)*.08)*(tone?tone.g:1),v*(1+(1-k)*.08)*(tone?tone.b:1)],i*3)}
+function shade(g,{low=.55,high=1.12,edge=0}={},tone){if(OLD){low=high=1;edge=0;if(tone){const h={};tone.getHSL(h);tone=new T.Color().setHSL(h.h,Math.min(1,h.s*1.2),Math.min(.95,h.l*1.25))}}g.computeBoundingBox();const {min,max}=g.boundingBox,p=g.attributes.position,n=g.attributes.normal,c=new Float32Array(p.count*3);
+ for(let i=0;i<p.count;i++){const k=(p.getY(i)-min.y)/(max.y-min.y||1),m=Math.max(Math.abs(n.getX(i)),Math.abs(n.getY(i)),Math.abs(n.getZ(i))),e=edge&&m<.97?edge:0,v=low+(high-low)*Math.sqrt(k)+e;c.set([v*(1-(1-k)*.04*!OLD)*(tone?tone.r:1),v*(1-(1-k)*.08*!OLD)*(tone?tone.g:1),v*(1+(1-k)*.08*!OLD)*(tone?tone.b:1)],i*3)}
  g.setAttribute('color',new T.BufferAttribute(c,3));return g}
 function put(p,g,mt,at=[0,0,0],rot=[0,0,0],o={}){const m=mt.m||mt;if(o.scale)g.scale(...o.scale);if(!o.uv)g=lay(g,o.tile||.55);shade(g,o,mt.c);const x=new T.Mesh(g,m);x.position.set(...at);x.rotation.set(...rot);x.castShadow=x.receiveShadow=true;p.add(x);if(o.line!==false){let e=g;if(g.userData.box){e=g.clone();const q=e.attributes.position,n=e.attributes.normal;for(let i=0;i<q.count;i++)n.setXYZ(i,Math.sign(q.getX(i)),Math.sign(q.getY(i)),Math.sign(q.getZ(i)))}const l=new T.Mesh(e,line);l.userData.ink=1;x.add(l)}return x}
 // a box with its edges cut off, so they catch the light
 function block(w,h,d,r=.05){r=Math.min(r,w/2.1,h/2.1,d/2.1);if(r<.025)return new T.BoxGeometry(w,h,d);const q=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1]){const a=x*w/2,b=y*h/2,c=z*d/2;q.push(V(a-x*r,b-y*r,c),V(a-x*r,b,c-z*r),V(a,b-y*r,c-z*r))}const g=new ConvexGeometry(q);g.userData.box=1;return g}
 const few=(n,k,m)=>Math.max(m,Math.round(n*k)),cyl=(a,b,h,n=16)=>new T.CylinderGeometry(a,b,h,n>8?few(n,.75,8):n),ball=(r,w=18,h=12)=>r<.09?new T.IcosahedronGeometry(r,1):new T.SphereGeometry(r,few(w,.7,8),few(h,.6,5)),tor=(r,t,a=PI*2,n=28)=>new T.TorusGeometry(r,t,5,few(n,r<.3?.45:.7,8),a),spin=(pts,n=24)=>new T.LatheGeometry(pts.map(q=>new T.Vector2(...q)),n>8?few(n,.7,10):n);
+// a box with rounded edges
+export function rbox(w,h,d,r=.12){const s=new T.Shape(),x=-w/2+r,y=-h/2+r,X=w/2-r,Y=h/2-r;s.moveTo(x,y-r);s.lineTo(X,y-r);s.quadraticCurveTo(X+r,y-r,X+r,y);s.lineTo(X+r,Y);s.quadraticCurveTo(X+r,Y+r,X,Y+r);s.lineTo(x,Y+r);s.quadraticCurveTo(x-r,Y+r,x-r,Y);s.lineTo(x-r,y);s.quadraticCurveTo(x-r,y-r,x,y-r);const g=new T.ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSize:r*.6,bevelThickness:r,bevelSegments:2,curveSegments:4});g.translate(0,0,-(d-2*r)/2);return g}
 const E={edge:.32,low:.72,high:1.02};
-const grp=(p,x=0,y=0,z=0,ry=0,k=1)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(k);p.add(g);return g};
+export const grp=(p,x=0,y=0,z=0,ry=0,k=1)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(k);p.add(g);return g};
 // a tapering bent tube: horns, claws, bow limbs, plumes
 function horn(p,pts,r0,r1,m,o={}){const c=new T.CatmullRomCurve3(pts.map(q=>V(...q))),n=few(o.n||14,.6,2),S=o.sides||(r0<.05?4:6),g=new T.TubeGeometry(c,n,1,S),a=g.attributes.position,s=S+1;for(let i=0;i<=n;i++){const q=c.getPointAt(i/n),r=r0+(r1-r0)*(i/n)+(o.ribs&&i%2?r0*.1*(1-i/n):0);for(let j=0;j<s;j++){const k=i*s+j;a.setXYZ(k,q.x+(a.getX(k)-q.x)*r,q.y+(a.getY(k)-q.y)*r*(o.flat||1),q.z+(a.getZ(k)-q.z)*r)}}g.computeVertexNormals();return put(p,g,m,[0,0,0],[0,0,0],{low:.7,...o})}
 const rivets=(p,r,y,n,s=.035)=>{for(let i=0;i<n;i++){const a=i/n*PI*2;put(p,new T.OctahedronGeometry(s*1.15),gold(),[Math.cos(a)*r,y,Math.sin(a)*r],[0,0,0],{line:false})}};

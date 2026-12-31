@@ -89,7 +89,6 @@ function roof(h){const {T,S,add,rbox,cyl,cone,ball,group,M,G,flat,glowDisc,rnd,p
  for(const s of[-1,1])for(let z=-75;z<=11;z+=2.7)tooth(s*24.8,z,1.1,1.6);
  for(const z of[-76.2,11.4])for(let x=-22.6;x<=23;x+=2.7){if(z<0&&Math.abs(x-10)<6)continue;tooth(x,z,1.6,1.1)}
  // corner towers
- const spireIn=g=>{add(cyl(2.7,3,6.4,14),stone2,g,0,3.2,-17);add(cyl(3.3,3.1,.8,14),stone,g,0,6.4,-17);add(cone(3.7,6,14),M(0x3d4f86),g,0,9.7,-17);add(cone(2.4,3.9,14),snow,g,0,10.9,-17,false);for(let i=0;i<4;i++){const a=i*PI/2+.4,w=new T.Mesh(new T.PlaneGeometry(.9,1.5),new T.MeshBasicMaterial({color:0xffc766}));w.position.set(Math.sin(a)*2.95,4.2,-17+Math.cos(a)*2.95);w.rotation.y=a;g.add(w)}};
  const spire=(x,z,r,y,b=0)=>{add(cyl(r,r*1.06,y-b,14),stone2,S,x,(y+b)/2,z);add(cyl(r*1.18,r*1.1,.7,14),stone,S,x,y,z);add(cone(r*1.35,r*2.3,14),M(0x3d4f86),S,x,y+.3+r*1.15,z);add(cone(r*.88,r*1.5,14),snow,S,x,y+.42+r*1.62,z,false);const w=new T.Mesh(new T.PlaneGeometry(r*.36,r*.6),new T.MeshBasicMaterial({color:0xffc766}));w.position.set(x,y-r*.9,z+r*1.05);S.add(w)};
  spire(-27.4,-78,2.8,8,-14);spire(27.4,-78,2.8,11,-14);spire(-27.4,13,2.6,5,-14);spire(27.4,13,2.6,5,-14);;
  // chimneys, a stair hut, snow heaps, crates of firewood, banners

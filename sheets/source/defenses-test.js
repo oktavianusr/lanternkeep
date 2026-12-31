@@ -60,7 +60,7 @@ Object.assign(D,{bolt:{...base[1],price:120},cannon:{...base[2],price:240},frost
 for(const t of TEAMS){const list=t.first.map(i=>D[i]),r=run(list,{n:9,bosses:1,gap:1.1,real:1});console.log('team',t.name,'oil',list.reduce((a,x)=>a+x.price,0),'of',RULES.start,'reach the lantern',r.leak,'with health',r.leakHp|0,'of',r.total)}
 let oil=RULES.start;for(let w=1;w<=RULES.waves;w++){const n=8+Math.min(w,6),m=Math.floor(n/3),e=(n-m)*RULES.small+m*RULES.medium+RULES.boss+RULES.wave+RULES.more*(w-1);console.log('wave',w,'oil so far',oil,'earns',e);oil+=e}
 }
-// The other two maps, from battle/index.html: each defense on the best of many free spots, next to that map's own two Bolts and a Cannon.
+// The other two maps, from game/src/hall.js: each defense on the best of many free spots, next to that map's own two Bolts and a Cannon.
 // Slow, so each map and wave is its own process and they all run at the same time. Spiral's road is long, so its waves are heavier.
 const HEAVY={crowd:{n:150,bosses:8,gap:.25},flyers:{n:150,bosses:8,gap:.25,fly:1},bosses:{n:12,bosses:24,gap:3}};
 const MORE=[['Spiral',[[[0,-28],[0,-25],[-8.5,-25],[-8.5,7],[8.5,7],[8.5,-19],[-2.5,-19],[-2.5,1],[3,1],[3,-10]]],[-5.5,-22],[5,-14],[5.5,-22]],

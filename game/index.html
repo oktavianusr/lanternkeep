@@ -19,6 +19,7 @@ button{font:inherit;color:#fff;cursor:pointer;touch-action:none}
 #menu section{background:#f0e7d3;color:#2a1d44;border:3px solid var(--gold);border-radius:18px;padding:20px 22px 22px;width:min(520px,92vw);max-height:92vh;overflow:auto;box-sizing:border-box}
 #menu h2{font:inherit;font-size:32px;margin:0 0 10px}#menu h3{font:inherit;font-size:20px;margin:18px 0 8px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.row button{min-height:50px;border-radius:12px;border:2px solid #cdb98d;background:#fff8e6;color:#2a1d44;font-size:16px;padding:4px 8px}.row button[aria-pressed=true]{background:#4a2d7a;border-color:var(--gold);color:#fff}#menu #resume{background:#2a2150;border-color:var(--gold);color:#ffd97a}#menu #reset,#menu #newGame{background:#b8242a;border-color:#7d1218;color:#fff}
+#looksNote{margin:8px 0 0;font:14px/1.4 Inter,system-ui,sans-serif;color:#5b4a72}
 #debug{position:fixed;left:var(--l);top:calc(var(--t) + 66px);width:min(230px,42vw);box-sizing:border-box;background:rgba(10,6,22,.72);border-radius:10px;padding:6px 9px;font:11.5px/1.42 ui-monospace,Menlo,monospace;pointer-events:none}
 #debug div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}#debug .head{color:#ffe28a;margin-top:3px}#debug b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
 #oilLine{margin-top:6px;color:#ffc247}#oilLine svg{width:12px;height:15px;vertical-align:-2px;margin-right:5px}#space{color:#fff;opacity:.8;font-size:13px}
@@ -66,7 +67,8 @@ button:disabled{opacity:.5}
 <button id="go">Start wave 1</button>
 <div id="menu" hidden><section role="dialog" aria-label="Menu"><h2>Paused</h2>
  <div class="row"><button id="resume">Resume</button><button id="reset">Reset wave</button><button id="newGame">New game</button><button id="debugBtn" aria-pressed="true">Debug</button></div>
- <h3>Map</h3><div class="row" id="maps"></div><h3>View</h3><div class="row" id="views"></div></section></div>
+ <h3>Map</h3><div class="row" id="maps"></div><h3>View</h3><div class="row" id="views"></div>
+ <h3>Graphics</h3><div class="row" id="looks"></div><p id="looksNote">Changing the map or the graphics starts a new game.</p></section></div>
 <div id="next" class="box" hidden><b id="nextTitle"></b><dl id="nextRows"></dl></div>
 <div id="win" hidden><section role="dialog" aria-label="You win"><h2>You win!</h2><p id="winText"></p><dl><dt>Lantern</dt><dd id="winLamp"></dd><dt>Monsters stopped</dt><dd id="winStopped"></dd></dl>
  <div class="two"><button id="onward">Keep going</button><button id="again">Play again</button></div></section></div>
@@ -76,6 +78,6 @@ button:disabled{opacity:.5}
 <button id="blast" class="act"><span id="blastText">Dragon blast</span></button><button id="dodge" class="act">Dodge</button><button id="attack" class="act">Attack</button><button id="jump" class="act">Jump</button>
 <div id="stick"><div id="knob"></div></div>
 <div id="loading">Loading the hall…</div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/","./src/build.js":"./src/build.js?v=8da57290","./src/debug.js":"./src/debug.js?v=8da57290","./src/defense-models.js":"./src/defense-models.js?v=8da57290","./src/effects.js":"./src/effects.js?v=8da57290","./src/fight.js":"./src/fight.js?v=8da57290","./src/hall.js":"./src/hall.js?v=8da57290","./src/hero.js":"./src/hero.js?v=8da57290","./src/info.js":"./src/info.js?v=8da57290","./src/look.js":"./src/look.js?v=8da57290","./src/main.js":"./src/main.js?v=8da57290","./src/merge.js":"./src/merge.js?v=8da57290","./src/minimap.js":"./src/minimap.js?v=8da57290"}}</script>
-<script type="module" src="./src/main.js?v=8da57290"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/","./src/build.js":"./src/build.js?v=20ebe799","./src/debug.js":"./src/debug.js?v=20ebe799","./src/defense-models.js":"./src/defense-models.js?v=20ebe799","./src/effects.js":"./src/effects.js?v=20ebe799","./src/fight.js":"./src/fight.js?v=20ebe799","./src/foe-moves.js":"./src/foe-moves.js?v=20ebe799","./src/hall.js":"./src/hall.js?v=20ebe799","./src/hero.js":"./src/hero.js?v=20ebe799","./src/info.js":"./src/info.js?v=20ebe799","./src/look-old.js":"./src/look-old.js?v=20ebe799","./src/look.js":"./src/look.js?v=20ebe799","./src/main.js":"./src/main.js?v=20ebe799","./src/merge.js":"./src/merge.js?v=20ebe799","./src/minimap.js":"./src/minimap.js?v=20ebe799","./src/monster-models.js":"./src/monster-models.js?v=20ebe799","./src/style.js":"./src/style.js?v=20ebe799"}}</script>
+<script type="module" src="./src/main.js?v=20ebe799"></script>
 </body></html>

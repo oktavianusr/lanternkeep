@@ -9,9 +9,9 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | 0 | Hero preview, three-map battle preview, design sheets | done |
 | 1 | Playable hero on the Winding map | part A approved on the Fold ("feels nice"); part B and the dragon blast built, waiting for the owner's feedback |
 | 2 | Placing towers, waves, mini bosses, win and lose | |
-| 3 | Loot, inventory, progress saved to the owner's Claude account | |
+| 3 | Loot, inventory, saved progress (where it is saved is to be decided again) | |
 | 4 | Enchant, craft, mods, tavern | |
-| 5 | Flying monsters, Chaos levels, farm mode | |
+| 5 | More flying monsters, Chaos levels, farm mode | the first two that fly are in already (the owner's pick, 1 January 2027) |
 | 6 | Ranked, challenges, more heroes, class change, pets, costumes | |
 
 **Postponed by the owner, 1 January 2027:** Google login and online saves through Firebase, in a project under their personal Google account. Ask again when step 3 (loot and saving) starts. The game stays a web app.
@@ -20,8 +20,8 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 
 **Goal:** you walk the Drake Hunter around the Winding map with your thumbs and fight the mushroom monsters. At the end we know one thing: is the fighting fun?
 
-![The hero](sheets/5-drake-hunter.jpg)
-![The arena](sheets/7-arena-maps.jpg)
+![The hero](sheets/heroes/5-drake-hunter.jpg)
+![The arena](sheets/other/7-arena-maps.jpg)
 
 ## What you will be able to do
 
@@ -53,7 +53,9 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - You start with no towers and 400 oil, and build your own (the owner asked, 1 January 2027; first planned for step 2). Lantern oil as the money comes from sheet 9 and is waiting for the owner's yes.
 - A map is won after 6 waves, the last with a boss: a big mushroom with twice the health (the owner's yes, 1 January 2027). Then you can keep going without an end; every 6th wave brings the boss again. Between waves, a box shows what comes next, by door.
 - Three defenses from the design sheets are in (the owner's yes, 1 January 2027): Tar Pot, Storm Bell and Boar Gate. All seven can be built; picking four comes with the tavern (step 4). The menu and the info card have the style guide's look.
+- Six new monsters are in (the owner's pick from [sheet 17](sheets/monsters/17-monsters.jpg), 1 January 2027): Bramble Hound from wave 2, Shield Beetle and Thistle Slinger from wave 3, Soot Bats from wave 4, Candle Priest and Ember Wisp from wave 5. They take the place of mushrooms. Which wave brings which is Claude's suggestion.
 - If the lantern goes out, you go back to just before that wave, with the oil and towers you had then.
+- The menu switches between the old and the new graphics; the game starts with the old ones (the owner, 1 January 2027).
 - No loot, levels, music or saving yet. Sound effects come in part C.
 
 ## Built in three parts, each one you can play
@@ -68,7 +70,7 @@ I stop after each part and wait for what you say. If A is not smooth, that gets 
 
 ## Sound effects, in part C
 Added once the attack timing is settled. Made with the `earshot` skill.
-Six test sounds are in `sounds/test/` and on the owner's private [listening page](https://claude.ai/artifact/KssN4hq8CsH3yNmHMeYWET), where they picked, on 31 December 2026: crossbow shot **A** (`shot-a.mp3`), dragon blast **B** (`blast-b.mp3`, a dragon roar with a rush of fire), monster hit **A** (`hit-a.mp3`).
+Six test sounds are in `sounds/test/` and on the page [Maps, menus and sounds](sheets/other.md), where they picked, on 31 December 2026: crossbow shot **A** (`shot-a.mp3`), dragon blast **B** (`blast-b.mp3`, a dragon roar with a rush of fire), monster hit **A** (`hit-a.mp3`).
 
 | For | Sounds |
 |---|---|
@@ -99,11 +101,16 @@ Guesses, to be tuned by playing. All damage and health were multiplied by 20 on 
 | Oil | start 400; small monster 6, medium 9, mini boss 40, wave cleared 50, and 25 more for each next wave; space 12 |
 | Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120, tar pot 130, storm bell 160, boar gate 90; level 2 costs 75% of the price, level 3 125%; selling gives everything back until the next wave starts, 70% after |
 | Between waves | 30 seconds to build, or press Start wave for 1 oil per second left. No countdown before wave 1 |
+| New monsters: health, hit, oil | Bramble Hound 900, 200, 6. Shield Beetle 3,000, 260, 12. Thistle Slinger 1,000, 180, 6. Candle Priest 1,600, 140, 12. Soot Bat 500, 100, 2 (they come as four). Ember Wisp 1,100, 220, 9, and its fire burns 60 a second for 4 seconds |
+| Taking turns | at most one close hit, two shots and one heavy hit come at the hero at once, mushrooms included |
+| Flying monsters | Bolt, Frost, Storm Bell, the hero's shots, rising blast and dragon blast reach them. Cannon, spikes, Tar Pot and the gate don't, and a sweep only catches a dive |
 | Monster hits | small 160, medium 240, large 500, with a 0.6 second warning. A jump clears the mini boss's hit |
 
 Monster health grows by 35% of its first-wave value every wave (the owner's pick, 1 January 2027), because the towers alone used to win every wave. That was measured with five free towers. With building, a test player who fights and spends its oil wins waves 1 to 10 on all three maps, and loses wave 1 without the hero fighting.
 
 Option A of the mechanics review (the owner's yes, 1 January 2027) made towers 25% stronger, with better aim and upgrades. In test runs on Winding and Two paths, towers alone hold wave 1 (on Two paths 5 times out of 6) and lose wave 2. On Spiral, whose road is twice as long, they hold waves 1 to 6 alone: it still needs to get harder. A test player who fights wins waves 1 to 6 on all three maps.
+
+With the six new monsters, a stand-in player who fights and spends its oil won waves 1 to 6 in 6 runs out of 6, two on each map, with the lantern untouched. Wave 6 took 55 to 87 seconds instead of 45 to 55. It weighs the same as before: 339,000 triangles. Later that day the scene was slimmed: standing still it draws about 141,000 triangles in the old look and 202,000 in the new one, instead of 212,000 and 272,000.
 
 ## What could go wrong
 
@@ -114,7 +121,7 @@ Option A of the mechanics review (the owner's yes, 1 January 2027) made towers 2
 | Buttons cover the action | Medium | Buttons stay in the lower corners. Tested at the Fold's screen shape. |
 | Fighting feels stiff | Medium | That is why B is separate. A tap during a hit is remembered, and a dodge can interrupt a hit. |
 
-The two previews don't change, and nothing outside this repo is touched.
+Nothing outside this repo is touched.
 
 ## Done when
 - [ ] The hero walks everywhere in the hall and never through walls, towers or the lantern.
@@ -125,11 +132,11 @@ The two previews don't change, and nothing outside this repo is touched.
 - [ ] The owner has played it on the Fold and says it is smooth and fun.
 
 ## For Claude: how to build it
-- New folder `game/`: `index.html` and small modules in `src/` (`hall`, `route`, `monsters`, `towers`, `hero-model`, `hero-moves`, `player`, `camera`, `input`, `hud`, `main`). Copy from `hero/index.html` and `battle/index.html`; leave both as they are. Publish as one private page with several files, on its own new link.
-- **Hero:** bake static parts into one mesh per material and moving group (body, head, each arm, crossbow, wings, sway locks, robe), as `bake()` in the battle does. Outlines get their own batch. Measure first, then aim for under 60 draw calls and 80,000 triangles. Fire ribbons stay separate.
+- New folder `game/`: `index.html` and small modules in `src/` (`hall`, `route`, `monsters`, `towers`, `hero-model`, `hero-moves`, `player`, `camera`, `input`, `hud`, `main`). The hero was copied from `hero/index.html`.
+- **Hero:** bake static parts into one mesh per material and moving group (body, head, each arm, crossbow, wings, sway locks, robe), as `merge.js` does. Outlines get their own batch. Measure first, then aim for under 60 draw calls and 80,000 triangles. Fire ribbons stay separate.
 - **Moves:** split `MOVES.combo` (keys at 0, .38, .82, end 1.75) into three moves. Attack code reads `dummy` and world +Z as forward; make both take the hero's position, facing and target. Buffer one input, about 0.25 s.
 - **Player:** circle against wall bounds, tower circles and the lantern. Frame-rate independent.
-- **Camera:** follow at `target = hero`, keep yaw, pitch and distance limits from the battle's `move()`. Remove the clamp that keeps the camera inside the hall. Batch walls, pillars and balcony per side, tagged by side; fade a side when the camera is beyond it. For single pillars, cast one ray to the hero.
+- **Camera:** follow at `target = hero`, keep yaw, pitch and distance limits as in `main.js`. Remove the clamp that keeps the camera inside the hall. Batch walls, pillars and balcony per side, tagged by side; fade a side when the camera is beyond it. For single pillars, cast one ray to the hero.
 - **Input:** pointer events by id, stick on the left 45%, view on the rest, buttons above both. `touch-action:none`. Safe areas respected.
 - **Tests** in `game/tests/`, served by a small local server because modules don't load from a file: walk into each wall, each combo hit's damage, blast in a line, dodge safety, knock-out and return, two touches at once, a picture from behind each wall, frame cost. Add them to `_tools/check.sh`.
 - Expose `window.lk` hooks for the tests, with a fixed time step.

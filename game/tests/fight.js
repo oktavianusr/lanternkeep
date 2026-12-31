@@ -69,7 +69,7 @@ check('reset goes back to just before the wave, with its oil and towers',r.join(
 const tough=await p.evaluate(()=>[1,2,5].map(n=>{lk.fight.wave.n=n;lk.fight.reset();lk.fight.start();lk.run(.1);const m=lk.fight.foes[0].max;return m}));
 check('monsters get tougher each wave',tough.join()==='1200,1620,2880',tough.join());
 // the preview tells the truth, waves pay more each time, and wave 6 wins the map
-const said=await p.evaluate(()=>{const F=lk.fight;F.reset();F.wave.n=6;lk.run(1/60);const box=[...nextRows.children].map(e=>e.textContent).join(),title=nextTitle.textContent;F.start();lk.run(1/60);const n={};for(const f of F.foes){const k=[0,1].includes(f.kind)?['Small mushroom','Medium mushroom'][f.kind]:f.boss?'Boss mushroom':'Big mushroom';n[k]=(n[k]||0)+1}return[title,box,Object.entries(n).flat().join(),next.hidden,F.foes.find(f=>f.boss).max]});
+const said=await p.evaluate(()=>{const F=lk.fight;F.reset();F.wave.n=6;lk.run(1/60);const box=[...nextRows.children].map(e=>e.textContent).join(),title=nextTitle.textContent;F.start();lk.run(1/60);const n={};for(const f of F.foes){const k=f.boss?'Boss mushroom':f.K.name;n[k]=(n[k]||0)+1}return[title,box,Object.entries(n).flat().join(),next.hidden,F.foes.find(f=>f.boss).max]});
 check('the preview shows what really comes, and hides in the wave',said[0]==='Wave 6 brings'&&said[1]===said[2]&&said[3]===true,said.join(' | '));
 check('the boss has twice the health',said[4]===46200,said[4]);
 const kill=()=>p.evaluate(()=>{const F=lk.fight,a=F.bank.oil;let owed=0;for(const f of F.foes)if(!f.dead){f.dead=5;f.gone=true}lk.run(1/60);return[F.bank.oil-a,F.wave.won,win.hidden,F.wave.n]});

@@ -1,7 +1,7 @@
 // 3D models of the 14 monsters on sheet 17, in the painted look, built from the pieces in game/src/look.js.
 // render-monsters.js serves that file with its inner pieces opened up. shot(id, look): look 0 stands, 1 shows the skill.
 import * as T from 'three';
-import {put,horn,block,ball,cyl,tor,spin,grp,stone,wood,gold,iron,steel,bone,flesh,leather,glow,soft,paint,capT,shieldT,capeT,stoneT,mushroom,fires,GREYS,E} from '/look.js';
+import {put,horn,block,cyl,tor,spin,grp,stone,wood,gold,iron,steel,bone,flesh,leather,glow,soft,paint,capT,shieldT,capeT,stoneT,mushroom,fires,GREYS,E} from '/look.js';
 const PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z),Z=[0,0,0],NO={line:false};
 const sph=(r,w=26,h=18)=>new T.SphereGeometry(r,w,h);
 const lump=(r,f,w=32,h=22)=>{const g=sph(r,w,h),p=g.attributes.position,v=V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=v.clone().normalize();v.multiplyScalar(f(n));p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g};

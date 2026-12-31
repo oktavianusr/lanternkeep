@@ -1,6 +1,6 @@
 // The ground of a map: flat beside every road, level steps with cliffs elsewhere, and chasms that roads cross on bridges.
 import * as T from 'three';
-import {lay} from './look.js';
+import {lay} from '../../game/src/look.js';
 const X0=-25.5,Z0=-77,W=51,D=89,C=.5,NX=W/C+1,NZ=D/C+1;
 export function makeLand(MAP,routes,dotsOf){
 let seed=MAP.name.length*7919+3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;

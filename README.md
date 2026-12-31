@@ -4,17 +4,25 @@ A 3D tower defense game that runs in the browser, made for one player on a Galax
 
 It takes its spirit from two games: the tower defense of **Dungeon Defenders 2** and the chibi heroes and gear of **Dragon Saga**. All names, characters and art here are original.
 
-![The Drake Hunter: legendary, side, back, common, and four wing designs](sheets/5-drake-hunter.jpg)
+## Play
 
-## Play and listen (public, works on any phone)
+**[Play Lanternkeep](https://oktavianusr.github.io/lanternkeep/game/)**
 
-- [Play the game](https://oktavianusr.github.io/lanternkeep/game/)
-- [Defense wiki](https://oktavianusr.github.io/lanternkeep/sheets/source/defenses.html): nine new defenses, and the style for the whole game
-- [Test sounds](https://oktavianusr.github.io/lanternkeep/sounds/test/)
-- [Hero preview](https://oktavianusr.github.io/lanternkeep/hero/)
-- [Arena](https://oktavianusr.github.io/lanternkeep/battle/)
+This is the only link you need. It works on any phone and always shows the latest upload, usually within ten minutes. The menu switches between the **old** and **new** graphics; the game starts with the old ones.
 
-These show what is saved on GitHub and update by themselves after each upload.
+## See everything, by category
+
+| [Monsters](sheets/monsters.md) | [Towers](sheets/towers.md) |
+|---|---|
+| [![Monsters in the game](sheets/monsters/in-the-game-old.jpg)](sheets/monsters.md) | [![Towers in the game](sheets/towers/in-the-game-old.jpg)](sheets/towers.md) |
+| 9 in the game, 8 waiting | 7 in the game, 6 waiting |
+
+| [Heroes](sheets/heroes.md) | [Weapons](sheets/weapons.md) |
+|---|---|
+| [![The Drake Hunter](sheets/heroes/5-drake-hunter.jpg)](sheets/heroes.md) | [![Six crossbows](sheets/weapons/2-crossbows.jpg)](sheets/weapons.md) |
+| 1 in the game, 3 waiting | 1 in the game, 5 waiting |
+
+Maps, menus and sounds are on one more page: [Other](sheets/other.md).
 
 **Claude or another agent: start at [AGENTS.md](AGENTS.md).** This page is the overview for people. The agreed details live in the files it links to; if they ever differ, those files win.
 
@@ -23,9 +31,8 @@ These show what is saved on GitHub and update by themselves after each upload.
 | Part | State |
 |---|---|
 | The hero, Drake Hunter | You steer the hero in the game. A separate preview shows the gear, wings, idle life and attacks. |
-| The arena preview | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
-| Design sheets | Hero, arena, new look, nine new defenses and fourteen proposed monsters: [sheets/](sheets/CONTEXT.md) |
-| The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, building, upgrading and aiming towers with oil, info cards, all three maps, minimap, menu. The hall, towers and monsters have the painted look of [sheet 16](sheets/16-new-look.jpg). [game/](game/CONTEXT.md) |
+| Design sheets | Grouped by category in [sheets/](sheets/CONTEXT.md) |
+| The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, building, upgrading and aiming towers with oil, info cards, all three maps, minimap, menu. Two looks to choose from: the old flat one and the painted one of [sheet 16](sheets/other/16-new-look.jpg). [game/](game/CONTEXT.md) |
 
 ## The game
 
@@ -49,9 +56,9 @@ Full design: [_shared/game-design.md](_shared/game-design.md)
 | Spiral | the long way inward, to the lantern in the middle |
 | Two paths | from two doors that join into one road |
 
-![The three maps, in the battle view and from above](sheets/7-arena-maps.jpg)
+![The three maps, in the battle view and from above](sheets/other/7-arena-maps.jpg)
 
-The maps were drawn first ([sheet 8](sheets/8-map-drawing.jpg)), and the very first screens were set outdoors ([sheet 9](sheets/9-sample-screens.jpg)). The fight is now confined to a richly decorated castle hall. In the Battle view of Two paths, the buttons partly cover the lantern. The picture above shows the hall before its painted look. In test runs, towers alone hold out longest on Spiral, whose road is twice as long; the owner has not judged yet which map is harder.
+The maps were drawn first ([sheet 8](sheets/other/8-map-drawing.jpg)), and the very first screens were set outdoors ([sheet 9](sheets/other/9-sample-screens.jpg)). The fight is now confined to a richly decorated castle hall. In the Battle view of Two paths, the buttons partly cover the lantern. The picture above shows the hall before its painted look. In test runs, towers alone hold out longest on Spiral, whose road is twice as long; the owner has not judged yet which map is harder.
 
 ## The first hero: Drake Hunter
 
@@ -66,14 +73,14 @@ Full look, and what was rejected: [_shared/look.md](_shared/look.md)
 
 ### How the look was reached
 
-1. Four heroes and six crossbows were drawn: [sheet 1](sheets/1-hero-looks.jpg), [sheet 2](sheets/2-crossbows.jpg). The owner picked D, Drake Hunter.
+1. Four heroes and six crossbows were drawn: [sheet 1](sheets/heroes/1-hero-looks.jpg), [sheet 2](sheets/weapons/2-crossbows.jpg). The owner picked D, Drake Hunter.
 2. The first weapon, two stacked crossbows (design 4), was replaced by design 1, Wyrm Maw.
 3. The plain round glow became black dragon flames.
 4. The hero was given blinks, expressions and idle movement, then slower wings and a visible left hand.
-5. The face took several rounds. Flat, slim and realistic versions were rejected, so six cartoon faces were drawn: [sheet 6](sheets/6-face-options.jpg). The owner picked 1, Classic chibi.
+5. The face took several rounds. Flat, slim and realistic versions were rejected, so six cartoon faces were drawn: [sheet 6](sheets/heroes/6-face-options.jpg). The owner picked 1, Classic chibi.
 6. The chin was rounded, and the head now turns from the neck, so the two stay joined.
 
-![Six face options](sheets/6-face-options.jpg)
+![Six face options](sheets/heroes/6-face-options.jpg)
 
 ## Decisions, and why
 
@@ -81,9 +88,10 @@ Full look, and what was rejected: [_shared/look.md](_shared/look.md)
 |---|---|
 | three.js, in a web page | Light to load, nothing to install, and the previews already use it. |
 | Not Godot or Unity | They suit an Android store app. This game has one player and a browser. Godot is the first choice if that changes. |
-| Not Babylon.js | It has more game features built in, but switching means redoing the previews. |
-| Hosted in two places | The public link updates from GitHub and opens for anyone. A private Claude page, which only the owner can open, holds the version being tested. |
-| Progress saved to the owner's Claude account | The same progress on every device, with no separate database. It needs a connection, and does not move to Vercel. Not built yet. |
+| Not Babylon.js | It has more game features built in, but switching means redoing the 3D parts of the game and the previews. Full comparison: [_shared/three-vs-babylon.md](_shared/three-vs-babylon.md) |
+| One public link | It updates from GitHub after each upload and opens on any phone, so there is one address to test with. The private Claude pages are gone (the owner, 1 January 2027). |
+| Old and new graphics | The owner prefers the old look and wanted to keep both. Both draw about as many pieces; the old one uses about a third fewer triangles. |
+| How progress is saved: to decide again | The first plan was the owner's Claude account, which needs a private Claude page. Not built yet; asked again when loot and saving start. |
 | Built only through Claude | The owner describes and plays; Claude writes and tests. |
 
 The whole game is large: a rough guess is over 30 million tokens, spread over months.
@@ -100,18 +108,17 @@ Still to do in step 1:
 
 Designed, but not in the game yet:
 
-- Nine new defenses. The owner picked eight and asked for the ninth, the [Clockwork Knight](sheets/18-clockwork-knight.jpg).
-- [Fourteen new monsters](sheets/17-monsters.jpg), on the ground, in the air and as mini bosses.
+- Six of the nine new [towers](sheets/towers.md): Mimic Chest, Dragon Bellows, Ember Lens, War Drum, Moth Roost and Clockwork Knight.
+- Eight of the fourteen new [monsters](sheets/monsters.md).
 
 ## What is in here
 
 | Place | What it holds |
 |---|---|
 | [hero/](hero/CONTEXT.md) | the hero preview and its tests |
-| [battle/](battle/CONTEXT.md) | the arena preview with three maps, and its test |
 | [game/](game/CONTEXT.md) | the playable game and its tests |
 | `maps/` | a 3D preview of four proposed maps |
-| [sheets/](sheets/CONTEXT.md) | the design sheets, and early models of the other heroes |
+| [sheets/](sheets/CONTEXT.md) | the category pages, the design sheets, and the tools that draw them |
 | `sounds/test/` | the six test sounds and their listening page |
 | [plan.md](plan.md) | the build order, where it stands, and the plan for the current step |
 | [_shared/](_shared/game-design.md) | the design, the [style guide](_shared/style-guide.md), the hero's look and the working rules |
@@ -122,18 +129,10 @@ The folders follow ICM (Interpretable Context Methodology): each has one job and
 
 ## Opening and testing it
 
-- **Open:** use the public links at the top. From a copy of this folder, `hero/index.html` and `battle/index.html` open straight in a browser with an internet connection; the game does not, because it is made of several files that need a web address.
+- **Open:** use the link at the top. From a copy of this folder, `hero/index.html` opens straight in a browser with an internet connection; the game does not, because it is made of several files that need a web address.
 - **Test:** `sh _tools/check.sh`. It needs Node, Python and Playwright with Chromium, which Claude's online sessions already have. It takes about a minute and saves pictures in each `tests/shots/` folder.
 
 Moving to another Claude account: [_shared/moving-accounts.md](_shared/moving-accounts.md).
-
-The owner's private pages open only for the Claude account that made them:
-
-- [LK-Game-V1](https://claude.ai/artifact/PtBWmbzLjqGZmTb3q11pZj)
-- [LK-Character Design-V1](https://claude.ai/artifact/EfZkaDeHDLp9jQrRjYVx59)
-- [LK-Battle Arena-V1](https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi)
-- [LK-Defense Design-V1](https://claude.ai/artifact/9iEu5D1HBZeycSsEkX6Hb1)
-- [LK-Sound Test-V1](https://claude.ai/artifact/KssN4hq8CsH3yNmHMeYWET)
 
 ## Credits
 

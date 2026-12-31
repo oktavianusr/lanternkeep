@@ -6,7 +6,7 @@ One job: show the hero with gear tiers, wings, idle life and attacks.
 - Working: `index.html`, the whole page, edited by hand
 - Reference (every run): `../_shared/look.md`
 
-Do NOT load: `../battle/`, or the whole page at once. Search for the part you need.
+Do NOT load the whole page at once. Search for the part you need.
 
 ## Process
 1. Find the part in `index.html`: `makeFace` (face drawings), `HEAD` (head shape), `poseHead` (neck), `poseArms`, `MOVES` and `REST` (attack poses), `animate` (idle and running).
@@ -15,7 +15,6 @@ Do NOT load: `../battle/`, or the whole page at once. Search for the part you ne
 
 ## Outputs
 - `index.html`
-- The owner's private preview: https://claude.ai/artifact/EfZkaDeHDLp9jQrRjYVx59
 
 ## Check
 `sh _tools/check.sh` prints `ok` for each hero test with no errors, and arm clearance stays above 0. Then open the pictures in `tests/shots/` and look at them.

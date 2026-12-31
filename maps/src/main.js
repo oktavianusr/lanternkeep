@@ -1,7 +1,7 @@
 // Shows one map at a time: turn, zoom, and watch the monsters walk. Nothing here is the game itself.
 import * as T from 'three';
 import {MAPS,makeHall} from './hall.js';
-import {makeHero} from './hero.js';
+import {makeHero} from '../../game/src/hero.js';
 
 const $=id=>document.getElementById(id),PI=Math.PI;
 const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -10,7 +10,6 @@ document.body.prepend(renderer.domElement);
 const el=renderer.domElement,camera=new T.PerspectiveCamera(50,1,.5,420);
 let hall,hero,walkers=[],open=1,now=0,yaw=0,pitch=.62,dist=26,follow=false;
 const target=new T.Vector3(),want=new T.Vector3();
-const KIND=[1.9,2.3,1.15];
 
 const button=(name,act)=>{const b=document.createElement('button');b.textContent=name;b.onclick=act;return b};
 const press=(row,i)=>[...$(row).children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
