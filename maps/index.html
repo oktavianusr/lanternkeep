@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lanternkeep map previews</title>
+<meta name="claude:search" content="A 3D preview of four Lanternkeep maps: a castle hall, a moonlit garden, a glowing mushroom cave and a snowy castle rooftop, each with cliffs, ramps, bridges and buildings. Pick a map, drag to turn, pinch to zoom, and watch mushroom monsters walk to the lantern.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#241b38;color:#efe8f7;font:15px/1.4 Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;touch-action:none}[hidden]{display:none!important}
+.row{display:grid;gap:8px}
+button{font:400 16px/1.15 'Lilita One',system-ui,sans-serif;color:#fff;background:rgba(20,12,40,.82);border:2px solid #e8b84a;border-radius:12px;min-height:46px;padding:4px 8px;cursor:pointer}
+button[aria-pressed=true]{background:#a92f4d}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#top{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));max-width:860px;margin:auto;pointer-events:none}
+#top button{pointer-events:auto}
+#maps{grid-template-columns:repeat(4,minmax(0,1fr))}
+#info{background:rgba(20,12,40,.82);border:2px solid #e8b84a;border-radius:14px;padding:9px 14px;margin-top:8px;width:fit-content;max-width:min(460px,100%)}
+#info h1{font:400 20px/1.15 'Lilita One',system-ui,sans-serif;color:#ffd97a;margin:0}#info p{margin:3px 0 0}#place{color:#cfc3e2}
+#bottom{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
+#views{grid-template-columns:repeat(5,minmax(0,1fr))}#waves{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:8px}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:#241b38;font:400 22px 'Lilita One',system-ui,sans-serif;color:#ffd97a;pointer-events:none}
+@media(max-width:480px){#maps{grid-template-columns:1fr 1fr}#views{grid-template-columns:repeat(6,minmax(0,1fr))}#views button{grid-column:span 2}#views button:nth-child(n+4){grid-column:span 3}}
+</style></head><body>
+<div id="top"><div id="maps" class="row" role="group" aria-label="Map"></div><div id="info"><h1 id="name"></h1><p id="place"></p><p id="rule"></p></div></div>
+<div id="bottom"><div id="waves" class="row" role="group" aria-label="Wave" hidden></div><div id="views" class="row" role="group" aria-label="View"></div></div>
+<div id="wait" role="status">Building the map…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body></html>
