@@ -20,6 +20,7 @@ One job: keep the pictures the owner chose from.
 | [14](14-war-drum-moth-roost.jpg) | War Drum and Moth Roost | waiting |
 | [15](15-defense-combos-and-prices.jpg) | combos, starting teams, prices, level 3 choices for today's towers | waiting |
 | [16](16-new-look.jpg) | the new look of the hall, towers and monsters, before and after | yes, 1 January 2027 |
+| [17](17-monsters.jpg) | six proposed monsters: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Soot Bats, Ember Wisp. Redraw with `node sheets/source/render-monsters.js` | waiting |
 
 The owner's private page: live arena https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi
 
