@@ -32,7 +32,7 @@ Winding, Spiral (inward to the lantern), Two paths (two doors that join).
 
 ## Chaos levels and the ranked climb
 From research on Dungeon Defenders 2's Chaos and Onslaught; agreed by the owner, 1 January 2027.
-- Start with 5 Chaos levels. Each adds one new monster, with our own name and look: front shield, trap breaker, hard to slow, hero hunter, tower diver.
+- Start with 5 Chaos levels. Each adds one new monster from [sheet 17](../sheets/17-monsters.jpg), in this order: Jam Blob, Web Weaver, Cellar Troll, Hush Owl, Stone Gargoyle (the owner's pick, option A). None of them damages or switches off towers.
 - The hero is the answer to some of them.
 - Each level has one clear theme, and leaves out monsters that block its answer.
 - Ranked is a climb: one map per floor, one twist, and the best floor is the score.
