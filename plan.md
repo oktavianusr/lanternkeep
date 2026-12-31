@@ -59,6 +59,7 @@ I stop after each part and wait for what you say. If A is not smooth, that gets 
 
 ## Sound effects, in part C
 Added once the attack timing is settled. Made with the `earshot` skill.
+Six test sounds are in `sounds/test/` and on the owner's private [listening page](https://claude.ai/artifact/KssN4hq8CsH3yNmHMeYWET), where they picked, on 31 December 2026: crossbow shot **A** (`shot-a.mp3`), dragon blast **B** (`blast-b.mp3`, a dragon roar with a rush of fire), monster hit **A** (`hit-a.mp3`).
 
 | For | Sounds |
 |---|---|
