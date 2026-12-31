@@ -1,5 +1,14 @@
 # Lanternkeep
 
+## Play and listen (public, works on any phone)
+
+- [Play the game](https://oktavianusr.github.io/lanternkeep/game/)
+- [Test sounds](https://oktavianusr.github.io/lanternkeep/sounds/test/)
+- [Hero preview](https://oktavianusr.github.io/lanternkeep/hero/)
+- [Arena](https://oktavianusr.github.io/lanternkeep/battle/)
+
+These show what is saved on GitHub and update by themselves after each upload.
+
 A 3D tower defense game that runs in the browser, made for one player on a Galaxy Z Fold 6, unfolded. You defend a magic lantern in a castle hall with towers and a hero who fights beside them.
 
 It takes its spirit from two games: the tower defense of **Dungeon Defenders 2** and the chibi heroes and gear of **Dragon Saga**. All names, characters and art here are original.
@@ -15,7 +24,7 @@ It takes its spirit from two games: the tower defense of **Dungeon Defenders 2**
 | The hero, Drake Hunter | Moves, blinks, runs and attacks in a preview. You can't steer the hero yet. |
 | The battle | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
 | Design sheets | Nine: six for the hero, three for the arena, with the owner's picks |
-| The playable game | Part A of step 1: walking, turning, zooming, walls that hide. [game/](game/CONTEXT.md) |
+| The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, tower upgrades, info cards. [game/](game/CONTEXT.md) |
 
 ## The game
 

@@ -14,7 +14,7 @@ const check=(name,ok,info='')=>{console.log(ok?'ok  ':'FAIL',name,info);if(!ok)b
 const at=()=>p.evaluate(()=>[+lk.hero.position.x.toFixed(2),+lk.hero.position.z.toFixed(2)]);
 const run=s=>p.evaluate(s=>lk.run(s),s),shot=n=>p.screenshot({path:`${shots}/${n}.png`});
 const put=(x,z)=>p.evaluate(([x,z])=>{lk.hero.position.set(x,0,z);lk.run(1)},[x,z]);
-await p.evaluate(()=>{lk.hold(true);lk.run(1)});await shot('start');
+await p.evaluate(()=>{lk.hold(true);lk.fight.calm();lk.run(1)});await shot('start');
 for(const [key,i,limit] of [['KeyA',0,-10.6],['KeyD',0,10.6],['KeyW',1,-27],['KeyS',1,10.8]]){
  await put(key==='KeyW'?3.5:0,key[3]==='A'||key[3]==='D'?3.5:0);await p.keyboard.down(key);await run(6);await p.keyboard.up(key);const q=await at();
  check(`wall ${key}`,i?Math.abs(q[1])<=Math.abs(limit)+.01:Math.abs(q[0])<=10.61,JSON.stringify(q))}
@@ -29,6 +29,12 @@ check('two thumbs: walk and turn together',Math.hypot(q[0],q[1]-3.5)>1&&Math.abs
 const d=()=>p.evaluate(()=>lk.camera.position.distanceTo(lk.hero.position));const d0=await d();
 await touch('touchStart',[[520,400],[640,400]]);await touch('touchMove',[[470,400],[690,400]]);await touch('touchMove',[[420,400],[740,400]]);await run(.5);await touch('touchEnd',[]);
 check('pinch zooms',await d()<d0-1);
+const jumped=await p.evaluate(()=>{lk.jump();lk.run(.3);const up=lk.hero.position.y;lk.run(1);return[up,lk.hero.position.y]});
+check('jumps and lands',jumped[0]>1&&jumped[1]===0,JSON.stringify(jumped.map(v=>+v.toFixed(2))));
+await touch('touchStart',[[150,600],[828,712]]);await touch('touchMove',[[150,545],[828,712]]);await run(.2);
+check('jump button works while walking',await p.evaluate(()=>lk.hero.position.y>.5));await shot('jump');await touch('touchEnd',[]);await run(1);
+const moved=await p.evaluate(()=>{const a=lk.hall.moving.map(m=>m.o.rotation.y+m.o.rotation.z);lk.run(.5);return lk.hall.moving.filter((m,i)=>Math.abs(m.o.rotation.y+m.o.rotation.z-a[i])>.1).length});
+check('crystals turn',moved>=4,moved);
 // from beyond each wall the wall is gone and the hero is in view
 for(const [n,x,z,yaw] of [['west',-8,-8,-1.57],['east',8,-8,1.57],['door',0,8,0],['back',0,-24,3.14]]){
  await put(x,z);await p.evaluate(y=>{lk.view(y,.45,14);lk.run(1.5)},yaw);

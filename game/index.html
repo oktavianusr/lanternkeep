@@ -1,21 +1,52 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Lanternkeep</title>
-<meta name="claude:search" content="Lanternkeep, an original 3D tower defense game in a castle hall. Walk the Drake Hunter, a chibi crossbow hero, around the Winding map with a touch stick or W A S D, drag to turn and pinch to zoom.">
+<meta name="claude:search" content="Lanternkeep, an original 3D tower defense game in a castle hall. Walk the Drake Hunter, a chibi crossbow hero, and fight waves of mushroom monsters with a three-hit combo, a dragon blast, a dodge and a jump. Tap towers, monsters, the hero or the lantern for a card with their numbers. A debug panel shows speed and network.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-html,body{margin:0;height:100%;overflow:hidden;background:#171033;color:#fff;font-family:'Lilita One',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-canvas{display:block;touch-action:none}
-#tip,#fps{position:fixed;top:calc(10px + env(safe-area-inset-top));background:rgba(20,12,40,.75);border-radius:99px;padding:6px 14px;font-size:14px;pointer-events:none}
-#tip{left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;text-align:center}
-#fps{right:calc(8px + env(safe-area-inset-right));color:#ffe28a}
+:root{color-scheme:dark;--gold:#e8b84a;--ink:rgba(20,12,40,.82);--t:calc(10px + env(safe-area-inset-top));--l:calc(10px + env(safe-area-inset-left));--r:calc(10px + env(safe-area-inset-right));--b:calc(24px + env(safe-area-inset-bottom))}
+html,body{margin:0;height:100%;overflow:hidden;background:#171033;color:#fff;font:15px/1.3 'Lilita One',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;touch-action:none}[hidden]{display:none!important}
+button{font:inherit;color:#fff;cursor:pointer;touch-action:none}
+.box{position:fixed;background:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:8px 10px;box-sizing:border-box}
+.bar{height:10px;border-radius:5px;background:#3a2c5a;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;width:100%;background:#ff5d73}.bar .lamp{background:#ffc247}
+.line{display:flex;justify-content:space-between;gap:10px}
+#me{left:var(--l);top:var(--t);width:min(230px,42vw);pointer-events:none}
+#wave{right:var(--r);top:var(--t);width:min(250px,46vw)}
+.small{display:flex;gap:6px;margin-top:8px}.small button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--gold);background:#2a2150;font-size:14px}.small button[aria-pressed=true]{background:#d9652f}
+#debug{position:fixed;left:var(--l);top:calc(var(--t) + 66px);width:min(230px,42vw);box-sizing:border-box;background:rgba(10,6,22,.72);border-radius:10px;padding:6px 9px;font:11.5px/1.42 ui-monospace,Menlo,monospace;pointer-events:none}
+#debug div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}#debug .head{color:#ffe28a;margin-top:3px}#debug b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+#card{right:var(--r);top:calc(var(--t) + 122px);width:min(250px,46vw)}
+#card h2{font:inherit;font-size:19px;color:#ffe28a;margin:0 40px 0 0}#card p{margin:6px 0 0;font:13px/1.35 system-ui,sans-serif}#cSub{opacity:.8;font-size:13px}
+#card dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0 0;font-size:14px}#card dt{opacity:.8}#card dd{margin:0;text-align:right}
+#cClose{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;font-size:20px}
+#cUp{width:100%;min-height:44px;margin-top:10px;border-radius:10px;border:2px solid var(--gold);background:#d9652f}
+#zone{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:calc(50vw - 16px);height:calc(50vh - 16px);box-sizing:border-box;border:2px dashed rgba(255,226,140,.45);border-radius:18px;display:flex;align-items:center;justify-content:center;color:rgba(255,240,200,.8);pointer-events:none;transition:opacity .6s}
+#zone.used{opacity:0}@media (hover:hover) and (pointer:fine){#zone{display:none}}
 #stick{display:none;position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(232,184,74,.8);background:rgba(20,12,40,.35);pointer-events:none}
-#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#e8b84a}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:var(--gold)}
+.act{position:fixed;border-radius:50%;border:3px solid var(--gold);background:conic-gradient(rgba(10,6,22,.85) calc(var(--wait,0)*360deg),rgba(42,33,80,.88) 0);width:88px;height:88px;padding:4px;font-size:16px;line-height:1.05}
+.act:active{background:#d9652f}
+#attack{right:calc(var(--r) + 104px);bottom:var(--b);width:116px;height:116px;font-size:21px;background:#7a2740}#attack:active{background:#d9652f}
+#jump{right:var(--r);bottom:var(--b)}#dodge{right:var(--r);bottom:calc(var(--b) + 100px)}#blast{right:calc(var(--r) + 100px);bottom:calc(var(--b) + 126px)}
+#note{position:fixed;left:0;right:0;top:34%;text-align:center;font-size:26px;text-shadow:0 2px 0 #1a0f26,0 0 12px #1a0f26;pointer-events:none}
+#hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #e0264f}
+#nums{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#nums b{position:absolute;font-size:20px;font-weight:400;text-shadow:0 2px 0 #1a0f26,1px 0 #1a0f26,-1px 0 #1a0f26;animation:up .7s ease-out forwards}
+@keyframes up{to{transform:translateY(-34px);opacity:0}}
+#loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
 </style></head><body>
-<div id="tip" role="status">Loading the hall…</div>
-<div id="fps"></div>
+<div id="hurt"></div><div id="nums" aria-hidden="true"></div>
+<div id="zone">Walk here</div>
+<div id="note" role="status"></div>
+<div id="me" class="box"><div class="line"><span>Drake Hunter</span><span id="hpText"></span></div><div class="bar"><i id="hp"></i></div></div>
+<div id="debug" hidden></div>
+<div id="wave" class="box"><div class="line"><span>Lantern</span><span id="waveText"></span></div><div class="bar"><i id="lampHp" class="lamp"></i></div>
+ <div class="small"><button id="reset">Reset wave</button><button id="debugBtn" aria-pressed="true">Debug</button></div></div>
+<div id="card" class="box" hidden><button id="cClose" aria-label="Close">✕</button><h2 id="cTitle"></h2><div id="cSub"></div><div id="cBar" class="bar"><i id="cFill"></i></div><dl id="cRows"></dl><p id="cText"></p><button id="cUp"></button></div>
+<button id="blast" class="act"><span id="blastText">Dragon blast</span></button><button id="dodge" class="act">Dodge</button><button id="attack" class="act">Attack</button><button id="jump" class="act">Jump</button>
 <div id="stick"><div id="knob"></div></div>
+<div id="loading">Loading the hall…</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 <script type="module" src="./src/main.js"></script>
 </body></html>

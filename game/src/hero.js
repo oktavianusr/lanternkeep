@@ -266,6 +266,15 @@ const MOVES={
  look:{idle:true,fire:[],keys:[K(0,{}),K(.5,{look:1,hz:.2,bp:[.32,.8,.42],br:[.34,.2,0]}),K(1.1,{look:1,hz:.22,y:.03,bp:[.32,.8,.42],br:[.34,.2,0]}),K(1.35,{look:1,hz:.22,y:-.02,bp:[.32,.8,.42],br:[.34,.2,0]}),K(2.3,{look:1,hz:.18,bp:[.32,.8,.42],br:[.34,.2,0]}),K(2.9,{})]},
  check:{idle:true,fire:[],keys:[K(0,{}),K(.6,{bp:[.34,.96,.46],br:[-.3,-.7,.25],hx:.22,hy:.2}),K(1.3,{bp:[.34,.98,.46],br:[-.2,-.9,-.3],hx:.2,hy:.1,hz:-.1}),K(2.0,{bp:[.34,.95,.46],br:[-.35,-.5,.3],hx:.24,hy:.25,hz:.08}),K(2.7,{})]},
  stretch:{idle:true,fire:[],keys:[K(0,{}),K(.45,{y:-.09,rx:.12,hx:.12}),K(1.0,{y:.11,rx:-.16,hx:-.3,wf:1,bp:[.34,.76,.42],br:[.55,.3,0]}),K(1.7,{y:.1,rx:-.14,hx:-.28,wf:1,hz:.1,bp:[.34,.76,.42],br:[.55,.3,0]}),K(2.4,{})]}};
+/* attacks: the 3-hit combo split into its three taps, then the dragon blast (poses from the preview) */
+const AIM={bp:[.16,.98,.38],br:[0,-.04,0]},KICK={...AIM,bp:[.08,1.06,.3],br:[-.24,0,0],rx:-.06};
+Object.assign(MOVES,{
+ hit1:{chain:.22,at:[[.12,'shot']],keys:[K(0,{}),K(.1,AIM),K(.16,KICK),K(.3,AIM),K(.5,{})]},
+ hit2:{chain:.34,at:[[.17,'sweep']],keys:[K(0,{}),K(.09,{bp:[.42,1.08,.14],br:[-.25,1.2,-.5],ry:-.7}),K(.23,{bp:[-.24,.94,.36],br:[.25,-1.2,.5],ry:.75,rx:.14,z:.14}),K(.39,{bp:[-.1,.96,.34],br:[.2,-.6,.2],ry:.35}),K(.62,{})]},
+ hit3:{chain:.55,at:[[.27,'rise']],keys:[K(0,{}),K(.14,{bp:[.08,.74,.4],br:[.6,0,0],y:-.1,rx:.24}),K(.3,{bp:[.08,1.3,.34],br:[-.62,0,0],y:.14,rx:-.16}),K(.45,{bp:[.08,1.16,.3],br:[-.3,0,0],y:.04}),K(.75,{})]},
+ blast:{chain:1.1,at:[[.76,'blast']],keys:[K(0,{}),K(.28,{bp:[.08,.9,.34],br:[0,0,0],y:-.14,rx:.12}),K(.75,{bp:[.08,.9,.3],br:[0,0,0],y:-.18,rx:.16,z:-.04}),K(.82,{bp:[.08,1.04,.12],br:[-.42,0,0],y:-.1,rx:-.24,z:-.3}),K(1.15,{bp:[.08,.96,.24],br:[-.14,0,0],z:-.2}),K(1.55,{})],}
+});
+const events=[];
 const smooth=k=>k*k*(3-2*k);
 let wingK=0,idleK=1,cur=null,forced=null,blinkIn=2,blinkT=9,blinks=1,gaze=0,gazeIn=1.5,idleIn=3.5,bag=[],happy=0;
 const idleStart=name=>{move={name,t:0}};
@@ -281,8 +290,9 @@ function animate(dt){runK+=((running&&!move?1:0)-runK)*Math.min(1,dt*9);
  if(running&&move&&MOVES[move.name].idle)move=null;
  if(!move&&!running&&(idleIn-=dt)<0){if(!bag.length)bag=['look','check','stretch'].sort(()=>Math.random()-.5);idleStart(bag.pop());idleIn=rnd(5,8)}
  let p=REST;
- if(move){const M=MOVES[move.name];move.t+=dt;const keys=M.keys,t=move.t;let i=0;while(i<keys.length-2&&keys[i+1].t<t)i++;const A=keys[i],B=keys[i+1],k=smooth(T.MathUtils.clamp((t-A.t)/(B.t-A.t),0,1)),mix=(a,b)=>a+(b-a)*k;
+ if(move){const M=MOVES[move.name],was=move.t;move.t+=dt;const keys=M.keys,t=move.t;let i=0;while(i<keys.length-2&&keys[i+1].t<t)i++;const A=keys[i],B=keys[i+1],k=smooth(T.MathUtils.clamp((t-A.t)/(B.t-A.t),0,1)),mix=(a,b)=>a+(b-a)*k;
   p={};for(const n in REST)p[n]=Array.isArray(REST[n])?A[n].map((v,j)=>mix(v,B[n][j])):mix(A[n],B[n]);
+  for(const [at,what] of M.at||[])if(was<at&&t>=at)events.push(what);
   if(t>=keys[keys.length-1].t)move=null}
  /* ease between poses so interruptions never jump */
  const ease=Math.min(1,dt*24);if(!cur){cur={};for(const n in REST)cur[n]=Array.isArray(REST[n])?[...REST[n]]:REST[n]}
@@ -316,10 +326,17 @@ for(const b of boots)merge(b);
 for(const a of arms)merge(a.c);
 for(const p of Object.values(wingPairs))for(const i of p.userData.flap)merge(i);
 
-function update(dt,moving){running=moving;t+=dt;wingPhase+=dt*(1+runK*3.5+wingK*1.6);flameU.t.value=t;
+function update(dt,moving){running=moving;const lift=hero.position.y;t+=dt;wingPhase+=dt*(1+runK*3.5+wingK*1.6);flameU.t.value=t;
  animate(dt);
  for(const q of Object.values(wingPairs))if(q.visible)for(const i of q.userData.flap)i.rotation.y=.35+Math.sin(wingPhase)*(.08+runK*.07+wingK*.2);
+ if(lift>0)for(const b of boots)b.position.y+=.07; // feet tuck in mid-air
  hero.updateMatrixWorld(true);updateRibbons();
- for(let i=0;i<EN;i++){if(!es[i]||(es[i].l-=dt)<0||es[i].p.y>1.3*hero.scale.y)spawnEmber(i);const e=es[i];e.p.addScaledVector(e.v,dt);ep.set([e.p.x,e.p.y,e.p.z],i*3)}eg.attributes.position.needsUpdate=true}
-return{group:hero,update};
+ const fired=events.splice(0);
+ for(let i=0;i<EN;i++){if(!es[i]||(es[i].l-=dt)<0||es[i].p.y>lift+1.3*hero.scale.y)spawnEmber(i);const e=es[i];e.p.addScaledVector(e.v,dt);ep.set([e.p.x,e.p.y,e.p.z],i*3)}eg.attributes.position.needsUpdate=true;return fired}
+const fighting=()=>move&&!MOVES[move.name].idle?move:null;
+// start an attack; false while the one in progress can't be cut short yet
+function act(name){const m=fighting();if(m&&m.t<MOVES[m.name].chain)return false;move={name,t:0};return true}
+const stop=()=>{move=null;events.length=0};
+const tip=()=>tips[0].getWorldPosition(new T.Vector3());
+return{group:hero,update,act,stop,fighting,tip};
 }

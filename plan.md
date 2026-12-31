@@ -7,7 +7,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | Step | What it adds | Status |
 |---|---|---|
 | 0 | Hero preview, three-map battle preview, design sheets | done |
-| 1 | Playable hero on the Winding map | approved; part A built, waiting for the owner's feedback before part B |
+| 1 | Playable hero on the Winding map | part A approved on the Fold ("feels nice"); part B and the dragon blast built, waiting for the owner's feedback |
 | 2 | Placing towers, waves, mini bosses, win and lose | |
 | 3 | Loot, inventory, progress saved to the owner's Claude account | |
 | 4 | Enchant, craft, mods, tavern | |
@@ -25,11 +25,15 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 
 | Control | On the Fold | On a computer |
 |---|---|---|
-| Move | left thumb, a stick appears where you touch | W A S D |
+| Move | left thumb, only in the bottom-left quarter; a stick appears where you touch | W A S D |
 | Attack | big button, right thumb | J or left click |
 | Dragon blast | skill button | K |
-| Dodge | dodge button | Space |
-| Turn the view | drag on the right side | drag |
+| Jump (added 1 January 2027, asked by the owner) | jump button, right thumb | Space |
+| Dodge | dodge button | Shift |
+| Turn the view | drag anywhere else | drag |
+| Info card (asked by the owner) | tap a tower, the lantern, the hero, a monster or the spikes | click |
+| Upgrade a tower | button on its card; free for now, 3 levels | the same |
+| Reset wave, Debug on or off | buttons, top right | the same |
 | Zoom | pinch | scroll |
 
 - **3-hit combo:** each tap does the next hit. 1 is a quick shot, 2 a sweep around the hero, 3 a rising blast that knocks small monsters back. Stop tapping and it starts over.
@@ -83,6 +87,8 @@ Guesses, to be tuned by playing.
 | Dodge | about 0.4 seconds, safe for the first 0.25, every 1 second |
 | Monster health (as now) | small 60, medium 90, large 420 |
 | Monster hits | small 8, medium 12, large 25, with a 0.6 second warning |
+
+Monster health grows by 35% of its first-wave value every wave (the owner's pick, 1 January 2027), because the towers alone used to win every wave. In test runs the towers alone now hold waves 1 and 2 and lose waves 3, 5 and 8; with a hero fighting, all of these are won.
 
 ## What could go wrong
 

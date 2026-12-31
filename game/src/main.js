@@ -1,7 +1,10 @@
-// Part A: walk the hall, turn, zoom. Walls in the way hide.
+// Puts it together: the picture, the controls, walking, and the loop.
 import * as T from 'three';
 import {makeHall} from './hall.js';
 import {makeHero} from './hero.js';
+import {makeFight,BLAST_WAIT} from './fight.js';
+import {makeInfo} from './info.js';
+import {makeDebug} from './debug.js';
 
 const $=id=>document.getElementById(id);
 const SPEED=7,RADIUS=.6,SIZE=1.3,PI=Math.PI;
@@ -11,67 +14,87 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.
 document.body.prepend(renderer.domElement);
 const el=renderer.domElement,camera=new T.PerspectiveCamera(50,1,.1,250);
 const hall=makeHall(),scene=hall.scene;
-const hero=makeHero(scene,camera);
-hero.group.scale.setScalar(SIZE);
-hero.group.position.set(hall.start[0]+1.5,0,hall.start[1]+3);
-hero.group.rotation.y=PI;
+const hero=makeHero(scene,camera),body=hero.group,p=body.position;
+body.scale.setScalar(SIZE);body.rotation.order='YXZ';
+p.set(hall.start[0]+1.5,0,hall.start[1]+3);body.rotation.y=PI;
 // the hall's shadows never move, so they are drawn once; the hero has a soft spot underfoot
 renderer.shadowMap.needsUpdate=true;
 const spot=new T.Mesh(new T.CircleGeometry(.75,24),new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.4,depthWrite:false}));
 spot.rotation.x=-PI/2;scene.add(spot);
+const fight=makeFight(hall,hero,camera,$('nums')),me=fight.me,info=makeInfo(hall,hero,fight,camera,$);
+const debug=makeDebug(renderer,()=>fight.alive().length+' · '+scene.children.length,$);
 
-/* ---------- controls ---------- */
+/* ---------- controls: the bottom-left quarter walks, everywhere else turns the view, a tap shows a card ---------- */
 let yaw=0,pitch=.55,dist=14;
 const look=(dy,dp,z=1)=>{yaw+=dy;pitch=Math.min(1.35,Math.max(.08,pitch+dp));dist=Math.min(28,Math.max(5,dist*z))};
-const keys=new Set(),views=new Map(),stick={id:null,x:0,y:0,ox:0,oy:0};
+const keys=new Set(),views=new Map(),taps=new Map(),stick={id:null,x:0,y:0,ox:0,oy:0};
 let gap=0;
 const knob=$('knob'),base=$('stick');
-el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);
- if(e.pointerType!=='mouse'&&stick.id===null&&e.clientX<innerWidth*.45){Object.assign(stick,{id:e.pointerId,x:0,y:0,ox:e.clientX,oy:e.clientY});base.style.cssText=`display:block;left:${e.clientX}px;top:${e.clientY}px`;knob.style.transform=''}
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);taps.set(e.pointerId,[e.clientX,e.clientY,e.timeStamp]);
+ if(e.pointerType!=='mouse'&&stick.id===null&&e.clientX<innerWidth/2&&e.clientY>innerHeight/2){Object.assign(stick,{id:e.pointerId,x:0,y:0,ox:e.clientX,oy:e.clientY});base.style.cssText=`display:block;left:${e.clientX}px;top:${e.clientY}px`;knob.style.transform=''}
  else{views.set(e.pointerId,[e.clientX,e.clientY]);gap=0}});
 el.addEventListener('pointermove',e=>{
- if(e.pointerId===stick.id){const dx=e.clientX-stick.ox,dy=e.clientY-stick.oy,k=Math.min(1,55/(Math.hypot(dx,dy)||1));knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;stick.x=dx*k/55;stick.y=dy*k/55;return}
- const p=views.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];views.set(e.pointerId,[e.clientX,e.clientY]);
+ const s=taps.get(e.pointerId);if(s&&Math.hypot(e.clientX-s[0],e.clientY-s[1])>10)taps.delete(e.pointerId);
+ if(e.pointerId===stick.id){const dx=e.clientX-stick.ox,dy=e.clientY-stick.oy,k=Math.min(1,55/(Math.hypot(dx,dy)||1));knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;stick.x=dx*k/55;stick.y=dy*k/55;if(Math.hypot(dx,dy)>30)$('zone').classList.add('used');return}
+ const v=views.get(e.pointerId);if(!v)return;const dx=e.clientX-v[0],dy=e.clientY-v[1];views.set(e.pointerId,[e.clientX,e.clientY]);
  if(views.size===1)look(-dx*.006,dy*.004);else{const[a,b]=[...views.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap&&g)look(0,0,gap/g);gap=g}});
-const up=e=>{if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;base.style.display='none'}views.delete(e.pointerId);gap=0};
+const up=e=>{const s=taps.get(e.pointerId);taps.delete(e.pointerId);
+ if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;base.style.display='none'}views.delete(e.pointerId);gap=0;
+ if(s&&e.type==='pointerup'&&e.timeStamp-s[2]<400&&!info.pick(e.clientX,e.clientY)&&e.pointerType==='mouse')fight.press('attack')};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 el.addEventListener('wheel',e=>{e.preventDefault();look(0,0,Math.exp(e.deltaY*.001))},{passive:false});
-addEventListener('keydown',e=>keys.add(e.code));addEventListener('keyup',e=>keys.delete(e.code));
-addEventListener('blur',()=>keys.clear());
+let rise=0;
+const jump=()=>{if(p.y===0&&!me.down)rise=10};
+const DO={jump,attack:()=>fight.press('attack'),blast:()=>fight.press('blast'),dodge:()=>{const d=heading();fight.press('dodge');if(d&&me.dodge===.4)[me.dx,me.dz]=d}};
+for(const n in DO)$(n).addEventListener('pointerdown',e=>{e.preventDefault();DO[n]()});
+$('reset').onclick=()=>fight.reset();
+const KEYS={Space:'jump',KeyJ:'attack',KeyK:'blast',ShiftLeft:'dodge',ShiftRight:'dodge'};
+addEventListener('keydown',e=>{keys.add(e.code);if(KEYS[e.code]){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
+addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 
-/* ---------- walking ---------- */
-function walk(dt){
- let x=stick.x+keys.has('KeyD')-keys.has('KeyA'),y=stick.y+keys.has('KeyS')-keys.has('KeyW');
- const l=Math.hypot(x,y);if(l<.15)return false;if(l>1){x/=l;y/=l}
- // up on the stick means away from the camera
- const dx=x*Math.cos(yaw)+y*Math.sin(yaw),dz=-x*Math.sin(yaw)+y*Math.cos(yaw),p=hero.group.position;
- // small steps, so a slow frame can't carry the hero through something
- const n=Math.ceil(SPEED*dt/.2);
- for(let i=0;i<n;i++){p.x+=dx*SPEED*dt/n;p.z+=dz*SPEED*dt/n;
+/* ---------- walking, jumping, dodging ---------- */
+// where the stick or the keys point, in the hall; up means away from the camera
+function heading(){let x=stick.x+keys.has('KeyD')-keys.has('KeyA'),y=stick.y+keys.has('KeyS')-keys.has('KeyW');
+ const l=Math.hypot(x,y);if(l<.15)return null;if(l>1){x/=l;y/=l}return[x*Math.cos(yaw)+y*Math.sin(yaw),-x*Math.sin(yaw)+y*Math.cos(yaw)]}
+function go(dx,dz,far){ // small steps, so a slow frame can't carry the hero through something
+ const n=Math.ceil(far/.2);for(let i=0;i<n;i++){p.x+=dx*far/n;p.z+=dz*far/n;
   for(const s of hall.solids){const ax=p.x-s.x,az=p.z-s.z,d=Math.hypot(ax,az),min=s.r+RADIUS;if(d<min&&d>0){p.x=s.x+ax/d*min;p.z=s.z+az/d*min}}
-  p.x=Math.max(-10.6,Math.min(10.6,p.x));p.z=Math.max(-27,Math.min(10.8,p.z))}
- const want=Math.atan2(dx,dz),now=hero.group.rotation.y;
- hero.group.rotation.y=now+Math.atan2(Math.sin(want-now),Math.cos(want-now))*Math.min(1,dt*14);
- return true}
+  p.x=Math.max(-10.6,Math.min(10.6,p.x));p.z=Math.max(-27,Math.min(10.8,p.z))}}
+const turn=(want,k)=>{const now=body.rotation.y;body.rotation.y=now+Math.atan2(Math.sin(want-now),Math.cos(want-now))*Math.min(1,k)};
+function walk(dt){
+ if(rise||p.y){rise-=30*dt;p.y+=rise*dt;if(p.y<=0){p.y=0;rise=0}}
+ body.rotation.x=me.down?-1.4:me.dodge>0?.35:0;if(me.down){p.y=.35;rise=0;return false}
+ if(me.dodge>0){go(me.dx,me.dz,12*dt);turn(Math.atan2(me.dx,me.dz),dt*30);return true}
+ const d=heading(),hitting=hero.fighting();
+ if(hitting&&me.aim&&!me.aim.dead)turn(Math.atan2(me.aim.x-p.x,me.aim.z-p.z),dt*28);
+ if(!d)return false;
+ go(d[0],d[1],SPEED*dt*(hitting?.35:1));if(!hitting)turn(Math.atan2(d[0],d[1]),dt*14);return true}
+
+/* ---------- numbers on screen ---------- */
+const last={};const put=(id,k,v)=>{if(last[id+k]!==v){last[id+k]=v;k==='text'?$(id).textContent=v:$(id).style.setProperty(k,v)}};
+function hud(){put('hp','width',me.hp+'%');put('hpText','text',me.down?'Back in '+Math.ceil(me.down):me.hp+' / '+me.max);
+ put('lampHp','width',fight.lamp.hp+'%');put('waveText','text','Wave '+fight.wave.n+' · '+(fight.wave.rest>0?'starts in '+Math.ceil(fight.wave.rest):fight.foes.filter(f=>!f.dead).length+' left'));
+ put('note','text',me.down?'Knocked out':fight.wave.note);put('hurt','opacity',(me.flash*.7).toFixed(2));
+ put('blast','--wait',(me.blastWait/BLAST_WAIT).toFixed(2));put('blastText','text',me.blastWait>0?String(Math.ceil(me.blastWait)):'Dragon blast');put('dodge','--wait',me.dodgeWait.toFixed(2))}
 
 /* ---------- loop ---------- */
 const target=new T.Vector3();
+let fired=[];
 function step(dt){
- const moving=walk(dt),p=hero.group.position;
+ const moving=walk(dt);fight.update(dt,fired);
  target.lerp(new T.Vector3(p.x,2,p.z),Math.min(1,dt*10));
  camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z+Math.cos(yaw)*Math.cos(pitch)*dist);
  camera.lookAt(target);
- spot.position.set(p.x,.13,p.z);
- hero.update(dt,moving);hall.update(dt,camera,p)}
+ spot.position.set(p.x,.13,p.z);spot.scale.setScalar(1-p.y*.22);
+ fired=hero.update(dt,moving);hall.update(dt,camera,p);info.update();hud()}
+function draw(){const k=me.shake*.5,x=(Math.random()-.5)*k,y=(Math.random()-.5)*k;camera.position.x+=x;camera.position.y+=y;renderer.render(scene,camera);camera.position.x-=x;camera.position.y-=y}
 const size=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?60:50;camera.updateProjectionMatrix()};
 addEventListener('resize',size);size();
-target.copy(hero.group.position).setY(2);
-let last=0,frames=0,since=0,held=false;
-renderer.setAnimationLoop(now=>{const raw=(now-last)/1000||0;last=now;if(held)return;step(Math.min(.05,raw));renderer.render(scene,camera);
- // frames per second, to judge smoothness on the phone
- frames++;since+=raw;if(since>=.5){$('fps').textContent=Math.round(frames/since)+' fps';frames=since=0}});
-$('tip').textContent=matchMedia('(pointer:coarse)').matches?'Left thumb: walk · Right side: drag to turn, pinch to zoom':'W A S D: walk · Drag to turn · Scroll to zoom';
+target.copy(p).setY(2);
+let then=0,held=false;
+renderer.setAnimationLoop(now=>{const raw=(now-then)/1000||0;then=now;if(held)return;const a=performance.now();step(Math.min(.05,raw));const b=performance.now();draw();debug.frame(raw,b-a,performance.now()-b)});
+$('loading').remove();
 
 // for the tests: stop the loop and advance time by hand
-window.lk={hold:v=>held=v,run(sec){for(let i=0;i<sec*60;i++)step(1/60);renderer.render(scene,camera)},keys,look,view(y,p,d){yaw=y;pitch=p;dist=d},
- hero:hero.group,hall,renderer,scene,camera};
+window.lk={hold:v=>held=v,run(sec){for(let i=0;i<Math.round(sec*60);i++)step(1/60);draw()},keys,look,view(y,q,d){yaw=y;pitch=q;dist=d},do:DO,jump,
+ hero:body,hall,fight,info,renderer,scene,camera};
