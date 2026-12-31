@@ -44,7 +44,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - **Dragon blast:** hits every monster in a line, then recharges.
 - **Dodge:** a quick slide. For a short moment nothing can hurt you.
 - **Monsters fight back:** a monster near you stops, leans back as a warning, then hits. Without this, dodging would have no use.
-- **Hero health:** at zero, the hero is knocked out and returns beside the lantern after 5 seconds.
+- **Hero health:** at zero, the hero is knocked out and returns beside the lantern after 5 seconds. Each further knock-out in the same wave takes 3 seconds longer, up to 15.
 - **Walls that hide:** a wall, pillar or balcony between you and the hero fades away, and comes back after.
 - **Common or legendary:** a button switches the gear, so you can compare the flames and effects in a real fight.
 
@@ -89,13 +89,16 @@ Guesses, to be tuned by playing. All damage and health were multiplied by 20 on 
 | Dragon blast | 2,400 to all in the line, every 8 seconds |
 | Dodge | about 0.4 seconds, safe for the first 0.25, every 1 second |
 | Monster health, wave 1 | small 1,200, medium 1,800, large 8,400 |
-| Tower damage, level 1 | bolt 180, frost 100, cannon 400; spikes 120 |
+| Tower damage, level 1 | bolt 225, frost 125, cannon 500; spikes 150. Level 2 adds 60%, level 3 another 100% |
+| Tower aim | the monster closest to the lantern, or the one with the most health (a button on the card); frost picks one that isn't slowed yet |
 | Oil | start 400; small monster 6, medium 9, mini boss 40, wave cleared 50; space 12 |
-| Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120; level 2 costs 75% of the price, level 3 125%; selling gives 70% back |
-| Between waves | 30 seconds to build, or press Start wave. No countdown before wave 1 |
-| Monster hits | small 160, medium 240, large 500, with a 0.6 second warning |
+| Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120; level 2 costs 75% of the price, level 3 125%; selling gives everything back until the next wave starts, 70% after |
+| Between waves | 30 seconds to build, or press Start wave for 1 oil per second left. No countdown before wave 1 |
+| Monster hits | small 160, medium 240, large 500, with a 0.6 second warning. A jump clears the mini boss's hit |
 
 Monster health grows by 35% of its first-wave value every wave (the owner's pick, 1 January 2027), because the towers alone used to win every wave. That was measured with five free towers. With building, a test player who fights and spends its oil wins waves 1 to 10 on all three maps, and loses wave 1 without the hero fighting.
+
+Option A of the mechanics review (the owner's yes, 1 January 2027) made towers 25% stronger, with better aim and upgrades. In test runs on Winding and Two paths, towers alone hold wave 1 (on Two paths 5 times out of 6) and lose wave 2. On Spiral, whose road is twice as long, they hold waves 1 to 6 alone: it still needs to get harder. A test player who fights wins waves 1 to 6 on all three maps.
 
 ## What could go wrong
 

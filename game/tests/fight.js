@@ -35,8 +35,8 @@ check('knocked out, then back beside the lantern',down[0]&&down[1]===2000&&down[
 const spotOf=(x,y,z)=>p.evaluate(([x,y,z])=>{const v=lk.camera.position.clone().set(x,y,z).project(lk.camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]},[x,y,z]);
 const tap=async(x,y,z)=>{await p.touchscreen.tap(...await spotOf(x,y,z));await p.evaluate(()=>lk.run(.05));return p.evaluate(()=>card.hidden?'':cTitle.textContent)};
 // building: price, space, places that are refused, and taking the money back
-const b1=await p.evaluate(()=>{const F=lk.fight,out={};F.bank.oil=400;out.road=F.why('bolt',0,-17);out.floor=F.why('spikes',0,-13);out.lamp=F.why('bolt',6.6,2);const t=F.build('bolt',-1,-3.6);out.after=F.bank.oil;out.twice=F.why('bolt',-1,-3.6);F.build('spikes',0,-17);out.two=F.bank.oil;F.build('spikes',-7,-20);out.poor=F.why('bolt',0,-13);const s=F.towers[1];F.sell(s);out.sold=F.bank.oil;F.sell(F.towers[1]);return out});
-check('building costs oil, selling gives 70% back',b1.after===280&&b1.two===160&&b1.sold===125,JSON.stringify(b1));
+const b1=await p.evaluate(()=>{const F=lk.fight,out={};F.bank.oil=400;out.road=F.why('bolt',0,-17);out.floor=F.why('spikes',0,-13);out.lamp=F.why('bolt',6.6,2);const t=F.build('bolt',-1,-3.6);out.after=F.bank.oil;out.twice=F.why('bolt',-1,-3.6);F.build('spikes',0,-17);out.two=F.bank.oil;F.build('spikes',-7,-20);out.poor=F.why('bolt',0,-13);const s=F.towers[1];F.sell(s);out.sold=F.bank.oil;F.towers[1].fresh=0;F.sell(F.towers[1]);out.old=F.bank.oil;return out});
+check('selling gives all back before the next wave, 70% after',b1.after===280&&b1.two===160&&b1.sold===160&&b1.old===245,JSON.stringify(b1));
 check('bad spots are refused',b1.road&&b1.floor&&b1.lamp&&b1.twice&&b1.poor==='Not enough oil');
 const pay=await p.evaluate(()=>{const F=lk.fight,a=F.bank.oil,f=F.spawnAt(1,30);lk.run(.05);f.hp=1;f.max=1800;F.towers[0].wait=0;f.s=lk.hall.route.len-28;for(let i=0;i<60&&!f.dead;i++)lk.run(.05);const got=F.bank.oil-a,y0=f.dead;lk.run(.6);lk.hero.position.set(f.x+2.5,0,f.z+2);lk.view(.3,.4,9);lk.run(.05);const lying=f.g.visible&&f.g.rotation.x<-1.2;window.fallen=f;return[got,lying]});await shot('fallen');pay.push(await p.evaluate(()=>{lk.run(1.2);return fallen.g.visible}));
 check('a stopped monster pays, falls, lies there, then goes',pay.join()==='9,true,false',pay.join());
@@ -51,6 +51,15 @@ const stick=async(x,y)=>{const cdp=await c.newCDPSession(p),t=(type,pts)=>cdp.se
 await p.evaluate(()=>{lk.fight.calm();lk.run(.1)});
 const q=[await stick(200,600),await stick(250,360),await stick(500,360),await stick(500,640)];
 check('only the bottom-left quarter walks',q[0]>1&&q.slice(1).every(d=>d<.05),q.map(v=>v.toFixed(1)).join());
+// tower aim, jumping over the mini boss, knock-outs, and the oil for starting early
+const aims=await p.evaluate(()=>{const F=lk.fight;F.calm();lk.run(.1);const t=F.towers[0],len=lk.hall.route.len,near=F.spawnAt(0,len-20),big=F.spawnAt(2,len-26);lk.run(.05);const go=strong=>{t.strong=strong;t.wait=0;near.hp=1200;big.hp=8400;near.s=len-20;big.s=len-26;for(let i=0;i<30;i++){near.cool=big.cool=9;lk.run(1/60)}return[near.hp<1200,big.hp<8400].join()};return[go(false),go(true)]});
+check('towers aim at the one closest to the lantern, or the most health',aims.join('|')==='true,false|false,true',aims.join('|'));
+const hop=await p.evaluate(()=>{const F=lk.fight,H=lk.hero.position,go=(kind,y)=>{F.calm();lk.run(1);F.me.hp=2000;const f=F.spawnAt(kind,30);lk.run(.05);f.cool=0;const s=f.s;for(let i=0;i<50;i++){f.s=s;H.set(f.x+(kind?2.6:1.6),y,f.z);lk.run(1/60)}return 2000-F.me.hp};const r=[go(2,0),go(2,1.5),go(0,1.5)];F.calm();H.y=0;return r});
+check('a jump clears the mini boss hit only',hop.join()==='500,0,160',hop.join());
+const falls=await p.evaluate(()=>{const m=lk.fight.me;lk.fight.wave.falls=0;const r=[];for(let i=0;i<6;i++){m.hp=2000;m.down=0;m.safe=0;lk.fight.hurtMe(9999);r.push(m.down)}m.down=0;m.hp=2000;return r});
+check('each knock-out in a wave lasts longer, up to 15 s',falls.join()==='5,8,11,14,15,15',falls.join());
+const soon=await p.evaluate(()=>{const F=lk.fight;F.wave.rest=12.3;lk.run(0);F.bank.oil=100;lk.run(1/60);const label=go.textContent;F.start();const a=F.bank.oil,again=F.early();F.reset();return[label,a,again,F.bank.oil,F.early()]});
+check('starting early pays 1 oil a second, once',soon.join()==='Start wave 1 · +13 oil,113,0,113,0',soon.join());
 // a real wave, from a fresh page
 await p.reload();await p.waitForFunction(()=>window.lk);await p.evaluate(()=>{lk.hold(true);lk.run(1);lk.build.choose('bolt')});await shot('build');const placed=await p.evaluate(()=>{lk.hero.position.set(-1,0,-.8);lk.hero.rotation.y=Math.PI;lk.run(.2);place.click();return[lk.fight.towers.length,lk.fight.bank.oil,lk.fight.wave.on]});check('the Place button builds in front of the hero, and no wave starts by itself',placed.join()==='1,280,false',placed.join());
 await p.tap('#go');await p.evaluate(()=>{lk.run(16)});

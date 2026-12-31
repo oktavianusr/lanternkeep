@@ -95,7 +95,7 @@ const last={};const put=(id,k,v)=>{if(last[id+k]!==v){last[id+k]=v;k==='text'?$(
 function hud(){put('hp','width',me.hp/me.max*100+'%');put('hpText','text',me.down?'Back in '+Math.ceil(me.down):big(me.hp)+' / '+big(me.max));
  put('lampHp','width',fight.lamp.hp+'%');put('waveText','text','Wave '+fight.wave.n+' · '+(fight.wave.on?fight.foes.filter(f=>!f.dead).length+' left':fight.wave.rest>0?'in '+Math.ceil(fight.wave.rest)+' s':'get ready'));
  put('note','text',me.down?'Knocked out':fight.wave.note||(!fight.wave.on&&!fight.towers.length&&!build.picked()?'Build your towers, then start the wave':''));
- put('oil','text',big(fight.bank.oil));put('space','text','Space '+fight.space()+' / '+OIL.space);put('go','display',fight.wave.on?'none':'block');put('go','text','Start wave '+fight.wave.n);put('hurt','opacity',(me.flash*.7).toFixed(2));
+ put('oil','text',big(fight.bank.oil));put('space','text','Space '+fight.space()+' / '+OIL.space);put('go','display',fight.wave.on?'none':'block');put('go','text','Start wave '+fight.wave.n+(fight.early()?' · +'+fight.early()+' oil':''));put('hurt','opacity',(me.flash*.7).toFixed(2));
  put('blast','--wait',(me.blastWait/BLAST_WAIT).toFixed(2));put('blastText','text',me.blastWait>0?String(Math.ceil(me.blastWait)):'Dragon blast');put('dodge','--wait',me.dodgeWait.toFixed(2))}
 
 /* ---------- loop ---------- */
