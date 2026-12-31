@@ -1,0 +1,53 @@
+// The 3D models of the new defenses, in the hall's painted look: Tar Pot, Storm Bell and Boar Gate.
+// Each takes a group and a look: 0 is level 1, 1 is level 2, 2 is branch A, 3 is branch B. The design sheets draw from this file as well.
+import * as T from 'three';
+import {kit} from './look.js';
+export const {put,block,cyl,ball,tor,spin,E,grp,horn,rivets,stones,plinth,stone,wood,gold,iron,steel,bone,flesh,leather,glow,soft,shiny,tint,paint,emblem,shieldT,slateT,pick}=kit;
+export const PI=Math.PI,N={line:false},Z=[0,0,0];
+export const rod=(p,a,b,r,m,o={})=>horn(p,[a,b],r,o.r1||r,m,{n:2,sides:8,...o});
+export const bronze=(c='#b9773c')=>tint(shiny('bronze',{specular:'#ffd9a0',emissive:'#2a1400'}),c),tar=()=>tint(shiny('tar',{map:null,shininess:90,specular:'#a99ae0'}),'#1d1330');
+export const amber=()=>glow('#ffb84a','#ff8a1e',.8),sky=()=>glow('#8fdcff','#2f9fe8',.8),air=()=>glow('#ffffff','#b9c4e8',.5);
+// the hall's stone base, with one gold ring for each level
+export const stand=(g,c,k)=>{plinth(g,c);for(let i=0;i<Math.min(k,2);i++)put(g,tor(1.36+.12*i,.05,PI*2,44),gold(),[0,.1-.045*i,0],[PI/2,0,0])};
+export const floor=(g,k,r,z=0)=>{for(let i=0;i<Math.min(k,2);i++)put(g,tor(r+.13*i,.05,PI*2,48),gold(),[0,.06,z],[PI/2,0,0])};
+export const flag=(g,x,z,s,c,h=3.5)=>{rod(g,[x,.5,z],[x,h,z],.05,wood('#5f3626'));put(g,ball(.1,10,8),gold(),[x,h+.05,z]);for(const q of[-1,1])horn(g,[[x+q*.04,h+.1,z],[x+q*.16,h+.2,z],[x+q*.16,h+.38,z]],.04,.008,bone(),{n:6});const S=new T.Shape();S.moveTo(0,0);S.bezierCurveTo(.4,.12,.7,-.2,1.05,-.1);S.lineTo(.8,-.45);S.lineTo(1.05,-.82);S.bezierCurveTo(.7,-.92,.4,-.6,0,-.78);const b=grp(g,x,h-.08,z);b.scale.x=s;put(b,new T.ExtrudeGeometry(S,{depth:.03,bevelEnabled:false,curveSegments:8}),soft('cloth',{map:null,side:T.DoubleSide}),Z,Z,{low:.8});b.children[0].material=new T.MeshLambertMaterial({color:c,vertexColors:true,side:T.DoubleSide});for(const y of[-.06,-.72])rod(b,[0,y,.02],[.12,y,.04],.025,gold(),N)};
+// a small fire of curling tongues
+export function fire(p,x,y,z,k){const q=grp(p,x,y,z,0,k);for(const [c,e,r,s] of[['#ff6a1f','#e8400c',.2,1],['#ffb63a','#ff8a10',.13,.78],['#fff0a8','#ffd257',.07,.5]])for(const [dx,h,b] of[[0,1,.1],[-.13,.62,-.12],[.14,.7,.14]])horn(q,[[dx*s,0,(1-s)*.25],[dx*1.5*s+b*.5,h*.35*s,(1-s)*.25],[dx*s-b*.4,h*.68*s,(1-s)*.2],[dx*.8*s+b*.5,h*s,(1-s)*.12]],r*(dx?.7:1),.008,glow(c,e,.8),{n:12,sides:8,...N})}
+
+export const MODELS={
+tar(g,k){stand(g,k===3?'#5a2428':'#3f2c54',k);const hot=()=>glow('#ff8a2a','#ff5a10',.8),goo=k===3?hot:tar,W=k===2?1.16:1;if(k===2){const u=grp(g,.2,0,.3);put(u,new T.CylinderGeometry(1.95,2.0,.07,40),tar(),[0,.035,0],Z,{scale:[1,1,.94]});for(const [x,z,q] of[[1.7,.9,.2],[-1.6,1.1,.16],[.2,1.75,.22],[1.2,1.5,.12]])put(u,ball(q,12,8),tar(),[x,.08,z],Z,{scale:[1,.5,1]})}g=grp(g);g.scale.set(W,1,W);for(let i=0;i<4;i++){const c=grp(g,0,0,0,i*PI/2+.35);horn(c,[[0,1.1,.9],[0,.8,1.02],[0,.56,.86],[0,.46,.98]],.11,.05,gold(),{n:10})}
+ put(g,spin([[0,.5],[.45,.52],[.8,.78],[.97,1.18],[.94,1.52],[.74,1.82],[.72,1.94],[.86,1.98],[.88,2.08],[.78,2.13],[.64,2.08],[.6,1.94],[0,1.94]],28),iron(k===3?'#6a3038':'#4a4170'),Z,Z,{low:.6});
+ for(const [r,y,t] of[[.985,1.2,.05],[.87,2.05,.055]])put(g,tor(r,t),gold(),[0,y,0],[PI/2,0,0]);rivets(g,1.03,1.2,14,.045);
+ put(g,cyl(.66,.66,.06,24),goo(),[0,1.99,0],Z,N);for(const [x,z,r] of[[.26,.26,.17],[-.3,.12,.12],[.03,-.28,.14],[-.08,.4,.09]])put(g,ball(r,14,10),goo(),[x,2.03,z],Z,N);
+ for(const [a,l] of[[.35,.5],[.95,.95],[1.5,.6],[2.15,.8]]){const c=Math.cos(a),s=Math.sin(a);horn(g,[[c*.72,2.12,s*.72],[c*.93,2.08,s*.93],[c*1.0,1.75-l*.2,s*1.0],[c*1.04,1.7-l*.62,s*1.04]],(k?.12:.1),.075,goo(),{n:12,sides:8});put(g,ball(k?.12:.1,10,8),goo(),[c*1.05,1.68-l*.64,s*1.05])}
+ for(const s of[-1,1]){put(g,ball(.12,10,8),gold(),[s*.98,1.62,0]);put(g,tor(.2,.045),gold(),[s*1.07,1.45,0],[0,PI/2,0])}
+ if(k)for(const s of[-1,1])horn(g,[[s*.9,1.75,.1],[s*1.3,1.8,.08],[s*1.5,2.1,0],[s*1.4,2.45,-.08]],.16,.02,bone(),{ribs:1,n:16});
+ if(k===3){fire(g,0,1.98,.12,1.25);fire(g,.42,1.98,-.12,.8);fire(g,-.4,1.98,-.05,.85);for(const a of[.6,1.2,1.9,2.6])horn(g,[[Math.cos(a)*.99,1.45,Math.sin(a)*.99],[Math.cos(a+.1)*.99,1.1,Math.sin(a+.1)*.99],[Math.cos(a-.04)*.86,.82,Math.sin(a-.04)*.86]],.035,.01,hot(),{n:8,...N})}
+ for(const S of k===2?[-1,1]:[0]){const q=grp(g,S*.42,0,0);q.rotation.z=-S*.2;
+ rod(q,[0,1.9,-.35],[.1,2.95,-.86],.075,wood('#7a4a30'));for(const v of[.45,.8])put(q,tor(.085,.025),iron(),[.1*v,1.9+1.05*v,-.35-.51*v],[PI/2-.45,0,0],N);
+ const l=grp(q,.12,3.12,-.95);put(l,spin([[0,-.26],[.2,-.2],[.32,-.02],[.37,.1],[.31,.1],[.24,-.02],[0,-.12]],18),gold());put(l,ball(.27,16,12),goo(),[0,.08,0]);if(k===3)fire(l,0,.1,0,.75);for(const s of[-1,1])horn(l,[[s*.33,.06,0],[s*.5,.14,0],[s*.52,.34,0]],.055,.012,bone(),{n:8});horn(l,[[.14,-.02,.26],[.17,-.2,.34],[.17,-.42,.34]],.06,.03,goo(),{n:6})}},
+bell(g,k){stand(g,k===3?'#43386f':'#33457a',k);
+ if(k){for(const f of[-1,1]){const a=grp(g,0,3.72,0);const t=put(a,block(2.5,.09,.72,.03),soft('slates',{map:slateT}),[0,0,f*.27],[f*.72,0,0],{tile:.9});t.geometry.attributes.color.array.forEach((v,i,A)=>A[i]=v*[.5,.56,.86][i%3])}put(g,block(2.66,.1,.14,.03),gold(),[0,3.98,0],Z,N);for(const s of[-1,1])horn(g,[[s*1.28,3.98,0],[s*1.5,4.02,0],[s*1.6,4.2,0]],.07,.012,gold(),{n:8})}for(const s of[-1,1]){put(g,block(.27,2.75,.3,.05),wood('#7a4a30'),[s*.98,1.85,0],[0,0,s*.045],{...E,tile:.8});for(const y of[.72,1.7,2.72])put(g,block(.33,.13,.36,.03),y===1.7?gold():iron(),[s*(1.04-y*.045),y,0],Z,E);
+  horn(g,[[s*.92,2.45,0],[s*.7,2.72,0],[s*.52,3.02,0]],.08,.08,wood('#5f3626'),{n:6});horn(g,[[s*1.12,3.24,0],[s*1.42,3.3,0],[s*1.56,3.52,0],[s*1.46,3.78,0]],.13,.02,bone(),{ribs:1,n:14})}
+ put(g,block(2.5,.3,.42,.07),wood('#8a5636'),[0,3.2,0],Z,{...E,tile:.8});for(const x of[-.62,.62])put(g,block(.14,.36,.48,.03),iron(),[x,3.2,0],Z,E);put(g,block(2.3,.07,.3,.02),gold(),[0,3.38,0],Z,N);
+ put(g,tor(.15,.05),gold(),[0,2.98,0]);const ring=(p,x,y,z,sc,c)=>{const b=grp(p,x,y,z,0,sc);put(b,spin([[0,.3],[.5,.08],[.68,-.13],[.75,-.1],[.7,-.02],[.52,.16],[.42,.4],[.38,.66],[.33,.88],[.2,1],[0,1.02]],32),bronze(c));
+ for(const [r,y,t] of[[.74,-.07,.05],[.45,.33,.032],[.385,.62,.032]])put(b,tor(r,t),gold(),[0,y,0],[PI/2,0,0]);for(let i=0;i<8;i++){const a=i*PI/4+.2;put(b,ball(.05,8,6),sky(),[Math.sin(a)*.42,.48,Math.cos(a)*.42],Z,N)}
+ const cr=grp(b,0,-.2,0);for(const [x,l,r] of[[0,.34,0],[.1,.2,-.45],[-.1,.2,.45]])put(cr,new T.ConeGeometry(.11,l*1.5,6),sky(),[x,-l*.4,0],[PI,0,r],{low:.7,high:1.4})};
+ ring(g,0,k===3?1.5:1.72,0,k===3?1.32:1.12,k===3?'#6f52a8':'#b9773c');
+ if(k===2)for(const s of[-1,1]){horn(g,[[s*1.05,2.75,0],[s*1.45,3.0,0],[s*1.85,2.98,0]],.09,.07,wood('#7a4a30'),{n:8,sides:7});put(g,tor(.09,.03),gold(),[s*1.78,2.86,0]);ring(g,s*1.78,2.12,0,.62,'#b9773c')}
+ if(k===3)for(const [R,t] of[[1.62,.05],[1.86,.035],[2.08,.022]])put(g,tor(R,t,PI*2,56),sky(),[0,.07,0],[PI/2,0,0],N);
+ const zap=q=>{for(let i=1;i<q.length;i++){rod(g,q[i-1],q[i],.045,sky(),{r1:i===q.length-1?.008:.045,sides:6})}};zap([[.2,1.42,.35],[.5,1.3,.62],[.46,1.02,.78],[.86,.9,.98],[.9,.55,1.18]]);zap([[-.2,1.42,.35],[-.55,1.34,.6],[-.62,1.02,.7],[-1.05,.95,.95],[-1.2,.62,1.05]]);if(k===2)for(const s of[-1,1])zap([[s*1.78,2.0,.1],[s*1.95,1.75,.25],[s*1.84,1.5,.35],[s*2.12,1.2,.5],[s*2.0,.8,.6]])},
+gate(g,k){g=grp(g,0,0,0,0,k?.99:.94);const st=k===3,hide=()=>st?stone('#8f86a4'):iron(k===2?'#6e3448':'#5a5680'),spk=k===2?()=>steel():bone;floor(g,k,1.72);for(const s of[-1,1]){put(g,block(.56,.78,.78,.12),hide(),[s*1.02,.42,.12],Z,E);put(g,tor(.36,.05),gold(),[s*1.02,.72,.12],[PI/2,0,0],N);for(const x of[-.18,0,.18])horn(g,[[s*1.02+x,.2,.42],[s*1.02+x*1.15,.14,.66],[s*1.02+x*1.2,.02,.8]],.11,.02,bone(),{n:6})}
+ put(g,ball(1.3,30,20),hide(),[0,1.45,-.15],Z,{scale:[1.26,.86,.85],low:.5});
+ // riveted armour bands over the back
+ for(const x of[-1.02,-.35,.35,1.02]){const R=1.14*Math.sqrt(1-(x/1.64)**2);if(st&&x>-1&&x<1)continue;const t=new T.TorusGeometry(R,.1,6,26,PI);t.scale(1,1.0,1.9);put(g,t,st?stone('#6f6584'):iron(k===2?'#8a4a5c':'#77729a'),[x,1.45,-.15],[0,PI/2,0],{low:.7});for(const d of[-.17,.17])put(g,new T.TorusGeometry(R+.05,.03,5,26,PI),gold(),[x+d,1.45,-.15],[0,PI/2,0],N);for(let i=1;i<6;i++){const a=i*PI/6;put(g,new T.OctahedronGeometry(.055),gold(),[x,1.45+Math.sin(a)*(R+.1),-.15+Math.cos(a)*(R+.1)],Z,N)}}
+ if(!st)for(let q=0;q<(k===2?3:1);q++)for(let i=0;i<5;i++){const L=k===2?1.5:k?1.25:1,x=(i-2)*.52+(q%2?.26:0),y=2.5-Math.abs(x/.52)**2*.075-(q===2?.32:q===1?.02:0),z=[-.2,.18,-.72][q];horn(g,[[x,y,z],[x*1.08,y+.32*L,z-.1],[x*1.12,y+.52*L,z-.32]],.15,.012,spk(),{ribs:k===2?0:1,n:12})}
+ else{for(const [x,y,z,w,h,a] of[[-.92,2.3,-.1,.8,.6,.12],[0,2.62,-.2,1.0,.72,-.05],[.92,2.28,-.1,.78,.62,-.16],[-.45,2.45,.32,.6,.42,.2],[.5,2.46,.3,.56,.4,-.2],[0,3.05,-.25,.6,.4,.15]])put(g,block(w,h,.78,.1),stone(pick(['#87799c','#9d90b0','#7f7398'])),[x,y,z],[0,a,a*.6],E);
+  for(const [x,y,z,q] of[[.1,3.27,-.2,.34],[-1.0,2.6,.05,.28],[1.05,2.6,-.05,.3],[.55,2.68,.42,.2]]){put(g,ball(q,12,8),tint(soft('moss',{map:null}),'#6a9a52'),[x,y,z],Z,{scale:[1.3,.42,1.1]});for(let i=0;i<4;i++)put(g,ball(q*.3,8,6),tint(soft('moss',{map:null}),'#86b862'),[x+Math.cos(i*1.7)*q*.8,y+.08,z+Math.sin(i*1.7)*q*.7],Z,N)}
+  for(const s of[-1,1]){put(g,tor(.25,.04),sky(),[s*1.33,1.5,.5],[0,s*.95,0],N);rod(g,[s*1.28,1.72,.55],[s*1.4,1.28,.5],.035,sky(),N)}}
+ put(g,ball(.78,24,16),hide(),[0,1.34,.85],Z,{scale:[1.1,.92,.8],low:.6});put(g,spin([[0,0],[.42,0],[.45,.1],[.4,.34],[.44,.42],[.36,.48],[0,.48]],20),st?stone('#a79bb8'):flesh('#c97f86'),[0,1.16,1.22],[PI/2,0,0]);
+ put(g,tor(.19,.035),gold(),[0,.98,1.72],[.35,0,0]);
+ for(const s of[-1,1]){put(g,ball(.085,10,8),stone('#1c1230'),[s*.16,1.2,1.7],Z,{...N,scale:[1,1.3,.5]});horn(g,[[s*.42,1.0,1.32],[s*.74,.98,1.56],[s*.86,1.3,1.68],[s*(k?.9:.76),k?1.86:1.62,1.6]],k?.18:.15,.015,bone(),{ribs:1,n:16});
+  horn(g,[[s*.5,1.85,.66],[s*.78,2.16,.6],[s*.92,2.2,.42]],.2,.03,hide(),{n:8,flat:1});horn(g,[[s*.1,1.68,1.44],[s*.34,1.82,1.42],[s*.6,1.98,1.2]],.08,.05,st?stone('#5d5470'):iron('#3c3358'),{n:8,sides:6});if(k===1||k===2)horn(g,[[s*.34,1.98,.95],[s*.6,2.4,.95],[s*.95,2.62,.8],[s*1.2,2.5,.72]],.12,.015,gold(),{n:14});
+  put(g,ball(.14,14,10),st?glow('#9ff0d0','#3fbf98',.8):amber(),[s*.34,1.6,1.38],Z,N);put(g,ball(.06,8,6),stone('#1c1230'),[s*.32,1.59,1.5],Z,N)}
+ const P=new T.Shape();P.moveTo(-.26,.3);P.lineTo(.26,.3);P.lineTo(.2,-.12);P.lineTo(0,-.34);P.lineTo(-.2,-.12);put(g,new T.ExtrudeGeometry(P,{depth:.05,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:1}),gold(),[0,2.0,1.12],[-.72,0,0])}};

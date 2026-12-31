@@ -3,6 +3,7 @@
 import * as T from 'three';
 import {merge} from './merge.js';
 import * as look from './look.js';
+import {MODELS} from './defense-models.js';
 
 // each map: the monsters' ways (all end at the lantern), towers, spikes and where the hero starts
 export const MAPS=[
@@ -111,11 +112,13 @@ function monster(kind){if(!made[kind]){const R=S;S=new T.Group();const g=look.mu
 
 /* ---------- towers the player builds ---------- */
 const shade=new T.MeshBasicMaterial({color:0x140a22,transparent:true,opacity:.35,depthWrite:false}),shadeGeo=new T.CircleGeometry(1.45,24).rotateX(-Math.PI/2);
-function model(kind,x,z,k){const R=S,g=S=group(0,0,0),m={bolt:()=>look.bolt(g,x,z,0,z-4),frost:()=>look.frost(g,x,z),cannon:()=>look.cannon(g,x,z),spikes:()=>look.spikes(g,x,z)}[kind]();S=R;if(kind==='cannon')m.rotation.y=.6;m.scale.setScalar(k);
+// lv is the look: level 1, level 2, branch A, branch B; ry turns a gate to face the monsters
+function model(kind,x,z,k,lv=0,ry=0){const R=S,g=S=group(0,0,0);if(MODELS[kind]){const m=group(x,0,z,k,g);m.rotation.y=ry;MODELS[kind](m,lv);S=R;return g}const m={bolt:()=>look.bolt(g,x,z,0,z-4),frost:()=>look.frost(g,x,z),cannon:()=>look.cannon(g,x,z),spikes:()=>look.spikes(g,x,z)}[kind]();S=R;if(kind==='cannon')m.rotation.y=.6;m.scale.setScalar(k);
  return g}
-function place(kind,x,z,k){const g=model(kind,x,z,k),b={...batch(g),x,z,r:1.35*k,y0:0,y1:3.8},solid={x,z,r:1.35*k},turning=[];g.traverse(o=>{if(o.isMesh)o.castShadow=false;if(o.userData.spin||o.userData.turn)turning.push({o,y:o.position.y})});
- const s=new T.Mesh(shadeGeo,shade);s.position.set(x,.11,z);s.scale.setScalar(k);if(kind!=='spikes'){S0.add(s);occ.push(b);solids.push(solid)}moving.push(...turning);
- return()=>{S0.remove(g,s);g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});for(const [list,out] of [[occ,[b]],[solids,[solid]],[moving,turning]])for(const v of out){const i=list.indexOf(v);if(i>=0)list.splice(i,1)}}}
+function place(kind,x,z,k,lv,ry){const g=model(kind,x,z,k,lv,ry),b={...batch(g),x,z,r:1.35*k,y0:0,y1:3.8},solid={x,z,r:1.35*k},turning=[];g.traverse(o=>{if(o.isMesh)o.castShadow=false;if(o.userData.spin||o.userData.turn)turning.push({o,y:o.position.y})});
+ const s=new T.Mesh(shadeGeo,shade);s.position.set(x,.11,z);s.scale.setScalar(k);if(kind!=='spikes'){S0.add(s);occ.push(b);if(kind!=='gate')solids.push(solid)}moving.push(...turning);
+ const off=()=>{S0.remove(g,s);g.traverse(o=>{if(o.isMesh)o.geometry.dispose()});for(const [list,out] of [[occ,[b]],[solids,[solid]],[moving,turning]])for(const v of out){const i=list.indexOf(v);if(i>=0)list.splice(i,1)}};
+ off.group=g;return off}
 // the see-through preview while choosing a spot
 function ghost(kind,mat){const g=model(kind,0,0,1);merge(g);const kids=[...g.children];g.clear();for(const o of kids)if(o.isMesh&&!o.userData.ink){o.material=mat;g.add(o)}return g}
 

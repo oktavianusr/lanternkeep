@@ -34,8 +34,8 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 | Dodge | dodge button | Shift |
 | Turn the view | drag anywhere else | drag |
 | Info card (asked by the owner) | tap a tower, the lantern, the hero, a monster or the spikes | click |
-| Build a tower | Build button, pick one, walk to the spot, Place | B or 1 to 4, then Enter |
-| Upgrade or sell a tower | buttons on its card, 3 levels | the same |
+| Build a tower | Build button, pick one, walk to the spot, Place | B or 1 to 7, then Enter |
+| Upgrade or sell a tower | buttons on its card, 3 levels. Tar Pot, Storm Bell and Boar Gate offer a choice of two at level 3 | the same |
 | Menu, which pauses: map, camera view, Reset wave, Debug (from the arena preview, asked by the owner) | button under the minimap | the same, or P |
 | Zoom | pinch | scroll |
 
@@ -52,6 +52,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 - All three maps are in, earlier than planned (the owner asked, 1 January 2027). 
 - You start with no towers and 400 oil, and build your own (the owner asked, 1 January 2027; first planned for step 2). Lantern oil as the money comes from sheet 9 and is waiting for the owner's yes.
 - A map is won after 6 waves, the last with a boss: a big mushroom with twice the health (the owner's yes, 1 January 2027). Then you can keep going without an end; every 6th wave brings the boss again. Between waves, a box shows what comes next, by door.
+- Three defenses from the design sheets are in (the owner's yes, 1 January 2027): Tar Pot, Storm Bell and Boar Gate. All seven can be built; picking four comes with the tavern (step 4). The menu and the info card have the style guide's look.
 - If the lantern goes out, you go back to just before that wave, with the oil and towers you had then.
 - No loot, levels, music or saving yet. Sound effects come in part C.
 
@@ -91,9 +92,12 @@ Guesses, to be tuned by playing. All damage and health were multiplied by 20 on 
 | Dodge | about 0.4 seconds, safe for the first 0.25, every 1 second |
 | Monster health, wave 1 | small 1,200, medium 1,800, large 8,400 |
 | Tower damage, level 1 | bolt 225, frost 125, cannon 500; spikes 150. Level 2 adds 60%, level 3 another 100% |
+| Tar Pot | puddle 4 steps wide, slows 30%, burns 125 a second for 4 seconds once lit by a Cannon or the dragon blast |
+| Storm Bell | 300 to 3 monsters, 50% more to frosted ones; the hero can ring it every 6 seconds |
+| Boar Gate | holds 6 seconds, opens for 6, two on a map; level 2 holds 9, Stone Boar 15. Nothing damages it |
 | Tower aim | the monster closest to the lantern, or the one with the most health (a button on the card); frost picks one that isn't slowed yet |
 | Oil | start 400; small monster 6, medium 9, mini boss 40, wave cleared 50, and 25 more for each next wave; space 12 |
-| Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120; level 2 costs 75% of the price, level 3 125%; selling gives everything back until the next wave starts, 70% after |
+| Prices | bolt 120, frost 130, cannon 240 (2 space), spikes 120, tar pot 130, storm bell 160, boar gate 90; level 2 costs 75% of the price, level 3 125%; selling gives everything back until the next wave starts, 70% after |
 | Between waves | 30 seconds to build, or press Start wave for 1 oil per second left. No countdown before wave 1 |
 | Monster hits | small 160, medium 240, large 500, with a 0.6 second warning. A jump clears the mini boss's hit |
 

@@ -70,7 +70,7 @@ $('views').append(...Object.keys(VIEWS).map(n=>button(n,n==='Battle',()=>{[yaw,p
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')menu(!paused)});
 const KEYS={Space:'jump',KeyJ:'attack',KeyK:'blast',ShiftLeft:'dodge',ShiftRight:'dodge'};
 addEventListener('keydown',e=>{keys.add(e.code);if(e.repeat||frozen())return;
- const n='1234'.indexOf(e.key);if(e.code==='KeyB')build.show(!build.open());else if(e.code==='Enter'&&build.open()){e.preventDefault();build.place()}else if(n>=0&&e.key){build.show(true);build.choose(build.ids[n])}});
+ const n=e.key>='1'&&e.key<='9'?e.key-1:-1;if(e.code==='KeyB')build.show(!build.open());else if(e.code==='Enter'&&build.open()){e.preventDefault();build.place()}else if(build.ids[n]){build.show(true);build.choose(build.ids[n])}});
 addEventListener('keydown',e=>{if(KEYS[e.code]&&!frozen()){e.preventDefault();if(!e.repeat)DO[KEYS[e.code]]()}});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 

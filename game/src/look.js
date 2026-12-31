@@ -247,3 +247,5 @@ export const surfaces={
 
 // a thin edge of light from above, so the dark hero stands out from the floor
 export function rim(m){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','float rimK=pow(1.-abs(dot(normalize(vViewPosition),normalize(vNormal))),3.6);outgoingLight+=vec3(.62,.46,.95)*rimK*.34*smoothstep(-.2,.7,normalize(vNormal).y);\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'rim'}
+// the pieces above, for models in other files
+export const kit={put,block,cyl,ball,tor,spin,E,grp,horn,rivets,stones,plinth,stone,wood,gold,iron,steel,bone,flesh,leather,glow,soft,shiny,tint,paint,emblem,shieldT,slateT,pick};

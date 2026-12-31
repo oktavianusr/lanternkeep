@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.." || exit 1
 [ -d node_modules/three ] || npm install --silent
 python3 -I _tools/stamp.py
 out=$(mktemp -d); pids=""; bad=0
-for f in hero/tests/look.js hero/tests/alive.js hero/tests/face.js hero/tests/motion.js hero/tests/neck.js hero/tests/touch.js battle/tests/maps.js game/tests/walk.js game/tests/fight.js game/tests/maps.js; do
+for f in hero/tests/look.js hero/tests/alive.js hero/tests/face.js hero/tests/motion.js hero/tests/neck.js hero/tests/touch.js battle/tests/maps.js game/tests/walk.js game/tests/fight.js game/tests/defenses.js game/tests/maps.js; do
   n=$(echo "$f" | tr / _); node "$f" > "$out/$n" 2>&1 & pids="$pids $!:$n"
 done
 python3 -I _tools/links.py || bad=1

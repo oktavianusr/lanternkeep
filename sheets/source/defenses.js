@@ -26,17 +26,17 @@ const DEFENSES=[
  from:'Tesla Coil and Lightning Strikes Aura (Dungeon Defenders 2), Hidden Tesla (Clash of Clans)',
  sim:[{r:7,every:2.5,d:300,jumps:3,air:1},{r:7,every:2.5,d:450,jumps:3,air:1},{r:7,every:2.5,d:600,jumps:6,air:1},{r:7,every:2.5,d:600,jumps:3,stun:.7,air:1}]},
 {id:'gate',name:'Boar Gate',job:'Hold the road',where:'On the road',price:90,space:1,hits:'Blocks ground',spot:[2.4,-17],reach:1.3,
- look:'A stubborn iron boar that sits across the road and will not move.',
- skill:'Monsters must stop and bite it before they can pass. Up to 4 can bite at once. You can walk through it. Mini bosses bite twice as hard.',
- stats:[['Health','10,000'],['Bitten by','4 at once'],['On one map','2 at most']],
- l2:['Iron Boar','Health 15,000.'],
- a:['Bristleback','Bites back','Health 20,000. Every bite costs the monster 190 health.'],
- b:['Stone Boar','Outlasts them','Health 32,000. Mends itself between waves for free.'],
- hero:['Sweep the queue','Monsters biting the gate stand in a tight group: made for your sweep and dragon blast.'],
- use:['Put it just past a spike trap, so the queue stands on the spikes.','Keep it in reach of a Cannon. Mend it in the build break.'],
- good:'Buying time for every other tower',bad:'Flying monsters, mini bosses',
+ look:'A stubborn iron boar that sits across the road until it gets bored.',
+ skill:'Monsters must wait behind it. After 6 seconds it ducks into the floor and lets them through for 6 seconds, then it comes back up. Nothing can damage it, and you can walk through it.',
+ stats:[['Holds','6 s'],['Lets through','6 s'],['On one map','2 at most']],
+ l2:['Iron Boar','Holds 9 s.'],
+ a:['Bristleback','Hurts who waits','Holds 9 s. The four in front lose 150 health a second.'],
+ b:['Stone Boar','Holds much longer','Holds 15 s.'],
+ hero:['Sweep the queue','Monsters waiting at the gate stand in a tight group: made for your sweep and dragon blast.'],
+ use:['Put it just past a spike trap, so the queue stands on the spikes.','Keep it in reach of a Cannon: the queue is one big target.'],
+ good:'Buying time for every other tower',bad:'Flying monsters. Does no damage by itself',
  from:'Spike Blockade and Training Dummy (Dungeon Defenders 2), walls and Spiky Tower (Clash of Clans)',
- sim:[{health:10000,r:0},{health:15000,r:0},{health:20000,back:190,r:0},{health:32000,r:0}]},
+ sim:[{hold:6,open:6,r:0},{hold:9,open:6,r:0},{hold:9,open:6,prick:150,r:0},{hold:15,open:6,r:0}]},
 {id:'mimic',name:'Mimic Chest',job:'Remove one at a time',where:'On the road',price:80,space:1,hits:'Ground',spot:[-5.8,-3.5],reach:1.6,
  look:'Looks like treasure. Has teeth.',
  skill:'It swallows a small or medium monster whole, then chews for 4 seconds. Mini bosses are too big: they lose 2,500 health instead. It fills up again each wave.',
@@ -126,10 +126,11 @@ const TEAMS=[
 const round5=n=>Math.round(n/5+1e-9)*5;
 // level 2 costs three quarters of the price, a level 3 branch one and a quarter
 const costs=p=>{const l2=round5(p*.75),l3=round5(p*1.25);return{l1:p,l2,l3,all:p+l2+l3}};
-const RULES={start:400,space:12,small:6,medium:9,boss:40,wave:50};
+// the same as OIL and WAVES in game/src/fight.js: clearing wave n pays wave + more x (n - 1)
+const RULES={start:400,space:12,small:6,medium:9,boss:40,wave:50,more:25,waves:6};
 
 // Damage added per 100 oil in defenses-test.js, level 1: big crowd, crowd with flyers, mini bosses.
-const TEST={bolt:[10166,10395,11854],frost:[5865,4846,9192],cannon:[16354,12968,7677],spikes:[20750,14333,8687],tar:[34235,20995,13586],bell:[11015,12000,9484],gate:[14916,15916,1388],mimic:[7343,6062,18562],bellows:[5770,6604,708],lens:[13363,14277,20795],drum:[10900,10183,6350],moth:[6892,13321,7553],knight:[20920,15233,9086]};
+const TEST={bolt:[10166,10395,11854],frost:[5865,4846,9192],cannon:[16354,12968,7677],spikes:[20750,14333,8687],tar:[34235,20995,13586],bell:[11015,12000,9484],gate:[20861,17000,11555],mimic:[7343,6062,18562],bellows:[5770,6604,708],lens:[13363,14277,20795],drum:[10900,10183,6350],moth:[6892,13321,7553],knight:[20920,15233,9086]};
 
 const WAY=[[0,-28],[0,-23],[-7,-23],[-7,-17],[6.5,-17],[6.5,-10.5],[-5.8,-7],[-5.8,0],[6.6,0]];
 if(typeof module!=='undefined')module.exports={TEST,DEFENSES,TODAY,TEAMS,RULES,costs,WAY};

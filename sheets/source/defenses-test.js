@@ -11,7 +11,7 @@ const K=[{hp:1200,v:2.3,hit:160,fly:0},{hp:1800,v:1.9,hit:240},{hp:8400,v:1.15,h
 function run(team,{n=32,bosses=2,gap=.8,fly=0,real=0}={}){
  const F=[];for(let i=0;i<n;i++)F.push({k:K[real?+(i%3===2):+(i%4===3)],w:i*gap,lane:((i*7)%5-2)*.4,fly:fly&&i%3===0});for(let i=0;i<bosses;i++)F.push({k:K[2],w:n*gap*(i+.5)/bosses,lane:0});
  F.forEach((f,i)=>f.R=ways[i%ways.length]);for(const f of F)Object.assign(f,{hp:f.k.hp,s:0,slowT:0,slow:1,tar:0,burn:0,burnD:0,stun:0,push:0,cool:0});
- const T=team.map(t=>({cd:0,hp:t.health||0,bites:t.bites||0,...t,road:new Map(t.id==='gate'?ways.map(R=>[R,near(R,t.x,t.z)]).filter(q=>q[1][0]<1).map(q=>[q[0],q[1][1]]):[])}));const pud=[];let dealt=0,leak=0,leakHp=0,gateDown=null;const by={};
+ const T=team.map(t=>({cd:0,bites:t.bites||0,...t,road:new Map(t.id==='gate'?ways.map(R=>[R,near(R,t.x,t.z)]).filter(q=>q[1][0]<1).map(q=>[q[0],q[1][1]]):[])}));const pud=[];let dealt=0,leak=0,leakHp=0;const by={};
  const hurt=(f,d,t,fire)=>{if(f.hp<=0)return;if(f.weakT>0)d*=1+f.weak;const r=Math.min(f.hp,d);f.hp-=r;dealt+=r;by[t]=(by[t]||0)+r;if(fire&&f.tar>0){f.burn=4;f.burnD=fire}};
  const tarBurn=Math.max(0,...T.filter(t=>t.id==='tar').map(t=>t.burn));
  const dt=.05;let now=0;for(;now<400;now+=dt){
@@ -19,7 +19,8 @@ function run(team,{n=32,bosses=2,gap=.8,fly=0,real=0}={}){
   for(const f of A){f.p=f.R.get(f.s)}
   const D=(t,f)=>Math.hypot(f.p[0]-t.x,f.p[1]-t.z);
   const haste=t=>1+Math.max(0,...T.filter(d=>d.id==='drum'&&Math.hypot(d.x-t.x,d.z-t.z)<=d.r).map(d=>d.haste));
-  for(const t of T){if(t.id==='gate'||t.id==='drum')continue;
+  for(const t of T){if(t.id==='gate'){if(t.up>0)t.up-=dt;else if(now-t.now<dt*1.5&&(t.held=(t.held||0)+dt)>=t.hold){t.held=0;t.up=t.open}continue}
+   if(t.id==='drum')continue;
    if(t.id!=='lens'){t.cd-=dt*haste(t);if(t.cd>0)continue}
    const ok=A.filter(f=>f.hp>0&&D(t,f)<=t.r&&(!f.fly||t.air)).sort((a,b)=>t.id==='mimic'?b.k.hp-a.k.hp:D(t,a)-D(t,b));
    if(t.id==='lens'){if(t.beams){for(const f of ok.slice(0,t.beams))hurt(f,t.flat*dt*haste(t),t.id,tarBurn);continue}
@@ -41,11 +42,11 @@ function run(team,{n=32,bosses=2,gap=.8,fly=0,real=0}={}){
   for(const f of A){if(f.hp<=0)continue;let v=1;f.slowT-=dt;f.weakT-=dt;f.tar-=dt;f.stun-=dt;if(f.slowT>0)v=f.slow;
    if(!f.fly)for(const u of pud)if(u.t>0&&Math.hypot(u.p[0]-f.p[0],u.p[1]-f.p[1])<u.r){v=Math.min(v,1-u.slow);f.tar=4;if(u.lit){f.burn=4;f.burnD=tarBurn}}
    if(f.burn>0){f.burn-=dt;hurt(f,f.burnD*dt,'tar')}
-   f.g=null;const g=!f.fly&&T.find(t=>t.id==='gate'&&t.hp>0&&f.s<=t.road.get(f.R)&&t.road.get(f.R)-f.s<1.3);
-   if(g){if(g.now!==now){g.now=now;g.n=0}if(g.n++<4)f.cool-=dt;if(f.cool<=0){f.cool=1.9;g.hp-=f.k.hit*(f.k.boss?2:1);if(g.back)hurt(f,g.back,'gate');if(g.hp<=0)gateDown=now}continue}
+   const g=!f.fly&&T.find(t=>t.id==='gate'&&!(t.up>0)&&f.s<=t.road.get(f.R)&&t.road.get(f.R)-f.s<1.3);
+   if(g){if(g.now!==now){g.now=now;g.n=0}if(g.n++<4&&g.prick)hurt(f,g.prick*dt,'gate');continue}
    if(f.stun>0)continue;f.s+=f.k.v*v*dt;if(f.s>=f.R.len-2.8){f.out=1;leak++;leakHp+=f.hp}}
  }
- return{dealt,leak,leakHp,by,total:F.reduce((a,f)=>a+f.k.hp,0),gateDown,time:now}}
+ return{dealt,leak,leakHp,by,total:F.reduce((a,f)=>a+f.k.hp,0),time:now}}
 const [,,PART,WAVE]=process.argv;
 const base=[{id:'bolt',x:-1,z:-20,d:225,every:.9,r:9.5,air:1},{id:'bolt',x:-1,z:-3.6,d:225,every:.9,r:9.5,air:1},{id:'cannon',x:0,z:-13,d:500,every:3,r:11}];
 const waves=[['crowd',{n:90,bosses:5,gap:.5}],['flyers',{n:90,bosses:5,gap:.5,fly:1}],['bosses',{n:12,bosses:14,gap:4}]],b=waves.map(w=>run(base,w[1]).dealt);
@@ -57,7 +58,7 @@ for(const d of DEFENSES){const c=costs(d.price),k=[c.l1,c.l1+c.l2,c.all,c.all];c
 const D=Object.fromEntries(DEFENSES.map(d=>[d.id,{id:d.id,x:d.spot[0],z:d.spot[1],...d.sim[0],price:d.price}]));
 Object.assign(D,{bolt:{...base[1],price:120},cannon:{...base[2],price:240},frost:{id:'frost',x:0,z:-13,d:125,every:1.4,r:9.5,air:1,price:130}});
 for(const t of TEAMS){const list=t.first.map(i=>D[i]),r=run(list,{n:9,bosses:1,gap:1.1,real:1});console.log('team',t.name,'oil',list.reduce((a,x)=>a+x.price,0),'of',RULES.start,'reach the lantern',r.leak,'with health',r.leakHp|0,'of',r.total)}
-let oil=RULES.start;for(let w=1;w<=8;w++){const n=8+Math.min(w,6),m=Math.floor(n/3),e=(n-m)*RULES.small+m*RULES.medium+RULES.boss+RULES.wave;console.log('wave',w,'oil so far',oil,'earns',e);oil+=e}
+let oil=RULES.start;for(let w=1;w<=RULES.waves;w++){const n=8+Math.min(w,6),m=Math.floor(n/3),e=(n-m)*RULES.small+m*RULES.medium+RULES.boss+RULES.wave+RULES.more*(w-1);console.log('wave',w,'oil so far',oil,'earns',e);oil+=e}
 }
 // The other two maps, from battle/index.html: each defense on the best of many free spots, next to that map's own two Bolts and a Cannon.
 // Slow, so each map and wave is its own process and they all run at the same time. Spiral's road is long, so its waves are heavier.
