@@ -20,7 +20,7 @@ One job: keep the pictures the owner chose from.
 | [14](14-war-drum-moth-roost.jpg) | War Drum and Moth Roost | yes, 1 January 2027 |
 | [15](15-defense-combos-and-prices.jpg) | combos, starting teams, prices, level 3 choices for today's towers | waiting |
 | [16](16-new-look.jpg) | the new look of the hall, towers and monsters, before and after | yes, 1 January 2027 |
-| [17](17-monsters.jpg) | six proposed monsters: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Soot Bats, Ember Wisp. Redraw with `node sheets/source/render-monsters.js` | waiting |
+| [17](17-monsters.jpg) | fourteen proposed monsters in the painted look: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Puffcap, Jam Blob, Cellar Troll, Web Weaver; flying: Soot Bats, Ember Wisp, Hush Owl, Stone Gargoyle; mini bosses: Bell Ogre, Old Wyvern. Words and numbers in `source/monsters.js`; redraw with `node sheets/source/render-monsters.js` | first into the game, 1 January 2027: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Soot Bats, Ember Wisp; the other eight are waiting |
 | [18](18-clockwork-knight.jpg) | Clockwork Knight, the ninth defense | asked for on 1 January 2027; its look is waiting |
 
 The owner's private page: live arena https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi
