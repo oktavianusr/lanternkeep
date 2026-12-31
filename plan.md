@@ -8,7 +8,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 |---|---|---|
 | 0 | Hero preview, three-map battle preview, design sheets | done |
 | 1 | Playable hero on the Winding map | part A approved on the Fold ("feels nice"); part B and the dragon blast built, waiting for the owner's feedback |
-| 2 | Placing towers, waves, mini bosses, win and lose | |
+| 2 | Placing towers, waves, mini bosses, win and lose | built, waiting for the owner to play |
 | 3 | Loot, inventory, saved progress (where it is saved is to be decided again) | |
 | 4 | Enchant, craft, mods, tavern | |
 | 5 | More flying monsters, Chaos levels, farm mode | the first two that fly are in already (the owner's pick, 1 January 2027) |
@@ -21,7 +21,7 @@ One job: say what gets built next, and in what order. The agreed game is in [_sh
 **Goal:** you walk the Drake Hunter around the Winding map with your thumbs and fight the mushroom monsters. At the end we know one thing: is the fighting fun?
 
 ![The hero](sheets/heroes/5-drake-hunter.jpg)
-![The arena](sheets/other/7-arena-maps.jpg)
+![The arena](sheets/maps/7-arena-maps.jpg)
 
 ## What you will be able to do
 
@@ -70,7 +70,7 @@ I stop after each part and wait for what you say. If A is not smooth, that gets 
 
 ## Sound effects, in part C
 Added once the attack timing is settled. Made with the `earshot` skill.
-Six test sounds are in `sounds/test/` and on the page [Maps, menus and sounds](sheets/other.md), where they picked, on 31 December 2026: crossbow shot **A** (`shot-a.mp3`), dragon blast **B** (`blast-b.mp3`, a dragon roar with a rush of fire), monster hit **A** (`hit-a.mp3`).
+Six test sounds are in `sounds/test/` and on the page [Menus and sounds](sheets/other.md), where they picked, on 31 December 2026: crossbow shot **A** (`shot-a.mp3`), dragon blast **B** (`blast-b.mp3`, a dragon roar with a rush of fire), monster hit **A** (`hit-a.mp3`).
 
 | For | Sounds |
 |---|---|

@@ -6,7 +6,7 @@
 - Everything they see follows [style-guide.md](style-guide.md). Run its "Done when" list before showing it.
 - When a look is in doubt, show options side by side and let them pick.
 - No private pages (artifacts): the owner had them removed on 1 January 2027. The game is tested on one public link, https://oktavianusr.github.io/lanternkeep/game/, and it is the only one in `README.md`. Everything else is a picture or a page in `sheets/`, reachable from `README.md`.
-- Monsters, towers, heroes and weapons each have one page in `sheets/`. Add to that page; don't start a new one.
+- Monsters, towers, heroes, weapons and maps each have one page in `sheets/`. Add to that page; don't start a new one.
 - End a hand-over with what was done, what was checked, and what only they can check.
 
 ## Technical

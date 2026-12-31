@@ -8,7 +8,8 @@ One job: one page for each kind of thing, and the pictures the owner chose from.
 | [towers.md](towers.md) | every tower and trap, with levels, prices and teams |
 | [heroes.md](heroes.md) | the Drake Hunter and the heroes that wait |
 | [weapons.md](weapons.md) | crossbows and gear by rarity |
-| [other.md](other.md) | maps, menus, old and new graphics, sounds |
+| [maps.md](maps.md) | the three maps in the game and the four proposed ones |
+| [other.md](other.md) | menus, old and new graphics, sounds |
 
 The numbered sheets behind them, in a folder per page:
 
@@ -20,8 +21,8 @@ The numbered sheets behind them, in a folder per page:
 | [4](heroes/4-poses-and-size.jpg) | poses, and the hero's size in the game | |
 | [5](heroes/5-drake-hunter.jpg) | the Drake Hunter as built now | |
 | [6](heroes/6-face-options.jpg) | six faces | 1, Classic chibi |
-| [7](other/7-arena-maps.jpg) | the arena as built: three maps, battle view and from above | all three |
-| [8](other/8-map-drawing.jpg) | the drawing the maps were built from | |
+| [7](maps/7-arena-maps.jpg) | the arena as built: three maps, battle view and from above | all three |
+| [8](maps/8-map-drawing.jpg) | the drawing the maps were built from | |
 | [9](other/9-sample-screens.jpg) | first sample screens: battle, build, wave cleared. Outdoors, later moved into a castle hall | |
 | [10](towers/10-defenses.jpg) | nine new defenses at a glance, and the money rules | yes, 1 January 2027 |
 | [11](towers/11-tar-pot-boar-gate.jpg) | Tar Pot and Boar Gate: skill, prices, upgrades, how to use | yes, 1 January 2027 |
@@ -34,7 +35,6 @@ The numbered sheets behind them, in a folder per page:
 | [18](towers/18-clockwork-knight.jpg) | Clockwork Knight, the ninth defense | yes, 1 January 2027 |
 | [19](other/19-menu-look.jpg) | the game's menu and info card in the wiki's look, before (left) and after (right) | yes, 1 January 2027; in the game |
 | [20](towers/20-painted-defenses.jpg) | every level of the nine defenses, flat (before) and painted (after) | painted, to try, 1 January 2027; the flat ones stay as a reference |
-| [21](other/21-four-proposed-maps.jpg) | four proposed maps, from the preview in `../maps/` | waiting |
 
 ## Inputs
 - Reference (every run): `source/hero3d.js`, early 3D models of all four heroes and six crossbows, for later heroes
@@ -44,11 +44,11 @@ The numbered sheets behind them, in a folder per page:
 ## Process
 1. Run `node sheets/source/render3d.js look` to redraw the four early heroes.
 2. After a change to a defense, run `node sheets/source/defenses-test.js` (prices), then `node sheets/source/render-defenses.js` (sheets 10 to 15, 18 and 20), then `node sheets/source/make-pages.js`.
-3. After a change to a tower or monster in the game, run `node sheets/source/render-game.js`, then `node sheets/source/make-pages.js`. Both pages it writes, `monsters.md` and `towers.md`, are never edited by hand.
+3. After a change to a tower or monster in the game, run `node sheets/source/render-game.js`, then `node sheets/source/make-pages.js`. After a change to a map, run `node sheets/source/render-maps.js`. Both pages `make-pages.js` writes, `monsters.md` and `towers.md`, are never edited by hand.
 4. For a new sheet, add the picture to its category's folder, show it on that category's page, and add a row above.
 
 ## Outputs
-- the five category pages, and numbered `.jpg` sheets in the category folders
+- the six category pages, and numbered `.jpg` sheets in the category folders
 
 ## Check
 The owner picks from the sheet. Write the pick in the table and in `../_shared/look.md`.

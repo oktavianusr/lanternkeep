@@ -31,7 +31,7 @@ Not included, but useful later:
 ```
 I'm continuing my game, Lanternkeep, from another Claude account. This account is new and knows nothing about it. Everything is in this repo: https://github.com/oktavianusr/lanternkeep
 
-First make sure you have the latest version of the repo. Then read AGENTS.md, plan.md, _shared/working-rules.md, _shared/style-guide.md, _shared/game-design.md, _shared/look.md and _shared/moving-accounts.md. Look at the pictures in sheets/, starting from the pages monsters.md, towers.md, heroes.md, weapons.md and other.md. I prefer the old graphics; the menu switches between old and new. sheets/CONTEXT.md says what I picked and what is still waiting for my answer.
+First make sure you have the latest version of the repo. Then read AGENTS.md, plan.md, _shared/working-rules.md, _shared/style-guide.md, _shared/game-design.md, _shared/look.md and _shared/moving-accounts.md. Look at the pictures in sheets/, starting from the pages monsters.md, towers.md, heroes.md, weapons.md, maps.md and other.md. I prefer the old graphics; the menu switches between old and new. sheets/CONTEXT.md says what I picked and what is still waiting for my answer.
 
 About me: I'm a UI/UX designer, not a developer. Use plain words and short replies. I only use Claude and don't want to install anything on my own devices. The game is only for me, and I play it on a Galaxy Z Fold 6, unfolded. When a look or a sound is in doubt, show me options side by side.
 

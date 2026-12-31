@@ -22,7 +22,12 @@ This is the only link you need. It works on any phone and always shows the lates
 | [![The Drake Hunter](sheets/heroes/5-drake-hunter.jpg)](sheets/heroes.md) | [![Six crossbows](sheets/weapons/2-crossbows.jpg)](sheets/weapons.md) |
 | 1 in the game, 3 waiting | 1 in the game, 5 waiting |
 
-Maps, menus and sounds are on one more page: [Other](sheets/other.md).
+| [Maps in the game](sheets/maps.md) | [Proposed maps](sheets/maps.md) |
+|---|---|
+| [![Winding, Spiral and Two paths](sheets/maps/in-the-game-old.jpg)](sheets/maps.md) | [![Two paths, Moonlit garden, Mushroom cave and Snowy rooftop](sheets/maps/proposed.jpg)](sheets/maps.md) |
+| 3 in the game: Winding, Spiral, Two paths | 4 waiting: a bigger Two paths, Moonlit garden, Mushroom cave, Snowy rooftop |
+
+Menus and sounds are on one more page: [Other](sheets/other.md).
 
 **Claude or another agent: start at [AGENTS.md](AGENTS.md).** This page is the overview for people. The agreed details live in the files it links to; if they ever differ, those files win.
 
@@ -32,7 +37,7 @@ Maps, menus and sounds are on one more page: [Other](sheets/other.md).
 |---|---|
 | The hero, Drake Hunter | You steer the hero in the game. A separate preview shows the gear, wings, idle life and attacks. |
 | Design sheets | Grouped by category in [sheets/](sheets/CONTEXT.md) |
-| The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, building, upgrading and aiming towers with oil, info cards, all three maps, minimap, menu. Two looks to choose from: the old flat one and the painted one of [sheet 16](sheets/other/16-new-look.jpg). [game/](game/CONTEXT.md) |
+| The playable game | Steps 1 and 2 are built and being tuned: walk, jump, dodge, combo and dragon blast; three maps won after six waves with a boss; nine kinds of monsters, two of them flying; seven towers to build, upgrade and aim with oil; info cards, minimap, menu. Two looks to choose from: the old flat one and the painted one of [sheet 16](sheets/other/16-new-look.jpg). [game/](game/CONTEXT.md) |
 
 ## The game
 
@@ -56,9 +61,7 @@ Full design: [_shared/game-design.md](_shared/game-design.md)
 | Spiral | the long way inward, to the lantern in the middle |
 | Two paths | from two doors that join into one road |
 
-![The three maps, in the battle view and from above](sheets/other/7-arena-maps.jpg)
-
-The maps were drawn first ([sheet 8](sheets/other/8-map-drawing.jpg)), and the very first screens were set outdoors ([sheet 9](sheets/other/9-sample-screens.jpg)). The fight is now confined to a richly decorated castle hall. In the Battle view of Two paths, the buttons partly cover the lantern. The picture above shows the hall before its painted look. In test runs, towers alone hold out longest on Spiral, whose road is twice as long; the owner has not judged yet which map is harder.
+Pictures of these and of the four proposed ones: [Maps](sheets/maps.md). The fight is confined to a richly decorated castle hall. In the Battle view of Two paths, the buttons partly cover the lantern. In test runs, towers alone hold out longest on Spiral, whose road is twice as long; the owner has not judged yet which map is harder.
 
 ## The first hero: Drake Hunter
 
@@ -98,11 +101,12 @@ The whole game is large: a rough guess is over 30 million tokens, spread over mo
 
 ## What comes next
 
-The build order and the plan for the current step are in [plan.md](plan.md). In short: finish step 1, then towers and waves, loot and saving, enchanting and the tavern, flying monsters and Chaos, and last ranked play and more heroes.
+The build order and the plan for the current step are in [plan.md](plan.md). In short: tune the fight and add sound, then loot and saving, enchanting and the tavern, flying monsters and Chaos, and last ranked play and more heroes.
 
-Still to do in step 1:
+Still to do before loot:
 
-- The owner's verdict on the fighting: the combo, the dodge, monsters that hit back, and the dragon blast.
+- The owner's verdict after playing: the fighting, the new towers and monsters, and smoothness on the Fold in both looks.
+- A balance test on all three maps, now that the new towers and monsters are in.
 - Sound effects. Six test sounds are made and the owner has picked three; none are in the game yet.
 - A button to switch between common and legendary gear.
 
@@ -110,6 +114,7 @@ Designed, but not in the game yet:
 
 - Six of the nine new [towers](sheets/towers.md): Mimic Chest, Dragon Bellows, Ember Lens, War Drum, Moth Roost and Clockwork Knight.
 - Eight of the fourteen new [monsters](sheets/monsters.md).
+- Four new [maps](sheets/maps.md).
 
 ## What is in here
 

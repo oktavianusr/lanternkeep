@@ -1,18 +1,6 @@
-# Maps, menus and sounds
+# Menus and sounds
 
-One job: everything that is not a monster, tower, hero or weapon.
-
-## Maps
-
-In the game now: Winding, Spiral and Two paths. The picture shows them before the painted look.
-
-![The three maps, in the battle view and from above](other/7-arena-maps.jpg)
-
-Proposed, not in the game yet: a new Two paths, Moonlit garden, Mushroom cave and Snowy rooftop.
-
-![Four proposed maps from above](other/21-four-proposed-maps.jpg)
-
-How it began: [the drawing the maps were built from](other/8-map-drawing.jpg) and [the first sample screens](other/9-sample-screens.jpg).
+One job: everything that is not a monster, tower, hero, weapon or map.
 
 ## Old and new graphics
 
@@ -23,6 +11,12 @@ The game's menu switches between them. "Before" is the old look, "After" the new
 ## Menu and info card
 
 ![The menu before and after](other/19-menu-look.jpg)
+
+## First sample screens
+
+The very first idea, set outdoors.
+
+![Battle, build and wave cleared](other/9-sample-screens.jpg)
 
 ## Test sounds
 
