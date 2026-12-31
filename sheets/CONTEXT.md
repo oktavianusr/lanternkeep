@@ -19,6 +19,7 @@ One job: keep the pictures the owner chose from.
 | [13](13-dragon-bellows-ember-lens.jpg) | Dragon Bellows and Ember Lens | waiting |
 | [14](14-war-drum-moth-roost.jpg) | War Drum and Moth Roost | waiting |
 | [15](15-defense-combos-and-prices.jpg) | combos, starting teams, prices, level 3 choices for today's towers | waiting |
+| [16](16-new-look.jpg) | the new look of the hall, towers and monsters, before and after | yes, 1 January 2027 |
 
 The owner's private page: live arena https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi
 

@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {merge} from './merge.js';
+import {capeT,rim} from './look.js';
 
 export function makeHero(scene,camera){
 const V=(x,y,z)=>new T.Vector3(x,y,z),PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a);
@@ -313,11 +314,12 @@ function animate(dt){runK+=((running&&!move?1:0)-runK)*Math.min(1,dt*9);
 const robeT={c:robeTex('#776b5e','#453d36','#b9ad98','#e0d8c8','#55483f'),l:robeTex('#3f2362','#150a28',GOLD,GOLD2,'#5c1f72')};
 const hoodT={c:hoodTex('#7d7064','#4b4239','#b9ad98','#e0d8c8'),l:hoodTex('#43286a','#1a0c30',GOLD,GOLD2)};
 function setTier(){C.cloth.map=robeT.l;C.hood.map=hoodT.l;
- C.cape.color.set('#57123f');C.cape.emissive.set('#2a0636');C.trim.color.set(GOLD);C.trim.emissive.set('#4a3000');
+ C.cape.color.set('#fff');C.cape.map=capeT;C.cape.emissive.set('#1c0424');C.trim.color.set(GOLD);C.trim.emissive.set('#4a3000');
  C.rail.color.set('#1d1030');C.wing.color.set('#5b1f8a');C.wing.emissive.set('#2c0a50');C.horn.color.set('#f6ecd2');C.crack.color.set('#e39bff');C.gem.color.set('#ff6adf')}
 
 for(const [n,p] of Object.entries(wingPairs))p.visible=n==='Drake wings';
 setTier();
+for(const m of [...Object.values(C),hairM])if(m.isMeshLambertMaterial)rim(m);
 
 /* ---------- merge everything that moves together into one piece per material ---------- */
 merge(body,[robeMesh,hem,capeMesh,head,neck,bow,wingRoot,...arms.flatMap(a=>[a.up,a.low,a.elbow,a.c])]);

@@ -3,7 +3,7 @@
 One job: the game the owner plays. Step 1: walk the Drake Hunter around the three maps, fight waves of monsters, and tap things for their numbers.
 
 ## Inputs
-- Working: `index.html` and `src/` (`main.js` controls and loop, `hall.js`, `hero.js`, `fight.js` waves, attacks and towers, `build.js` placing towers, `info.js` tap cards, `minimap.js`, `debug.js` speed panel, `effects.js`, `merge.js`)
+- Working: `index.html` and `src/` (`main.js` controls and loop, `hall.js`, `look.js` surfaces and models of the hall, `hero.js`, `fight.js` waves, attacks and towers, `build.js` placing towers, `info.js` tap cards, `minimap.js`, `debug.js` speed panel, `effects.js`, `merge.js`)
 - Reference (every run): `../plan.md`
 
 ## Process
