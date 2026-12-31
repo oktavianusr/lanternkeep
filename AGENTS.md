@@ -16,6 +16,7 @@ A 3D tower defense game for one player, played in the browser on a Galaxy Z Fold
 | [battle/](battle/CONTEXT.md) | the castle hall with three maps, waves and a minimap |
 | [game/](game/CONTEXT.md) | the playable game, built step by step |
 | [sheets/](sheets/CONTEXT.md) | the design sheets for the hero, the arena and the defenses, and early models of the other heroes |
+| `sounds/test/` | the six test sounds and their listening page; the owner's picks are in [plan.md](plan.md) |
 | `_tools/` | `check.sh` runs every check; `links.py` checks these notes |
 | `.claude/skills/` | the skills this game uses; listed in [_shared/moving-accounts.md](_shared/moving-accounts.md) |
 

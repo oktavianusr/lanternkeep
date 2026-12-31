@@ -1,4 +1,4 @@
-// 3D models of the eight proposed defenses, drawn with the same materials, outlines and base as the towers in game/src/hall.js.
+// 3D models of the nine new defenses, drawn with the same materials, outlines and base as the towers in game/src/hall.js.
 // shot(id, look) gives a picture: look 0 is level 1, 1 is level 2, 2 is branch A, 3 is branch B.
 import * as T from 'three';
 const grad=(()=>{const t=new T.DataTexture(new Uint8Array([90,90,90,255,150,150,150,255,215,215,215,255,255,255,255,255]),4,1);t.magFilter=t.minFilter=T.NearestFilter;t.needsUpdate=true;return t})();
@@ -92,6 +92,26 @@ moth(g,k){base(g,0x5a4a9a,k);add(cyl(.16,.26,1.35,10),M(DARK),g,0,1.2,0);const R
  const fly=(x,y,z,s,ry,rz)=>{const m=group(g,x,y,z,s);m.rotation.set(.2,ry,rz);add(cap(.12,.34),M(0x6a4a5a),m).rotation.x=.3;add(ball(.15),M(0xfff0d8),m,0,.3,.1);for(const q of[-1,1]){const u=add(wing(.85,.62),G(A,.35),m,q*.08,.08,0);u.scale.x=q;u.material.side=2;u.rotation.y=-q*.3;const l=add(wing(.6,-.5),G(B2,.35),m,q*.08,0,0);l.scale.x=q;l.material.side=2;l.rotation.y=-q*.3;add(ball(.1,10,8),M(R),m,q*.48,.33,.17,false).scale.z=.3;rod(m,[q*.05,.4,.12],[q*.2,.62,.2],.02,M(0x24102c),false);add(ball(.045,8,6),M(0x24102c),m,q*.07,.32,.23,false)}return m};
  fly(-1.35,2.95,.55,1,.35,.25);fly(1.4,2.45,.7,1.05,-.4,-.2);fly(.6,3.55,.3,.8,-.1,-.1);if(k===3){fly(-.7,3.6,.1,.7,.3,.2);fly(-1.55,1.35,.9,.85,.4,.1)}
  if(k===2)for(const[a,b]of[[[-1.35,2.8,.5],[-.3,1,1.1]],[[1.4,2.3,.7],[.3,.9,1.2]],[[-1.35,2.8,.5],[-1.5,.6,1]],[[1.4,2.3,.7],[1.5,.5,1]]])rod(g,a,b,.025,new T.MeshBasicMaterial({color:0xffffff}),true)}};
+
+MODEL.knight=(g,k)=>{base(g,k===3?0x8e2f5a:0x4d6a9a,k);const st=k===3?0x5a5478:k===0?0x9aa2ba:0xc4cce0,arm=M(st),pl=k===3?0xc2384f:k===2?0x2f8f9a:0x2f62c9,b=group(g,0,.6,0,k===3?1.08:1);
+ for(const s of[-1,1]){add(cap(.17,.3),arm,b,s*.25,.36,0);add(rbox(.34,.2,.5,.07),M(k?GOLD:BRASS),b,s*.26,.12,.08)}
+ const t=add(ball(.56),arm,b,0,1.05,0);t.scale.set(1,1.05,.86);add(tor(.5,.075),M(k?GOLD:BRASS),b,0,.72,0).rotation.x=PI/2;add(rbox(.5,.55,.1,.04),M(pl),b,0,1.02,.47);add(tor(.13,.035),M(GOLD),b,0,1.06,.55,false);
+ const h=group(b,0,1.92,0);add(ball(.52),arm,h).scale.set(1,1,.95);add(cyl(.535,.535,.12,24),M(k?GOLD:BRASS),h,0,.1,0,false);add(rbox(.72,.2,.2,.05),M(0x1a1028),h,0,-.05,.42,false);for(const s of[-1,1])add(ball(.085,12,8),G(k===3?0xff6f6f:0xffe27a,.9),h,s*.17,-.05,.53,false);
+ for(let i=0;i<4;i++){const p=add(cap(.11,.28),M(pl),h,0,.62-i*.05,.12-i*.2);p.rotation.x=-.5-i*.35}
+ // the key in its back
+ const y=group(b,.12,1.15,-.5);rod(y,[0,0,0],[.12,0,-.45],.06,M(GOLD));for(const s of[-1,1])add(tor(.19,.065),M(GOLD),y,.14+s*.2,0,-.55).rotation.y=.25;
+ for(const s of[-1,1])add(ball(.25),M(k===3?0x3f3a62:st),b,s*.62,1.42,0);
+ const sword=(from,to,w=1)=>{const A=new T.Vector3(...from),D=new T.Vector3(...to).sub(A),L=D.length(),q=group(b,...from);q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),D.normalize());add(cap(.075,.2),M(DARK),q,0,0,0);add(rbox(.5*w,.12,.16,.04),M(GOLD),q,0,.2,0);add(rbox(.2*w,L-.4,.07,.03),M(0xeef3ff),q,0,.2+(L-.4)/2,0);const e=add(cone(.1*w*1.35,.3,4),M(0xeef3ff),q,0,L-.05,0);e.scale.z=.4};
+ const R=[.98,1.05,.42];rod(b,[.62,1.4,0],R,.12,arm);add(ball(.16),M(k?GOLD:BRASS),b,...R);
+ if(k===3){add(cap(.09,1.5),M(DARK),b,1.12,1.55,.2);const m=add(rbox(1.05,.62,.62,.12),M(0x3f3a62),b,1.3,2.55,.2);for(const s of[-1,1])add(rbox(.14,.68,.68,.05),M(GOLD),b,1.3+s*.42,2.55,.2,false);for(const[x,z]of[[-1.55,.9],[1.75,.85],[.2,1.75]]){const c=add(oct(.17),M(st),g,x,.2,z);c.scale.set(1.2,.6,1);c.rotation.y=x}}
+ else sword(R,k===0?[2.05,1.75,-.1]:[2.4,2.15,-.35],k?1.25:1);
+ if(k)for(const s of[-1,1]){const e=add(cone(.13,.42,10),M(GOLD),b,s*.72,1.72,0);e.rotation.z=-s*.45}
+ if(k===1||k===2)for(const s of[-1,1]){const e=add(cone(.12,.5,10),M(BONE),h,s*.5,.42,0);e.rotation.z=-s*.55}
+ const Q=[-.92,.98,.38];rod(b,[-.62,1.4,0],Q,.12,arm);add(ball(.16),M(k?GOLD:BRASS),b,...Q);
+ if(k===2)sword(Q,[-2.05,1.7,1.0],1.15);
+ else{const s=new T.Shape();s.moveTo(-.42,.45);s.lineTo(.42,.45);s.lineTo(.42,-.1);s.quadraticCurveTo(.36,-.5,0,-.68);s.quadraticCurveTo(-.36,-.5,-.42,-.1);const d=add(new T.ExtrudeGeometry(s,{depth:.09,bevelEnabled:true,bevelSize:.04,bevelThickness:.04}),M(pl),b,-1,1.02,.5);d.rotation.y=-.35;const e=add(ball(.13),M(GOLD),b,-1.03,1.06,.64);e.scale.z=.5}
+ // the sweep of its spin
+ if(k!==3)for(let i=0;i<(k===2?2:1);i++){const w=add(tor(1.75,.05,1.15),new T.MeshBasicMaterial({color:k===2?0xa8f4ff:0xffffff}),g,0,1.55+i*.35,0);w.rotation.set(PI/2,0,i?1.75:.2);w.castShadow=false}};
 
 const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.setClearColor(0,0);document.body.append(r.domElement);
 window.shot=(id,look,w=640,h=600)=>{r.setSize(w,h,false);const S=new T.Scene();S.add(new T.HemisphereLight(0xd8d8ff,0x8a6a58,2));const sun=new T.DirectionalLight(0xffe4c4,2.3);sun.position.set(-5,9,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-4});S.add(sun);

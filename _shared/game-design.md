@@ -5,6 +5,7 @@ Items marked "suggested" were proposed by Claude and not confirmed by the owner.
 ## Core
 - **Heroes:** combo hits, skill tree, class change, exclusive weapons and armour. They must stay useful at high levels and waves.
 - **Towers:** pick 4 types from a private tavern and place several of each, limited by money and space. Mods and upgrades before and during a game.
+- **New defenses:** the owner picked all eight of Tar Pot, Boar Gate, Storm Bell, Mimic Chest, Dragon Bellows, Ember Lens, War Drum and Moth Roost, and asked for a ninth, Clockwork Knight (1 January 2027). Skills, prices and upgrades: [sheets 10 to 15](../sheets/10-defenses.jpg) and [18](../sheets/18-clockwork-knight.jpg); numbers in `../sheets/source/defenses.js`, before the game's times 20. Not in the game yet.
 - **Loot:** monsters drop gear with rarity. It is a grind for legendary drops, by chance. Enchant and craft; a failed enchant only loses the materials.
 - **Monsters:** variety and a mini boss each wave, and flying monsters with different abilities.
 - **Chaos levels** change the monsters, heroes and towers.

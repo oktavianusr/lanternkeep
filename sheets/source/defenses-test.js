@@ -12,7 +12,7 @@ function run(team,{n=32,bosses=2,gap=.8,fly=0,real=0}={}){
  const F=[];for(let i=0;i<n;i++)F.push({k:K[real?+(i%3===2):+(i%4===3)],w:i*gap,lane:((i*7)%5-2)*.4,fly:fly&&i%3===0});for(let i=0;i<bosses;i++)F.push({k:K[2],w:n*gap*(i+.5)/bosses,lane:0});
  F.forEach((f,i)=>f.R=ways[i%ways.length]);for(const f of F)Object.assign(f,{hp:f.k.hp,s:0,slowT:0,slow:1,tar:0,burn:0,burnD:0,stun:0,push:0,cool:0});
  const T=team.map(t=>({cd:0,hp:t.health||0,bites:t.bites||0,...t,road:new Map(t.id==='gate'?ways.map(R=>[R,near(R,t.x,t.z)]).filter(q=>q[1][0]<1).map(q=>[q[0],q[1][1]]):[])}));const pud=[];let dealt=0,leak=0,leakHp=0,gateDown=null;const by={};
- const hurt=(f,d,t,fire)=>{if(f.hp<=0)return;const r=Math.min(f.hp,d);f.hp-=r;dealt+=r;by[t]=(by[t]||0)+r;if(fire&&f.tar>0){f.burn=4;f.burnD=fire}};
+ const hurt=(f,d,t,fire)=>{if(f.hp<=0)return;if(f.weakT>0)d*=1+f.weak;const r=Math.min(f.hp,d);f.hp-=r;dealt+=r;by[t]=(by[t]||0)+r;if(fire&&f.tar>0){f.burn=4;f.burnD=fire}};
  const tarBurn=Math.max(0,...T.filter(t=>t.id==='tar').map(t=>t.burn));
  const dt=.05;let now=0;for(;now<400;now+=dt){
   const A=F.filter(f=>f.w<=now&&f.hp>0&&!f.out);if(!A.length&&F.every(f=>f.w<=now))break;
@@ -30,6 +30,7 @@ function run(team,{n=32,bosses=2,gap=.8,fly=0,real=0}={}){
    if(t.id==='bolt')hurt(f,t.d,t.id);
    if(t.id==='frost'){hurt(f,t.d,t.id);f.slowT=2.2;f.slow=.45}
    if(t.id==='cannon')for(const g of A)if(!g.fly&&Math.hypot(g.p[0]-f.p[0],g.p[1]-f.p[1])<2.6)hurt(g,t.d,t.id,tarBurn);
+   if(t.id==='knight')for(const g of ok){hurt(g,t.d,t.id);g.weak=t.weak;g.weakT=t.weakT}
    if(t.id==='spikes')for(const g of ok)hurt(g,t.d,t.id);
    if(t.id==='tar')pud.push({p:f.p,t:t.last,r:t.pr,slow:t.slow,lit:t.lit&&(t.n=(t.n||0)+1)%3===0});
    if(t.id==='bell'){let c=f;const done=[];for(let i=0;i<t.jumps&&c;i++){done.push(c);hurt(c,t.d*(c.slowT>0&&c.slow<.5?1.5:1),t.id);if(t.stun)c.stun=c.k.boss?t.stun/2:t.stun;c=A.filter(g=>g.hp>0&&!done.includes(g)).map(g=>[Math.hypot(g.p[0]-c.p[0],g.p[1]-c.p[1]),g]).filter(q=>q[0]<=3).sort((a,b)=>a[0]-b[0])[0]?.[1]}}
@@ -37,7 +38,7 @@ function run(team,{n=32,bosses=2,gap=.8,fly=0,real=0}={}){
    if(t.id==='moth')for(let i=0;i<t.moths;i++){const g=ok.find((g,j)=>j===i)||f;hurt(g,g.fly?t.d*4:t.d,t.id)}
   }
   for(const u of pud){u.t-=dt}
-  for(const f of A){if(f.hp<=0)continue;let v=1;f.slowT-=dt;f.tar-=dt;f.stun-=dt;if(f.slowT>0)v=f.slow;
+  for(const f of A){if(f.hp<=0)continue;let v=1;f.slowT-=dt;f.weakT-=dt;f.tar-=dt;f.stun-=dt;if(f.slowT>0)v=f.slow;
    if(!f.fly)for(const u of pud)if(u.t>0&&Math.hypot(u.p[0]-f.p[0],u.p[1]-f.p[1])<u.r){v=Math.min(v,1-u.slow);f.tar=4;if(u.lit){f.burn=4;f.burnD=tarBurn}}
    if(f.burn>0){f.burn-=dt;hurt(f,f.burnD*dt,'tar')}
    f.g=null;const g=!f.fly&&T.find(t=>t.id==='gate'&&t.hp>0&&f.s<=t.road.get(f.R)&&t.road.get(f.R)-f.s<1.3);

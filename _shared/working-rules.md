@@ -5,6 +5,7 @@
 - They use only Claude, with nothing to install.
 - Everything they see follows [style-guide.md](style-guide.md). Run its "Done when" list before showing it.
 - When a look is in doubt, show options side by side and let them pick.
+- Name every private page (artifact) `LK-(work)-V(number)`, such as `LK-Character Design-V1`. Each work keeps one page and one link: when the owner approves a big change, raise the number on that same page. For smaller updates, keep the page's current name.
 - End a hand-over with what was done, what was checked, and what only they can check.
 
 ## Technical

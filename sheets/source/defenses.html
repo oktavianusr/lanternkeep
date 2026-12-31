@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Lanternkeep defenses</title>
-<meta name="claude:search" content="Contact sheets for eight proposed tower defense towers and traps in Lanternkeep, an original 3D castle hall game. Each card shows 3D pictures of every level, the skill, prices, two upgrade branches and a small map with where to place it. Also combos, starting teams and a price comparison. Deep purple with cream cards and gold borders.">
+<meta name="claude:search" content="Contact sheets for nine new tower defense towers and traps in Lanternkeep, an original 3D castle hall game. Each card shows 3D pictures of every level, the skill, prices, two upgrade branches and a small map with where to place it. Also combos, starting teams and a price comparison. Deep purple with cream cards and gold borders.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
@@ -16,9 +16,9 @@ h1{font-size:clamp(34px,4.4vw,52px);color:var(--sun)}h2{font-size:clamp(28px,3.2
 nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border:2px solid var(--gold);border-radius:12px;background:#2a2150;color:#fff;text-decoration:none;font-family:'Lilita One',system-ui,sans-serif}
 a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .panel,.tile,.card{background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:18px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{padding:12px 16px 16px;text-decoration:none;display:grid;align-content:start}
-.tile img{width:100%;aspect-ratio:560/525}
+.tile img{width:100%;max-width:330px;justify-self:center;aspect-ratio:560/525}
 .tile h3{font-size:24px}.tile p{color:var(--soft);line-height:1.35;margin:4px 0 10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .oil{display:inline-flex;align-items:center;gap:6px;background:#2a2150;color:var(--sun);border-radius:99px;padding:3px 13px 3px 9px;font:400 19px/1.3 'Lilita One',system-ui,sans-serif;white-space:nowrap}
@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}td,th{
 @media(max-width:700px){.card{grid-template-columns:minmax(0,1fr);padding:16px}.hero img{max-width:300px;justify-self:center}.use{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr);gap:10px}.arrow{display:none}.rules,.teams{grid-template-columns:minmax(0,1fr)}.tiles{gap:10px}.tile{padding:8px 10px 12px}.tile h3{font-size:20px}.panel{padding:16px}.bars{grid-template-columns:78px repeat(3,minmax(0,1fr));gap:6px}.bars i::before{width:calc(var(--w)*.45)}.stats div{padding:8px}.stats dd{font-size:15px}td,th{padding-right:6px;font-size:14px}}
 </style></head><body>
 <section class="sheet" id="overview"><div class="in">
-<div><h1>10 · Eight new defenses</h1><p class="sub">You bring four types into a map. Each of these does a job today's towers don't, and each one gives your hero something to do.</p></div>
+<div><h1>10 · Nine new defenses</h1><p class="sub">You bring four types into a map. Each of these does a job today's towers don't, and each one gives your hero something to do.</p></div>
 <div class="tiles" id="tiles"></div>
 <div class="rules" id="rules"></div>
 </div></section>
@@ -66,10 +66,11 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}td,th{
 <div class="two"><div class="panel"><h3>Combos to discover</h3><div id="combos"></div></div>
 <div class="panel"><h3>What 100 oil buys</h3><div class="bars" id="bars"></div><p class="note">Damage added by one level 1 defense, per 100 oil, next to two Bolts and a Cannon. From a rough computer test on the Winding map, without the hero. Red marks the best three in each column.</p></div></div>
 <div class="two"><div class="panel"><h3>The four you already have</h3><table><thead><tr><th>Tower</th><th>Price</th><th>Level 3, one of two</th></tr></thead><tbody id="today"></tbody></table><p class="note">Sheet 9 showed sample prices. The test says the Cannon was too expensive at 420, Frost a little too expensive, and spikes too cheap.</p></div>
-<div class="panel"><h3>What I would build first</h3><ul class="steps"><li><b>With step 2: Boar Gate, Tar Pot, Storm Bell</b>Holding, burning and crowd clearing. With today's four you then pick 4 out of 7.</li><li><b>Next: Ember Lens, Mimic Chest, Dragon Bellows, War Drum</b>Once mini bosses grow and you have oil to spare.</li><li><b>With step 5: Moth Roost</b>It has nothing to do until monsters fly.</li></ul>
-<h3 style="margin-top:22px">Your calls</h3><ul class="steps"><li><b>Which of the eight stay?</b>Or a name or look you want changed.</li><li><b>Is lantern oil the money?</b>It comes from sheet 9 and was never confirmed.</li><li><b>Is choice A or B final for that battle?</b>I suggest yes: it makes the choice matter.</li></ul>
+<div class="panel"><h3>What I would build first</h3><ul class="steps"><li><b>With step 2: Boar Gate, Tar Pot, Storm Bell</b>Holding, burning and crowd clearing. With today's four you then pick 4 out of 7.</li><li><b>Next: Ember Lens, Clockwork Knight, Mimic Chest, Dragon Bellows, War Drum</b>Once mini bosses grow and you have oil to spare.</li><li><b>With step 5: Moth Roost</b>It has nothing to do until monsters fly.</li></ul>
+<h3 style="margin-top:22px">Your calls</h3><ul class="steps"><li><b>Is lantern oil the money?</b>It comes from sheet 9, and the game already uses it.</li><li><b>Is choice A or B final for that battle?</b>I suggest yes: it makes the choice matter.</li></ul>
 <p class="note">Left out on purpose: a cannon that reaches the whole map (placement would stop mattering in one hall), a fast crossbow (the Bolt tower is that), and shields against shots (no monster shoots yet).</p></div></div>
 </div></section>
+<div id="more"></div>
 <script src="defenses.js"></script>
 <script>
 {
@@ -84,10 +85,11 @@ const card=d=>{const c=costs(d.price);return`<article class="card" id="${d.id}">
 <div class="mid"><div><h4>Skill</h4><p>${d.skill}</p></div><dl class="stats">${d.stats.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl>
 <div><h4>Upgrade path</h4><div class="path">${lv(d,1,d.l2[0],'<small>Level 2</small>',d.l2[1],c.l2)}<span class="arrow"></span><div class="fork">${['a','b'].map((k,i)=>lv(d,i+2,d[k][0],`<small>Level 3, choice ${k.toUpperCase()}</small><b>${d[k][1]}</b>`,d[k][2],c.l3)).join('')}</div></div></div></div>
 <div class="use"><div><h4>How to use it</h4><div class="where">${map(d)}<ul>${d.use.map(u=>`<li>${u}</li>`).join('')}</ul></div><p class="gb" style="margin-top:10px"><span><b>${d.id==="gate"?"No reach":"Reach"}</b> ${d.id==="gate"?"it only blocks":d.id==="mimic"?"its own spot":d.reach+" steps"} <b style="margin-left:10px">All three levels</b> ${c.all} oil</span></p></div><div class="gb"><div class="you"><h4>${d.hero[0]}</h4><p>${d.hero[1]}</p></div><p><b>Good for</b> ${d.good}</p><p><b>Weak against</b> ${d.bad}</p><p class="from">Idea from ${d.from}</p></div></div></article>`};
-const T=['Hold and burn','Clear and catch','Push and pierce','Boost and fly'],P=[['tar','gate'],['bell','mimic'],['bellows','lens'],['drum','moth']];
-$('cards').innerHTML=P.map((p,i)=>`<section class="sheet" id="sheet${11+i}"><div class="in"><h2>${11+i} · ${T[i]}</h2>${p.map(x=>card(by[x])).join('')}</div></section>`).join('');
+const T=['Hold and burn','Clear and catch','Push and pierce','Boost and fly'],P=[['tar','gate'],['bell','mimic'],['bellows','lens'],['drum','moth']],sheet=(n,t,ids)=>`<section class="sheet" id="sheet${n}"><div class="in"><h2>${n} · ${t}</h2>${ids.map(x=>card(by[x])).join('')}</div></section>`;
+$('cards').innerHTML=P.map((p,i)=>sheet(11+i,T[i],p)).join('');
+$('more').innerHTML=sheet(18,'Strike and weaken',['knight']);
 $('teamlist').innerHTML=TEAMS.map(t=>`<div class="panel team"><div class="faces">${t.ids.map(pic).join('')}</div><h3>${t.name}</h3><span class="tag" style="justify-self:start">${t.tag}</span><p>${t.ids.map(i=>by[i].name).join(', ')}.</p><p><b>First ${RULES.start} oil</b> ${t.first.map(i=>by[i].name).join(' + ')} (${t.first.reduce((a,i)=>a+by[i].price,0)})</p><p>${t.why}</p><p><b>Watch out</b> ${t.weak}</p></div>`).join('');
-$('combos').innerHTML=[['tar','cannon','<b>Tar + any fire</b> Every tarred monster burns: 40 damage at level 1.'],['frost','bell','<b>Frost + Storm Bell</b> Lightning hits frosted monsters 50% harder.'],['spikes','gate','<b>Spikes + Boar Gate</b> The queue at the gate stands on the spikes.'],['bellows','tar','<b>Bellows + Tar Pot</b> Blow them back through the puddle. Furnace Bellows also lights it.'],['drum','lens','<b>War Drum + Ember Lens</b> The strongest tower gains the most from the beat.']].map(c=>`<div class="combo">${pic(c[0])}${pic(c[1])}<p>${c[2]}</p></div>`).join('');
+$('combos').innerHTML=[['tar','cannon','<b>Tar + any fire</b> Every tarred monster burns: 40 damage at level 1.'],['frost','bell','<b>Frost + Storm Bell</b> Lightning hits frosted monsters 50% harder.'],['spikes','gate','<b>Spikes + Boar Gate</b> The queue at the gate stands on the spikes.'],['bellows','tar','<b>Bellows + Tar Pot</b> Blow them back through the puddle. Furnace Bellows also lights it.'],['knight','cannon','<b>Clockwork Knight + Cannon</b> Cracked armor makes every shell hurt 20% more.'],['drum','lens','<b>War Drum + Ember Lens</b> The strongest tower gains the most from the beat.']].map(c=>`<div class="combo">${pic(c[0])}${pic(c[1])}<p>${c[2]}</p></div>`).join('');
 const ids=Object.keys(TEST),max=[0,1,2].map(k=>Math.max(...ids.map(i=>TEST[i][k]))),top=[0,1,2].map(k=>[...ids].sort((a,b)=>TEST[b][k]-TEST[a][k]).slice(0,3));
 $('bars').innerHTML='<b></b><b>Crowd</b><b>With flyers</b><b>Mini bosses</b>'+ids.map(i=>`<b>${by[i].name.replace(' tower','')}</b>`+[0,1,2].map(k=>`<i class="${top[k].includes(i)?'top':''}" style="--w:${Math.max(1,TEST[i][k]/max[k]*100)}%">${TEST[i][k]}</i>`).join('')).join('');
 $('today').innerHTML=TODAY.map(t=>`<tr><td><b>${t.name}</b><br>${t.space} space</td><td>${oil(t.price)}${t.was!==t.price?`<br><small>was ${t.was}</small>`:''}</td><td><b>${t.a[0]}</b>: ${t.a[1]}<br><b>${t.b[0]}</b>: ${t.b[1]}</td></tr>`).join('');

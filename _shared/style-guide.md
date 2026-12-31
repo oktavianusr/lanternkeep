@@ -35,8 +35,9 @@ One look, day and night: no separate light version. Rose is for the point that m
 - A small map shows a place better than words: cream road, blue square for the spot, light blue circle for the reach.
 - Works from 360px wide to the unfolded Fold, with no sideways scrolling. Anything you tap is at least 44px high.
 
-## 3D pictures
-- Chibi shapes, few and big. A dark outline (`#1a0f26`) and flat, stepped shading.
+## 3D models
+- Surfaces, outlines and materials follow "The hall, towers and monsters" in [look.md](look.md): painted and detailed, never flat. The defense wiki's pictures were drawn before that pick; keep their shapes and ideas, not their flat shading.
+- Chibi proportions, with an outline you recognise at a glance.
 - Towers stand on the grey-purple stone base with gold studs. Each level adds one gold ring.
 - Each upgrade changes the outline of the shape, not only the colour.
 - Give things a face or a joke when it fits: a chest with teeth, a stubborn boar.

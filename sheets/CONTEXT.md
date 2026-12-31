@@ -13,26 +13,27 @@ One job: keep the pictures the owner chose from.
 | [7](7-arena-maps.jpg) | the arena as built: three maps, battle view and from above | all three |
 | [8](8-map-drawing.jpg) | the drawing the maps were built from | |
 | [9](9-sample-screens.jpg) | first sample screens: battle, build, wave cleared. Outdoors, later moved into a castle hall | |
-| [10](10-defenses.jpg) | eight proposed defenses at a glance, and the money rules | waiting |
-| [11](11-tar-pot-boar-gate.jpg) | Tar Pot and Boar Gate: skill, prices, upgrades, how to use | waiting |
-| [12](12-storm-bell-mimic-chest.jpg) | Storm Bell and Mimic Chest | waiting |
-| [13](13-dragon-bellows-ember-lens.jpg) | Dragon Bellows and Ember Lens | waiting |
-| [14](14-war-drum-moth-roost.jpg) | War Drum and Moth Roost | waiting |
+| [10](10-defenses.jpg) | nine new defenses at a glance, and the money rules | yes, 1 January 2027 |
+| [11](11-tar-pot-boar-gate.jpg) | Tar Pot and Boar Gate: skill, prices, upgrades, how to use | yes, 1 January 2027 |
+| [12](12-storm-bell-mimic-chest.jpg) | Storm Bell and Mimic Chest | yes, 1 January 2027 |
+| [13](13-dragon-bellows-ember-lens.jpg) | Dragon Bellows and Ember Lens | yes, 1 January 2027 |
+| [14](14-war-drum-moth-roost.jpg) | War Drum and Moth Roost | yes, 1 January 2027 |
 | [15](15-defense-combos-and-prices.jpg) | combos, starting teams, prices, level 3 choices for today's towers | waiting |
 | [16](16-new-look.jpg) | the new look of the hall, towers and monsters, before and after | yes, 1 January 2027 |
 | [17](17-monsters.jpg) | six proposed monsters: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Soot Bats, Ember Wisp. Redraw with `node sheets/source/render-monsters.js` | waiting |
+| [18](18-clockwork-knight.jpg) | Clockwork Knight, the ninth defense | asked for on 1 January 2027; its look is waiting |
 
 The owner's private page: live arena https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi
 
-The owner's private page for sheets 10 to 15: https://claude.ai/artifact/9iEu5D1HBZeycSsEkX6Hb1
+The owner's private page for sheets 10 to 15 and 18: https://claude.ai/artifact/9iEu5D1HBZeycSsEkX6Hb1
 
 ## Inputs
 - Reference (every run): `source/hero3d.js`, early 3D models of all four heroes and six crossbows, for later heroes
-- For sheets 10 to 15: `source/defenses.js` holds every number and word, `source/defenses3d.js` the 3D models, `source/defenses.html` the page. All proposals until the owner picks
+- For sheets 10 to 15 and 18: `source/defenses.js` holds every number and word, `source/defenses3d.js` the 3D models, `source/defenses.html` the page.
 
 ## Process
 1. Run `node sheets/source/render3d.js look` to redraw the four early heroes.
-2. After a change to a defense, run `node sheets/source/defenses-test.js` (prices), then `node sheets/source/render-defenses.js` (sheets 10 to 15), and republish the defenses page.
+2. After a change to a defense, run `node sheets/source/defenses-test.js` (prices), then `node sheets/source/render-defenses.js` (sheets 10 to 15 and 18), and republish the defenses page.
 3. For a new sheet, add the picture here and a row above.
 
 ## Outputs

@@ -1,4 +1,4 @@
-// The eight proposed defenses: every number and word on sheets 10 to 15 comes from here.
+// The nine new defenses: every number and word on sheets 10 to 15 and 18 comes from here.
 // `sim` holds the same numbers for the rough test fight in defenses-test.js, where puddle size is measured from the middle. Order: level 1, level 2, branch A, branch B.
 const DEFENSES=[
 {id:'tar',name:'Tar Pot',job:'Slow and set up fire',where:'Beside the road',price:130,space:1,hits:'Ground',spot:[-3.4,-13],reach:8,
@@ -10,7 +10,7 @@ const DEFENSES=[
  b:['Fire Pot','Burns on its own','Every third pot is already on fire. Burn 24.'],
  hero:['Light it yourself','Your dragon blast is fire. One blast down a tarred road burns the whole line.'],
  use:['Put it before a long straight, so tarred monsters walk past your other towers.','Bring at least one fire: Cannon, Ember Lens, Furnace Bellows or your own blast.'],
- good:'Crowds, slow big monsters',bad:'Flying monsters. No damage without fire',
+ good:'Crowds, slow big monsters',bad:'Flying monsters, the Two paths map. No damage without fire',
  from:'Oil Catapult and Slime Pit (Dungeon Defenders 2)',
  sim:[{r:8,every:4,pr:2,last:5,slow:.3,burn:10},{r:8,every:4,pr:2.5,last:7,slow:.3,burn:15},{r:8,every:4,pr:3.5,last:7,slow:.45,burn:15},{r:8,every:4,pr:2.5,last:7,slow:.3,burn:24,lit:1}]},
 {id:'bell',name:'Storm Bell',job:'Clear small monsters',where:'Beside the road',price:160,space:1,hits:'Ground and flying',spot:[3.4,-20],reach:7,
@@ -64,15 +64,15 @@ const DEFENSES=[
 {id:'lens',name:'Ember Lens',job:'Melt mini bosses',where:'Beside the road',price:220,space:2,hits:'Ground and flying',spot:[3.4,-13],reach:10,
  look:'A gold magnifying glass that focuses lantern light into a beam.',
  skill:'A steady beam on one monster. It starts weak and grows every second it stays on the same target. It picks mini bosses first. The beam is fire.',
- stats:[['Damage','10 a second, up to 50'],['Full power after','4 s'],['Changing target','starts over']],
- l2:['Bright Lens','15 a second, growing up to 75.'],
- a:['Sunspike','Boss killer','20 a second, growing up to 160.'],
- b:['Prism','Three beams','Three monsters at once, 35 a second each. No build-up.'],
+ stats:[['Damage','15 a second, up to 75'],['Full power after','4 s'],['Changing target','starts over']],
+ l2:['Bright Lens','20 a second, growing up to 100.'],
+ a:['Sunspike','Boss killer','25 a second, growing up to 200.'],
+ b:['Prism','Three beams','Three monsters at once, 45 a second each. No build-up.'],
  hero:['Point it','Hit a monster and the beam moves to that one, if it is in reach.'],
  use:['Give it a long view: the middle of the hall sees the most road.','Small monsters waste its beam. Let a crowd tower deal with those.'],
  good:'Mini bosses, high waves',bad:'Swarms (until Prism)',
  from:'Inferno Tower, both modes (Clash of Clans)',
- sim:[{r:10,step:10,max:50,air:1},{r:10,step:15,max:75,air:1},{r:10,step:20,max:160,air:1},{r:10,beams:3,flat:35,air:1}]},
+ sim:[{r:10,step:15,max:75,air:1},{r:10,step:20,max:100,air:1},{r:10,step:25,max:200,air:1},{r:10,beams:3,flat:45,air:1}]},
 {id:'drum',name:'War Drum',job:'Make others stronger',where:'Anywhere off the road',price:150,space:1,hits:'Helps towers and hero',spot:[-2,-12.9],reach:8,
  look:'A big red drum that beats faster when a wave begins.',
  skill:'Towers in reach work 25% faster. You hit 15% harder while you stand in reach. Two drums do not add up.',
@@ -96,7 +96,19 @@ const DEFENSES=[
  use:['Place it near the lantern: flying monsters go over gates and traps.','Leave it out of your four when a map has no flyers.'],
  good:'Flying monsters',bad:'Ground crowds',
  from:"Harpy's Perch and Sky Guard Tower (Dungeon Defenders 2), Air Defense (Clash of Clans)",
- sim:[{r:11,every:1.5,d:6,moths:3,air:1},{r:11,every:1.5,d:9,moths:3,air:1},{r:11,every:1.5,d:12,moths:3,air:1},{r:11,every:1.5,d:12,moths:5,air:1}]}];
+ sim:[{r:11,every:1.5,d:6,moths:3,air:1},{r:11,every:1.5,d:9,moths:3,air:1},{r:11,every:1.5,d:12,moths:3,air:1},{r:11,every:1.5,d:12,moths:5,air:1}]},
+{id:'knight',name:'Clockwork Knight',job:'Strike and weaken',where:'Beside the road',price:150,space:1,hits:'Ground',spot:[3.8,-14.3],reach:4,
+ look:'A hall statue with a key in its back. Wind it up and it dances, sword out.',
+ skill:'Every 1.5 seconds it spins and hits everyone close by. Each hit cracks their armor: for 3 seconds they take 20% more damage from every tower and from you.',
+ stats:[['Damage','8 to each'],['Spins every','1.5 s'],['Cracked armor','20% more, 3 s']],
+ l2:['Steel Knight','Damage 12. Cracked monsters take 25% more.'],
+ a:['Blade Dancer','Hits harder','Damage 18, spins every second. Cracked monsters take 25% more.'],
+ b:['Armor Breaker','Helps everyone','Damage 14. Cracked monsters take 40% more, for 5 s.'],
+ hero:['Wind it up','Hit its key with any combo hit and it spins twice as fast for 4 seconds. Works once every 10 seconds.'],
+ use:['Put it inside a bend: its arm is short, so it needs road on two sides.','Keep strong towers in reach of the same spot. Their shots land on cracked armor.'],
+ good:'Crowds, making every tower better',bad:'Flying monsters, far-away roads',
+ from:'Training Dummy (Dungeon Defenders 2)',
+ sim:[{r:4,every:1.5,d:8,weak:.2,weakT:3},{r:4,every:1.5,d:12,weak:.25,weakT:3},{r:4,every:1,d:18,weak:.25,weakT:3},{r:4,every:1.5,d:14,weak:.4,weakT:5}]}];
 
 // The four the game already has. Damage at full strength (the game runs them at half today).
 const TODAY=[
@@ -117,7 +129,7 @@ const costs=p=>{const l2=round5(p*.75),l3=round5(p*1.25);return{l1:p,l2,l3,all:p
 const RULES={start:400,space:12,small:6,medium:9,boss:40,wave:50};
 
 // Damage added per 100 oil in defenses-test.js, level 1: big crowd, crowd with flyers, mini bosses.
-const TEST={bolt:[678,721,821],frost:[486,390,390],cannon:[734,694,437],spikes:[1265,901,556],tar:[1441,917,837],bell:[681,813,525],gate:[548,724,8],mimic:[420,409,1117],bellows:[491,305,36],lens:[552,598,861],drum:[690,504,401],moth:[554,1071,525]};
+const TEST={bolt:[678,721,821],frost:[486,390,390],cannon:[734,694,437],spikes:[1265,901,556],tar:[1441,917,837],bell:[681,813,525],gate:[548,724,8],mimic:[420,409,1117],bellows:[491,305,36],lens:[623,698,1123],drum:[690,504,401],moth:[554,1071,525],knight:[1235,865,586]};
 
 const WAY=[[0,-28],[0,-23],[-7,-23],[-7,-17],[6.5,-17],[6.5,-10.5],[-5.8,-7],[-5.8,0],[6.6,0]];
 if(typeof module!=='undefined')module.exports={TEST,DEFENSES,TODAY,TEAMS,RULES,costs,WAY};
