@@ -24,7 +24,7 @@ These show what is saved on GitHub and update by themselves after each upload.
 |---|---|
 | The hero, Drake Hunter | You steer the hero in the game. A separate preview shows the gear, wings, idle life and attacks. |
 | The arena preview | Three maps, waves, towers and a minimap. It plays by itself, with an early simple hero. |
-| Design sheets | Hero, arena, new look, nine new defenses and six proposed monsters: [sheets/](sheets/CONTEXT.md) |
+| Design sheets | Hero, arena, new look, nine new defenses and fourteen proposed monsters: [sheets/](sheets/CONTEXT.md) |
 | The playable game | Step 1, being tuned: walk, jump, dodge, combo, dragon blast, monster waves, building, upgrading and aiming towers with oil, info cards, all three maps, minimap, menu. The hall, towers and monsters have the painted look of [sheet 16](sheets/16-new-look.jpg). [game/](game/CONTEXT.md) |
 
 ## The game
@@ -100,8 +100,8 @@ Still to do in step 1:
 
 Designed, but not in the game yet:
 
-- Nine new defenses. The owner picked eight and asked for the ninth, the [Clockwork Knight](sheets/18-clockwork-knight.jpg), whose look is waiting for a yes.
-- [Six new monsters](sheets/17-monsters.jpg), waiting for the owner's pick.
+- Nine new defenses. The owner picked eight and asked for the ninth, the [Clockwork Knight](sheets/18-clockwork-knight.jpg).
+- [Fourteen new monsters](sheets/17-monsters.jpg), on the ground, in the air and as mini bosses.
 
 ## What is in here
 
@@ -110,6 +110,7 @@ Designed, but not in the game yet:
 | [hero/](hero/CONTEXT.md) | the hero preview and its tests |
 | [battle/](battle/CONTEXT.md) | the arena preview with three maps, and its test |
 | [game/](game/CONTEXT.md) | the playable game and its tests |
+| `maps/` | a 3D preview of four proposed maps |
 | [sheets/](sheets/CONTEXT.md) | the design sheets, and early models of the other heroes |
 | `sounds/test/` | the six test sounds and their listening page |
 | [plan.md](plan.md) | the build order, where it stands, and the plan for the current step |

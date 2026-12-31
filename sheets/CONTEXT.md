@@ -21,7 +21,9 @@ One job: keep the pictures the owner chose from.
 | [15](15-defense-combos-and-prices.jpg) | combos, starting teams, prices, level 3 choices for today's towers | waiting |
 | [16](16-new-look.jpg) | the new look of the hall, towers and monsters, before and after | yes, 1 January 2027 |
 | [17](17-monsters.jpg) | fourteen proposed monsters in the painted look: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Puffcap, Jam Blob, Cellar Troll, Web Weaver; flying: Soot Bats, Ember Wisp, Hush Owl, Stone Gargoyle; mini bosses: Bell Ogre, Old Wyvern. Words and numbers in `source/monsters.js`; redraw with `node sheets/source/render-monsters.js` | first into the game, 1 January 2027: Bramble Hound, Shield Beetle, Thistle Slinger, Candle Priest, Soot Bats, Ember Wisp; the other eight are waiting |
-| [18](18-clockwork-knight.jpg) | Clockwork Knight, the ninth defense | asked for on 1 January 2027; its look is waiting |
+| [18](18-clockwork-knight.jpg) | Clockwork Knight, the ninth defense | yes, 1 January 2027 |
+| [19](19-menu-look.jpg) | the game's menu and info card in the wiki's look, before (left) and after (right) | yes to the idea, 1 January 2027; ready in `source/menu-look.py`, waits until no other session edits the game |
+| [20](20-painted-defenses.jpg) | every level of the nine defenses, flat (before) and painted (after) | painted, to try, 1 January 2027; the flat ones stay as a reference |
 
 The owner's private page: live arena https://claude.ai/artifact/RD2pYMWGEtUPnDA2HQgVJi
 
@@ -29,11 +31,12 @@ The owner's private page for sheets 10 to 15 and 18: https://claude.ai/artifact/
 
 ## Inputs
 - Reference (every run): `source/hero3d.js`, early 3D models of all four heroes and six crossbows, for later heroes
-- For sheets 10 to 15 and 18: `source/defenses.js` holds every number and word, `source/defenses3d.js` the 3D models, `source/defenses.html` the page.
+- For sheets 10 to 15 and 18: `source/defenses.js` holds every number and word, `source/defenses-painted3d.js` the 3D models (built from the pieces of `../game/src/look.js`), `source/defenses.html` the page.
+- The flat look, reference only: `source/defenses3d.js`, its pictures in `source/img/flat/`
 
 ## Process
 1. Run `node sheets/source/render3d.js look` to redraw the four early heroes.
-2. After a change to a defense, run `node sheets/source/defenses-test.js` (prices), then `node sheets/source/render-defenses.js` (sheets 10 to 15 and 18), and republish the defenses page.
+2. After a change to a defense, run `node sheets/source/defenses-test.js` (prices), then `node sheets/source/render-defenses.js` (sheets 10 to 15, 18 and 20), and republish the defenses page.
 3. For a new sheet, add the picture here and a row above.
 
 ## Outputs

@@ -5,7 +5,7 @@ Items marked "suggested" were proposed by Claude and not confirmed by the owner.
 ## Core
 - **Heroes:** combo hits, skill tree, class change, exclusive weapons and armour. They must stay useful at high levels and waves.
 - **Towers:** pick 4 types from a private tavern and place several of each, limited by money and space. Mods and upgrades before and during a game.
-- **New defenses:** the owner picked all eight of Tar Pot, Boar Gate, Storm Bell, Mimic Chest, Dragon Bellows, Ember Lens, War Drum and Moth Roost, and asked for a ninth, Clockwork Knight (1 January 2027). Skills, prices and upgrades: [sheets 10 to 15](../sheets/10-defenses.jpg) and [18](../sheets/18-clockwork-knight.jpg); numbers in `../sheets/source/defenses.js`, before the game's times 20. Not in the game yet.
+- **New defenses:** the owner picked all eight of Tar Pot, Boar Gate, Storm Bell, Mimic Chest, Dragon Bellows, Ember Lens, War Drum and Moth Roost, and asked for a ninth, Clockwork Knight (1 January 2027). Skills, prices and upgrades: [sheets 10 to 15](../sheets/10-defenses.jpg) and [18](../sheets/18-clockwork-knight.jpg); numbers in `../sheets/source/defenses.js`, sized to the game's own towers and monsters. Not in the game yet.
 - **Loot:** monsters drop gear with rarity. It is a grind for legendary drops, by chance. Enchant and craft; a failed enchant only loses the materials.
 - **Monsters:** variety and a mini boss each wave, and flying monsters with different abilities.
 - **Chaos levels** change the monsters, heroes and towers.
@@ -28,6 +28,16 @@ Winding, Spiral (inward to the lantern), Two paths (two doors that join).
 - After many runs without a legendary, the chance rises.
 - More modes: adventure, challenges, and ranked against your own best.
 - A preview of the next wave.
+
+## Chaos levels and the ranked climb
+From research on Dungeon Defenders 2's Chaos and Onslaught; agreed by the owner, 1 January 2027.
+- Start with 5 Chaos levels. Each adds one new monster, with our own name and look: front shield, trap breaker, hard to slow, hero hunter, tower diver.
+- The hero is the answer to some of them.
+- Each level has one clear theme, and leaves out monsters that block its answer.
+- Ranked is a climb: one map per floor, one twist, and the best floor is the score.
+- Each twist pairs a downside with an upside, and shows before the wave.
+- No monster or twist makes a tower useless: "slowed half as much", never "can't be slowed at all".
+- No starting over for a permanent bonus until there is a lot of loot.
 
 ## Hosting and saving
 A private Claude page for now, with progress saved to the owner's Claude account. No database.

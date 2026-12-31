@@ -18,10 +18,13 @@ How the hero himself looks is in [look.md](look.md).
 | Text on cards | `#2a1d44`, quiet text `#5b4a72` |
 | Text on purple | `#efe8f7`, quiet text `#cfc3e2` |
 | The one word that matters, rose | `#a92f4d` |
+| Buttons that take something away, red | `#b8242a`, white text; border `#ff9a94` on dark, `#7d1218` on cream |
 | "What your hero does" box | `#4a2d7a`, white text |
 | Price pill | `#2a2150` with an oil drop `#ffb02e` |
 
 One look, day and night: no separate light version. Rose is for the point that matters, never decoration.
+
+**Red means you lose something** (the owner, 1 January 2027): Sell, Reset wave, New game, delete, throw away. Every such button is on red, and nothing else is.
 
 ## Letters
 - **Lilita One** for titles, names, prices and buttons. One colour per title.
@@ -36,9 +39,9 @@ One look, day and night: no separate light version. Rose is for the point that m
 - Works from 360px wide to the unfolded Fold, with no sideways scrolling. Anything you tap is at least 44px high.
 
 ## 3D models
-- Surfaces, outlines and materials follow "The hall, towers and monsters" in [look.md](look.md): painted and detailed, never flat. The defense wiki's pictures were drawn before that pick; keep their shapes and ideas, not their flat shading.
+- Surfaces, outlines and materials follow "The hall, towers and monsters" in [look.md](look.md): painted and detailed, never flat. The defenses are painted this way too (the owner, 1 January 2027); [sheet 20](../sheets/20-painted-defenses.jpg) keeps the old flat look beside it, only as a reference.
 - Chibi proportions, with an outline you recognise at a glance.
-- Towers stand on the grey-purple stone base with gold studs. Each level adds one gold ring.
+- Towers stand on the round stone base with gold claws. Each level adds one gold ring.
 - Each upgrade changes the outline of the shape, not only the colour.
 - Give things a face or a joke when it fits: a chest with teeth, a stubborn boar.
 - Sheets show the model from the front left, slightly above, with a soft purple shadow and no background.
